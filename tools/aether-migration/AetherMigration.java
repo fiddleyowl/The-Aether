@@ -37,6 +37,8 @@ public class AetherMigration {
     private static final String CELL_INV = "ae2:storage_cell_inv";
     private static final String CELL_CONFIG = "ae2:storage_cell_config_inv";
     private static final Set<String> CELL_FIELDS = Set.of("#t", "#", "id", "components");
+    private static final Set<String> BEE_ATTACHMENTS = Set.of(
+            OLD + "accessories", OLD + "damage_system", OLD + "effects_system");
     private static final String ARCHIVE = "aether_ii_archive";
 
     record Rule(String name, String kind, String target) {}
@@ -285,6 +287,22 @@ public class AetherMigration {
         obsolete += size - entries.size();
     }
 
+    // A hive item stores actual entities in minecraft:bees. Only clean vanilla bees after
+    // walk() has checked their inventories. Leave unfamiliar data for the reference check.
+    private int cleanStoredBees(Nbt.Tag bees) {
+        int cleaned = 0;
+        for (var occupant : bees.elements()) {
+            var bee = occupant.get("entity_data");
+            if (!bee.get("id").str().equals("minecraft:bee")) continue;
+            var attachments = bee.get("neoforge:attachments").fields();
+            if (attachments.keySet().stream().anyMatch(k -> k.startsWith(OLD) && !BEE_ATTACHMENTS.contains(k))) continue;
+            int previous = obsolete;
+            cleanEntity(bee);
+            if (obsolete != previous) cleaned++;
+        }
+        return cleaned;
+    }
+
     private void walkChunk(Nbt.Tag root) throws IOException {
         for (var entry : root.fields().entrySet()) {
             if (entry.getKey().equals("minecraft:custom_data")) continue;
@@ -451,6 +469,7 @@ public class AetherMigration {
         }
         if (old && !validStackSize(id, target, count, source, components, path)) return;
         int before = blocked;
+        int cleanedBees = 0;
         var removed = Nbt.Tag.compound();
         for (String key : List.copyOf(components.fields().keySet())) {
             if (key.equals("minecraft:custom_data")) continue;
@@ -466,13 +485,16 @@ public class AetherMigration {
                 migrateCell(id, component, componentPath, key.equals(CELL_CONFIG));
             } else {
                 walk(component, componentPath, false);
+                if (previous == blocked && key.equals("minecraft:bees")) {
+                    cleanedBees = cleanStoredBees(component);
+                }
             }
             if (previous == blocked && referencesOld(component, key)) {
                 stop(id, count, "Remove or separate this component that still references Aether II: " + key, path);
             }
         }
         if (before != blocked) return;
-        if (!old && removed.fields().isEmpty()) return;
+        if (!old && removed.fields().isEmpty() && cleanedBees == 0) return;
         if (!removed.fields().isEmpty()) {
             var custom = components.fields().computeIfAbsent("minecraft:custom_data", ignored -> Nbt.Tag.compound());
             if (custom.type() != 10 || custom.fields().containsKey(ARCHIVE)
@@ -487,6 +509,8 @@ public class AetherMigration {
             adjustDamage(id, components);
         }
         String note = removed.fields().isEmpty() ? "" : " (archived components: " + removed.fields().keySet() + ")";
+        if (cleanedBees != 0) note += " (cleared obsolete Aether II data from " + cleanedBees
+                + (cleanedBees == 1 ? " stored bee)" : " stored bees)");
         converted(source, false, old ? rule.kind : "Components", id, count, (old ? target : id) + note, path);
     }
 

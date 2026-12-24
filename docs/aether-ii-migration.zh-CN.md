@@ -29,6 +29,12 @@
 
 使用 NeoForge 26.1.2.128 和 [AE2 26.1.16-beta](https://modrinth.com/mod/ae2/version/7Si4j5q4) 测试了 ME 驱动器里的两块 4K 单元。换装天境 I 后读档，核对了 19,736 件库存（含 796 张纪念纸）、同类合并、不同名称、批量取放和分区过滤。格式依据 AE2 的 [GenericStack](https://github.com/AppliedEnergistics/Applied-Energistics-2/blob/4ea851c222e180dbd2ab30f47bf9c329a8813bd8/src/main/java/appeng/api/stacks/GenericStack.java) 及 [BasicCellInventory](https://github.com/AppliedEnergistics/Applied-Energistics-2/blob/4ea851c222e180dbd2ab30f47bf9c329a8813bd8/src/main/java/appeng/me/cells/BasicCellInventory.java)。
 
+## 带蜜蜂的蜂巢和蜂箱
+
+天境 II 会给原版蜜蜂附加饰品栏、伤害和状态效果数据。蜜蜂入巢后，这些记录会随蜂巢或蜂箱物品的 `minecraft:bees` 组件一起保存，空饰品栏也可能留下引用。
+
+工具会在副本中清理蜜蜂失效的天境 II 记录，保留蜜蜂及其原版数据。报告中出现 `Components` 和 `cleared obsolete Aether II data` 表示已识别这类记录。AE2 单元内的蜂巢也按此处理，无需提前取出或放蜂。如果发现旧饰品栏中仍有物品，或仍存在未知的天境 II 引用，工具会继续报告 `Blocked`。
+
 ## 操作步骤
 
 1. 在仍装有 II 的环境中，把所有玩家和重生点移回主世界，卸下 II 饰品，取出 II 箱子、木桶、置物架、设备、坐骑、同伴及特殊收纳物内的东西，放进原版箱子。拆掉传送门和想保留的 II 建筑方块。下线玩家也要处理。完全退出游戏或关服。

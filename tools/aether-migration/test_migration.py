@@ -422,6 +422,63 @@ class MigrationTest(unittest.TestCase):
         self.assertIn("NBT nesting exceeds", self.cli("copy", self.world, self.new, "--souvenirs", success=False))
         self.assertFalse(self.new.exists())
 
+    @staticmethod
+    def bee(extra, name="Honey", mob="minecraft:bee"):
+        data = (string("id", mob) + string("CustomName", name) + tag(5, "Health", struct.pack(">f", 6))
+                + tag(1, "HasNectar", b"\1") + tag(3, "Age", integer(-37)) + extra)
+        return (compound("entity_data", data) + tag(3, "ticks_in_hive", integer(123))
+                + tag(3, "min_ticks_in_hive", integer(2400)))
+
+    def test_ae2_bee_nest_only_change_persists_and_merges(self):
+        other = string("other:metadata", "keep")
+        attachments = (compound(OLD + "accessories", contents("current_items", b"", b"", b"", b""))
+                       + compound(OLD + "damage_system", tag(6, "shield_endurance", bytes(8)))
+                       + compound(OLD + "effects_system", compound("active_buildups", b"")))
+        def nest(extra):
+            return contents("minecraft:bees", self.bee(compound("neoforge:attachments", other + extra)),
+                            self.bee(b"", "Pollen"))
+
+        def drive(*keys):
+            cell = stack(CELL, components=contents(CELL_INV, *keys))
+            drive = string("id", "ae2:drive") + compound("inv", compound("item0", cell))
+            return contents("block_entities", drive)
+
+        item = "minecraft:bee_nest"
+        old = drive(ae_key(item, 1, nest(attachments)), ae_key(item, 3, nest(b"")))
+        region(self.world / self.region, [(2, old)])
+        preview = self.cli("scan", self.world)
+        self.assertIn("Components\tminecraft:bee_nest\t\t1\t", preview)
+        self.assertIn("cleared obsolete Aether II data from 1 stored bee", preview)
+        self.assertIn("merged entries: 1", preview)
+        self.assertTrue(self.cli("copy", self.world, self.new).startswith(preview))
+        expected = drive(ae_key(item, 4, nest(b"")))
+        self.assertEqual(read_chunk(self.new / self.region, 0), compound("", expected))
+        self.assertIn("Mapped stacks: 0, souvenir stacks: 0, blockers: 0", self.cli("scan", self.new))
+
+    def test_beehive_item_keeps_occupants_and_vanilla_effects(self):
+        effect = string("id", "minecraft:speed") + tag(3, "duration", integer(100))
+        old_effect = string("id", OLD + "stun")
+        def inventory(*effects):
+            bees = contents("minecraft:bees", self.bee(contents("active_effects", *effects)), self.bee(b"", "Bee 2"))
+            return contents("Inventory", stack("minecraft:beehive", components=bees))
+        dat(self.world / self.player, inventory(old_effect, effect))
+        self.cli("copy", self.world, self.new)
+        self.assertEqual(gzip.decompress((self.new / self.player).read_bytes()), compound("", inventory(effect)))
+
+    def test_bee_cleanup_blocks_occupied_slots_and_unknown_data(self):
+        occupied = compound(OLD + "accessories", contents("current_items", stack("minecraft:diamond")))
+        for bee in (self.bee(compound("neoforge:attachments", occupied)),
+                    self.bee(compound("neoforge:attachments", compound(OLD + "unknown", b""))),
+                    self.bee(string("unknown", OLD + "unknown")),
+                    self.bee(b"", mob=OLD + "other")):
+            with self.subTest(bee=bee):
+                components = contents("minecraft:bees", bee)
+                dat(self.world / self.player, contents("Inventory", stack("minecraft:bee_nest", components=components)))
+                report = self.cli("copy", self.world, self.new, "--souvenirs", "--substitute", success=False)
+                self.assertIn("Blocked\t", report)
+                self.assertIn("minecraft:bees", report)
+                self.assertFalse(self.new.exists())
+
     def test_ae2_drive_bulk_quantities_and_key_collisions(self):
         def drive(*keys):
             cell = stack(CELL, components=contents(CELL_INV, *keys))
