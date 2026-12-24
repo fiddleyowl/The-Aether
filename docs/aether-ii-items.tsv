@@ -1,822 +1,822 @@
-天境II物品ID	名称（简中或英文）	迁移方式	目标ID
-aether_ii:abandoned_bag	Abandoned Bag	无对应	-
-aether_ii:aechor_cutting	Aechor Cutting	无对应	-
-aether_ii:aechor_petal	箭毒花瓣	同名	aether:aechor_petal
-aether_ii:aechor_plant_spawn_egg	箭毒花刷怪蛋	同名	aether:aechor_plant_spawn_egg
-aether_ii:aerbunny_bell	Aerbunny Bell	无对应	-
-aether_ii:aerbunny_spawn_egg	天跃兔刷怪蛋	同名	aether:aerbunny_spawn_egg
-aether_ii:aerwhale_spawn_egg	云鲸刷怪蛋	同名	aether:aerwhale_spawn_egg
-aether_ii:aether_bush	Aether Bush	无对应	-
-aether_ii:aether_dirt	天壤	同名	aether:aether_dirt
-aether_ii:aether_dirt_path	空叶草径	同名	aether:aether_dirt_path
-aether_ii:aether_farmland	天境耕地	同名	aether:aether_farmland
-aether_ii:aether_fern	Aether Fern	近似	minecraft:fern
-aether_ii:aether_grass_block	空叶草方块	同名	aether:aether_grass_block
-aether_ii:aether_portal_frame	天境传送门框架	同名	aether:aether_portal_frame
-aether_ii:agiosite	天冶石	无对应	-
-aether_ii:agiosite_base_bricks	Agiosite Base Bricks	无对应	-
-aether_ii:agiosite_base_pillar	Agiosite Base Pillar	无对应	-
-aether_ii:agiosite_brick_slab	天冶砖台阶	无对应	-
-aether_ii:agiosite_brick_stairs	天冶砖楼梯	无对应	-
-aether_ii:agiosite_brick_wall	Agiosite Brick Wall	无对应	-
-aether_ii:agiosite_bricks	天冶砖	无对应	-
-aether_ii:agiosite_capstone_bricks	Agiosite Capstone Bricks	无对应	-
-aether_ii:agiosite_capstone_pillar	Agiosite Capstone Pillar	无对应	-
-aether_ii:agiosite_flagstones	Agiosite Flagstones	无对应	-
-aether_ii:agiosite_keystone	Agiosite Keystone	无对应	-
-aether_ii:agiosite_pillar	Agiosite Pillar	无对应	-
-aether_ii:agiosite_slab	天冶石台阶	无对应	-
-aether_ii:agiosite_stairs	天冶石楼梯	无对应	-
-aether_ii:agiosite_wall	Agiosite Wall	无对应	-
-aether_ii:alkahest_purifier	Alkahest Purifier	无对应	-
-aether_ii:altar	祭坛	同名	aether:altar
-aether_ii:amber_darts	Amber Darts	近似	aether:golden_dart
-aether_ii:amber_hourglass	Amber Hourglass	无对应	-
-aether_ii:amberoot_base_beam	Amberoot Base Beam	无对应	-
-aether_ii:amberoot_base_planks	Amberoot Base Planks	无对应	-
-aether_ii:amberoot_beam	Amberoot Beam	无对应	-
-aether_ii:amberoot_bookshelf	Amberoot Bookshelf	无对应	-
-aether_ii:amberoot_button	Amberoot Button	无对应	-
-aether_ii:amberoot_deposit	Amberoot Deposit	无对应	-
-aether_ii:amberoot_door	Amberoot Door	无对应	-
-aether_ii:amberoot_fence	Amberoot Fence	无对应	-
-aether_ii:amberoot_fence_gate	Amberoot Fence Gate	无对应	-
-aether_ii:amberoot_floorboards	Amberoot Floorboards	无对应	-
-aether_ii:amberoot_hanging_sign	Amberoot Hanging Sign	无对应	-
-aether_ii:amberoot_highlight	Amberoot Highlight	无对应	-
-aether_ii:amberoot_leaf_pile	Amberoot Leaf Pile	无对应	-
-aether_ii:amberoot_leaves	金琥珀树叶	近似	aether:golden_oak_leaves
-aether_ii:amberoot_log	Amberoot Log	近似	aether:golden_oak_log
-aether_ii:amberoot_planks	Amberoot Planks	无对应	-
-aether_ii:amberoot_pressure_plate	Amberoot Pressure Plate	无对应	-
-aether_ii:amberoot_sapling	金琥珀树苗	近似	aether:golden_oak_sapling
-aether_ii:amberoot_shelf	Amberoot Shelf	无对应	-
-aether_ii:amberoot_shingles	Amberoot Shingles	无对应	-
-aether_ii:amberoot_sign	Amberoot Sign	无对应	-
-aether_ii:amberoot_slab	Amberoot Slab	无对应	-
-aether_ii:amberoot_small_shingles	Amberoot Small Shingles	无对应	-
-aether_ii:amberoot_stairs	Amberoot Stairs	无对应	-
-aether_ii:amberoot_top_beam	Amberoot Top Beam	无对应	-
-aether_ii:amberoot_top_planks	Amberoot Top Planks	无对应	-
-aether_ii:amberoot_trapdoor	Amberoot Trapdoor	无对应	-
-aether_ii:amberoot_trunk	Amberoot Trunk	无对应	-
-aether_ii:amberoot_wood	金琥珀木	近似	aether:golden_oak_wood
-aether_ii:ambrelinn_moss_block	Ambrelinn Moss Block	无对应	-
-aether_ii:ambrelinn_moss_carpet	Ambrelinn Moss Carpet	无对应	-
-aether_ii:ambrelinn_moss_vines	Ambrelinn Moss Vines	无对应	-
-aether_ii:ambrosium_block	神能晶块	同名	aether:ambrosium_block
-aether_ii:ambrosium_campfire	Ambrosium Campfire	近似	minecraft:campfire
-aether_ii:ambrosium_ore	神能矿石	同名	aether:ambrosium_ore
-aether_ii:ambrosium_shard	神能晶片	同名	aether:ambrosium_shard
-aether_ii:ambrosium_torch	神能火把	同名	aether:ambrosium_torch
-aether_ii:animal_stash	Animal Stash	无对应	-
-aether_ii:antitoxin_vial	Antitoxin Vial	无对应	-
-aether_ii:antivenom_vial	Antivenom Vial	无对应	-
-aether_ii:arctic_burrukai_spawn_egg	Burrukai Spawn Egg	无对应	-
-aether_ii:arctic_ice	Arctic Ice	近似	minecraft:ice
-aether_ii:arctic_kirrid_spawn_egg	Kirrid Spawn Egg	无对应	-
-aether_ii:arctic_packed_ice	Arctic Packed Ice	近似	minecraft:packed_ice
-aether_ii:arctic_snow	Arctic Snow	近似	minecraft:snow
-aether_ii:arctic_snow_block	Arctic Snow Block	近似	minecraft:snow_block
-aether_ii:arctic_snowball	Arctic Snowball	近似	minecraft:snowball
-aether_ii:arctic_taegore_spawn_egg	Taegore Spawn Egg	无对应	-
-aether_ii:arilum	Arilum	无对应	-
-aether_ii:arilum_bulbs	Arilum Bulbs	无对应	-
-aether_ii:arilum_plant	Arilum	无对应	-
-aether_ii:arkenium_alkahest_canister	Arkenium Alkahest Canister	无对应	-
-aether_ii:arkenium_axe	阿肯钢斧	无对应	-
-aether_ii:arkenium_bars	Arkenium Bars	无对应	-
-aether_ii:arkenium_block	Block of Arkenium	无对应	-
-aether_ii:arkenium_boots	阿肯钢靴	无对应	-
-aether_ii:arkenium_canister	Arkenium Canister	无对应	-
-aether_ii:arkenium_chain	Arkenium Chain	无对应	-
-aether_ii:arkenium_chestplate	阿肯钢胸甲	无对应	-
-aether_ii:arkenium_chip	Arkenium Chip	无对应	-
-aether_ii:arkenium_core	Arkenium Core	无对应	-
-aether_ii:arkenium_crossbow	阿肯钢弩	无对应	-
-aether_ii:arkenium_door	阿肯钢门	无对应	-
-aether_ii:arkenium_forge	Arkenium Forge	无对应	-
-aether_ii:arkenium_framed_crude_scatterglass	Arkenium Framed Crude Scatterglass	无对应	-
-aether_ii:arkenium_framed_crude_scatterglass_pane	Arkenium Framed Crude Scatterglass Pane	无对应	-
-aether_ii:arkenium_framed_scatterglass	Arkenium Framed Scatterglass	无对应	-
-aether_ii:arkenium_framed_scatterglass_pane	Arkenium Framed Scatterglass Pane	无对应	-
-aether_ii:arkenium_gloves	阿肯钢手套	无对应	-
-aether_ii:arkenium_hammer	Arkenium Hammer	无对应	-
-aether_ii:arkenium_helmet	阿肯钢盔	无对应	-
-aether_ii:arkenium_hestveil_canister	Arkenium Hestveil Canister	无对应	-
-aether_ii:arkenium_lantern	Arkenium Lantern	无对应	-
-aether_ii:arkenium_leggings	阿肯钢护腿	无对应	-
-aether_ii:arkenium_ore	阿肯钢矿石	无对应	-
-aether_ii:arkenium_pickaxe	阿肯钢镐	无对应	-
-aether_ii:arkenium_pike	Arkenium Pike	无对应	-
-aether_ii:arkenium_plate	阿肯钢材	无对应	-
-aether_ii:arkenium_shield	阿肯钢盾牌	近似	minecraft:shield
-aether_ii:arkenium_shortsword	Arkenium Shortsword	无对应	-
-aether_ii:arkenium_shovel	阿肯钢锹	无对应	-
-aether_ii:arkenium_taluton_spawn_egg	Arkenium Taluton Spawn Egg	无对应	-
-aether_ii:arkenium_trapdoor	Arkenium Trapdoor	无对应	-
-aether_ii:arkenium_trowel	Arkenium Trowel	无对应	-
-aether_ii:artisans_bench	Artisan's Bench	无对应	-
-aether_ii:bandage	Bandage	无对应	-
-aether_ii:beast_pelt	Beast Pelt	近似	minecraft:leather
-aether_ii:beast_pelt_boots	Beast Pelt Boots	近似	minecraft:leather_boots
-aether_ii:beast_pelt_bundle	Beast Pelt Bundle	对应	minecraft:bundle
-aether_ii:beast_pelt_chestplate	Beast Pelt Tunic	近似	minecraft:leather_chestplate
-aether_ii:beast_pelt_gloves	Beast Pelt Gloves	近似	aether:leather_gloves
-aether_ii:beast_pelt_helmet	Beast Pelt Cap	近似	minecraft:leather_helmet
-aether_ii:beast_pelt_leggings	Beast Pelt Pants	近似	minecraft:leather_leggings
-aether_ii:black_arilum_lantern	Black Arilum Lantern	无对应	-
-aether_ii:black_cloudwool	Black Cloudwool	近似	minecraft:black_wool
-aether_ii:black_cloudwool_carpet	Black Cloudwool Carpet	近似	minecraft:black_carpet
-aether_ii:black_skyroot_bed	Black Skyroot Bed	近似	minecraft:black_bed
-aether_ii:blade_poa	Blade Poa	无对应	-
-aether_ii:blooming_arilum	Blooming Arilum	无对应	-
-aether_ii:blooming_arilum_plant	Blooming Arilum	无对应	-
-aether_ii:blue_aercloud	天蓝境云	同名	aether:blue_aercloud
-aether_ii:blue_aercloud_glider	Blue Aercloud Glider	无对应	-
-aether_ii:blue_arilum_lantern	Blue Arilum Lantern	无对应	-
-aether_ii:blue_cloudwool	Blue Cloudwool	近似	minecraft:blue_wool
-aether_ii:blue_cloudwool_carpet	Blue Cloudwool Carpet	近似	minecraft:blue_carpet
-aether_ii:blue_skyroot_bed	Blue Skyroot Bed	近似	minecraft:blue_bed
-aether_ii:blue_swet_spawn_egg	天蓝史维特刷怪蛋	同名	aether:blue_swet_spawn_egg
-aether_ii:blueberry	Blueberry	对应	aether:blue_berry
-aether_ii:blueberry_bush	蓝莓灌木	对应	aether:berry_bush
-aether_ii:blueberry_bush_stem	蓝莓灌木丛	对应	aether:berry_bush_stem
-aether_ii:blueberry_moa_feed	Blueberry Moa Feed	无对应	-
-aether_ii:boss_doorway_block	Boss Doorway Block	无对应	-
-aether_ii:brettl_cane	布雷特蔗	无对应	-
-aether_ii:brettl_flower	Brettl Flower	无对应	-
-aether_ii:brettl_grass	布雷特干草	无对应	-
-aether_ii:brettl_grass_bundle	Brettl Grass Bundle	无对应	-
-aether_ii:brettl_rope	Brettl Rope	近似	minecraft:string
-aether_ii:brexallen_vase	Brexallen Vase	无对应	-
-aether_ii:broken_item	Broken Item	无对应	-
-aether_ii:brown_arilum_lantern	Brown Arilum Lantern	无对应	-
-aether_ii:brown_cloudwool	Brown Cloudwool	近似	minecraft:brown_wool
-aether_ii:brown_cloudwool_carpet	Brown Cloudwool Carpet	近似	minecraft:brown_carpet
-aether_ii:brown_skyroot_bed	Brown Skyroot Bed	近似	minecraft:brown_bed
-aether_ii:bryalinn_moss_block	Bryalinn Moss Block	无对应	-
-aether_ii:bryalinn_moss_carpet	Bryalinn Moss Carpet	无对应	-
-aether_ii:bryalinn_moss_flowers	Bryalinn Moss Flowers	无对应	-
-aether_ii:bryalinn_moss_vines	Bryalinn Moss Vines	无对应	-
-aether_ii:burrukai_plate	Burrukai Plate	无对应	-
-aether_ii:burrukai_plate_boots	Burrukai Plate Boots	无对应	-
-aether_ii:burrukai_plate_chestplate	Burrukai Plate Tunic	无对应	-
-aether_ii:burrukai_plate_gloves	Burrukai Plate Gloves	无对应	-
-aether_ii:burrukai_plate_helmet	Burrukai Plate Cap	无对应	-
-aether_ii:burrukai_plate_leggings	Burrukai Plate Pants	无对应	-
-aether_ii:burrukai_plate_shield	Burrukai Plate Shield	近似	minecraft:shield
-aether_ii:burrukai_rib_cut	Burrukai Rib Cut	无对应	-
-aether_ii:burrukai_ribs	布鲁烤肋	无对应	-
-aether_ii:carrion_cutting	Carrion Cutting	无对应	-
-aether_ii:carrion_sprout_spawn_egg	Carrion Sprout Spawn Egg	无对应	-
-aether_ii:charge_catalyst	Charge Catalyst	无对应	-
-aether_ii:charm_of_agility_1	Charm of Agility I	无对应	-
-aether_ii:charm_of_damage_1	Charm of Damage I	无对应	-
-aether_ii:charm_of_defense_1	Charm of Defense I	无对应	-
-aether_ii:charm_of_dexterity_1	Charm of Dexterity I	无对应	-
-aether_ii:charm_of_efficiency_1	Charm of Efficiency I	无对应	-
-aether_ii:charm_of_health_1	Charm of Health I	无对应	-
-aether_ii:charm_of_knockback_1	Charm of Knockback I	无对应	-
-aether_ii:charm_of_reach_1	Charm of Reach I	无对应	-
-aether_ii:charm_of_resistance_1	Charm of Resistance I	无对应	-
-aether_ii:charm_of_toughness_1	Charm of Toughness I	无对应	-
-aether_ii:cloud_skiff	Cloud Skiff	无对应	-
-aether_ii:cloudtwine	卷云绳	无对应	-
-aether_ii:cloudwool	卷云羊毛	近似	minecraft:white_wool
-aether_ii:cloudwool_bedroll	Cloudwool Bedroll	无对应	-
-aether_ii:cloudwool_carpet	卷云地毯	近似	minecraft:white_carpet
-aether_ii:cloudwool_roofing	Cloudwool Roofing	无对应	-
-aether_ii:coarse_aether_dirt	砂质天壤	近似	aether:aether_dirt
-aether_ii:cockatrice_feather	鸡蛇翎羽	近似	minecraft:feather
-aether_ii:cockatrice_spawn_egg	鸡蛇刷怪蛋	同名	aether:cockatrice_spawn_egg
-aether_ii:cold_aercloud	寒风境云	同名	aether:cold_aercloud
-aether_ii:cold_aercloud_glider	Cold Aercloud Glider	近似	aether:cold_parachute
-aether_ii:corrobonite_block	Block of Corrobonite	无对应	-
-aether_ii:corrobonite_cluster	Corrobonite Cluster	无对应	-
-aether_ii:corrobonite_crystal	Corrobonite Crystal	无对应	-
-aether_ii:corrobonite_ore	Corrobonite Ore	无对应	-
-aether_ii:crude_scatterglass	粗雾面玻璃	无对应	-
-aether_ii:crude_scatterglass_pane	粗雾面玻璃板	无对应	-
-aether_ii:curved_arkenium_bars	Curved Arkenium Bars	无对应	-
-aether_ii:cyan_arilum_lantern	Cyan Arilum Lantern	无对应	-
-aether_ii:cyan_cloudwool	Cyan Cloudwool	近似	minecraft:cyan_wool
-aether_ii:cyan_cloudwool_carpet	Cyan Cloudwool Carpet	近似	minecraft:cyan_carpet
-aether_ii:cyan_skyroot_bed	Cyan Skyroot Bed	近似	minecraft:cyan_bed
-aether_ii:dart_shooter	Dart Shooter	近似	aether:golden_dart_shooter
-aether_ii:detonation_sentry_spawn_egg	Detonation Sentry Spawn Egg	近似	aether:sentry_spawn_egg
-aether_ii:enchanted_aether_grass_block	神沃空叶草方块	同名	aether:enchanted_aether_grass_block
-aether_ii:enchanted_blueberry	神饯蓝莓	对应	aether:enchanted_berry
-aether_ii:enchanted_moa_feed	Enchanted Moa Feed	无对应	-
-aether_ii:enchanted_orange	Enchanted Orange	无对应	-
-aether_ii:enchanted_swet_jelly	Enchanted Swet Jelly	近似	aether:blue_gummy_swet
-aether_ii:enchanted_wyndberry	神饯风莓	无对应	-
-aether_ii:engraved_disc_aerwhale	Engraved Disc	无对应	-
-aether_ii:engraved_disc_approaches	Engraved Disc	无对应	-
-aether_ii:engraved_disc_ascending_dawn	Engraved Disc	对应	aether:music_disc_ascending_dawn
-aether_ii:engraved_disc_chinchilla	Engraved Disc	对应	aether:music_disc_chinchilla
-aether_ii:engraved_disc_demise	Engraved Disc	无对应	-
-aether_ii:engraved_disc_high	Engraved Disc	对应	aether:music_disc_high
-aether_ii:engraved_disc_revolutions	Engraved Disc	无对应	-
-aether_ii:eye_of_the_mimic	Eye of the Mimic	无对应	-
-aether_ii:faded_holystone_base_bricks	Faded Holystone Base Bricks	无对应	-
-aether_ii:faded_holystone_base_pillar	Faded Holystone Base Pillar	无对应	-
-aether_ii:faded_holystone_brick_slab	风化圣石砖台阶	无对应	-
-aether_ii:faded_holystone_brick_stairs	风化圣石砖楼梯	无对应	-
-aether_ii:faded_holystone_brick_wall	Faded Holystone Brick Wall	无对应	-
-aether_ii:faded_holystone_bricks	风化圣石砖	无对应	-
-aether_ii:faded_holystone_capstone_bricks	Faded Holystone Capstone Bricks	无对应	-
-aether_ii:faded_holystone_capstone_pillar	Faded Holystone Capstone Pillar	无对应	-
-aether_ii:faded_holystone_flagstones	Faded Holystone Flagstones	无对应	-
-aether_ii:faded_holystone_headstone	Faded Holystone Headstone	无对应	-
-aether_ii:faded_holystone_keystone	Faded Holystone Keystone	无对应	-
-aether_ii:faded_holystone_pillar	Faded Holystone Pillar	无对应	-
-aether_ii:ferrosite	磁岩	无对应	-
-aether_ii:ferrosite_mud	Ferrosite Mud	无对应	-
-aether_ii:ferrosite_sand	磁沙	无对应	-
-aether_ii:floral_arkenium_bars	Floral Arkenium Bars	无对应	-
-aether_ii:flying_cow_spawn_egg	天翼牛刷怪蛋	同名	aether:flying_cow_spawn_egg
-aether_ii:fossilized_corrobonite	Fossilized Corrobonite	无对应	-
-aether_ii:fossilized_glint	Fossilized Glint	无对应	-
-aether_ii:fossilized_zanite	Fossilized Zanite	无对应	-
-aether_ii:fragile_arctic_ice	Fragile Arctic Ice	无对应	-
-aether_ii:fried_prismallard_egg	Fried Prismallard Egg	无对应	-
-aether_ii:fungal_cache	Fungal Cache	无对应	-
-aether_ii:gel_block	Gel Block	无对应	-
-aether_ii:glint_block	Block of Glint	无对应	-
-aether_ii:glint_coin	Glint Coin	无对应	-
-aether_ii:glint_gemstone	Glint Gemstone	无对应	-
-aether_ii:glint_ore	Glint Ore	无对应	-
-aether_ii:glitterwing_spawn_egg	Glitterwing Spawn Egg	无对应	-
-aether_ii:golden_aercloud	金黄境云	同名	aether:golden_aercloud
-aether_ii:golden_aercloud_glider	Golden Aercloud Glider	近似	aether:golden_parachute
-aether_ii:golden_amber	金琥珀	同名	aether:golden_amber
-aether_ii:golden_amber_block	Block of Golden Amber	无对应	-
-aether_ii:golden_swet_spawn_egg	金黄史维特刷怪蛋	同名	aether:golden_swet_spawn_egg
-aether_ii:golden_wyndberry	Golden Wyndberry	无对应	-
-aether_ii:gravitite_axe	重力晶斧	同名	aether:gravitite_axe
-aether_ii:gravitite_block	重力晶块	无对应	-
-aether_ii:gravitite_boots	重力晶靴	同名	aether:gravitite_boots
-aether_ii:gravitite_chestplate	重力晶胸甲	同名	aether:gravitite_chestplate
-aether_ii:gravitite_core	Gravitite Core	无对应	-
-aether_ii:gravitite_crossbow	重力晶弩	无对应	-
-aether_ii:gravitite_gloves	重力晶拳甲	同名	aether:gravitite_gloves
-aether_ii:gravitite_hammer	Gravitite Hammer	无对应	-
-aether_ii:gravitite_helmet	重力晶盔	同名	aether:gravitite_helmet
-aether_ii:gravitite_leggings	重力晶护腿	同名	aether:gravitite_leggings
-aether_ii:gravitite_ore	重力晶矿石	同名	aether:gravitite_ore
-aether_ii:gravitite_pickaxe	重力晶镐	同名	aether:gravitite_pickaxe
-aether_ii:gravitite_pike	Gravitite Pike	无对应	-
-aether_ii:gravitite_plate	重力晶板	近似	aether:enchanted_gravitite
-aether_ii:gravitite_shield	重力晶盾牌	近似	minecraft:shield
-aether_ii:gravitite_shortsword	Gravitite Shortsword	对应	aether:gravitite_sword
-aether_ii:gravitite_shovel	重力晶锹	同名	aether:gravitite_shovel
-aether_ii:gravitite_taluton_spawn_egg	Gravitite Taluton Spawn Egg	无对应	-
-aether_ii:gravitite_trowel	Gravitite Trowel	对应	aether:gravitite_hoe
-aether_ii:gray_arilum_lantern	Gray Arilum Lantern	无对应	-
-aether_ii:gray_cloudwool	Gray Cloudwool	近似	minecraft:gray_wool
-aether_ii:gray_cloudwool_carpet	Gray Cloudwool Carpet	近似	minecraft:gray_carpet
-aether_ii:gray_skyroot_bed	Gray Skyroot Bed	近似	minecraft:gray_bed
-aether_ii:greatboa_leaf_pile	Greatboa Leaf Pile	无对应	-
-aether_ii:greatboa_leaves	Greatboa Leaves	无对应	-
-aether_ii:greatboa_sapling	Greatboa Sapling	无对应	-
-aether_ii:greatoak_leaf_pile	Greatoak Leaf Pile	无对应	-
-aether_ii:greatoak_leaves	Greatoak Leaves	无对应	-
-aether_ii:greatoak_sapling	Greatoak Sapling	无对应	-
-aether_ii:greatroot_base_beam	Greatroot Base Beam	无对应	-
-aether_ii:greatroot_base_planks	Greatroot Base Planks	无对应	-
-aether_ii:greatroot_beam	天硕木梁	无对应	-
-aether_ii:greatroot_bookshelf	Greatroot Bookshelf	无对应	-
-aether_ii:greatroot_button	天硕木按钮	无对应	-
-aether_ii:greatroot_door	Greatroot Door	无对应	-
-aether_ii:greatroot_fence	天硕木栅栏	无对应	-
-aether_ii:greatroot_fence_gate	天硕木栅栏门	无对应	-
-aether_ii:greatroot_floorboards	Greatroot Floorboards	无对应	-
-aether_ii:greatroot_hanging_sign	Greatroot Hanging Sign	无对应	-
-aether_ii:greatroot_highlight	Greatroot Highlight	无对应	-
-aether_ii:greatroot_leaf_pile	Greatroot Leaf Pile	无对应	-
-aether_ii:greatroot_leaves	Greatroot Leaves	无对应	-
-aether_ii:greatroot_log	Greatroot Log	无对应	-
-aether_ii:greatroot_planks	天硕木板	无对应	-
-aether_ii:greatroot_pressure_plate	天硕木压力板	无对应	-
-aether_ii:greatroot_sapling	Greatroot Sapling	无对应	-
-aether_ii:greatroot_shelf	Greatroot Shelf	无对应	-
-aether_ii:greatroot_shingles	Greatroot Shingles	无对应	-
-aether_ii:greatroot_sign	Greatroot Sign	无对应	-
-aether_ii:greatroot_slab	天硕木台阶	无对应	-
-aether_ii:greatroot_small_shingles	Greatroot Small Shingles	无对应	-
-aether_ii:greatroot_stairs	天硕木楼梯	无对应	-
-aether_ii:greatroot_top_beam	Greatroot Top Beam	无对应	-
-aether_ii:greatroot_top_planks	Greatroot Top Planks	无对应	-
-aether_ii:greatroot_trapdoor	Greatroot Trapdoor	无对应	-
-aether_ii:greatroot_trunk	Greatroot Trunk	无对应	-
-aether_ii:greatroot_wood	天硕木	无对应	-
-aether_ii:green_aercloud	草绿境云	无对应	-
-aether_ii:green_arilum_lantern	Green Arilum Lantern	无对应	-
-aether_ii:green_cloudwool	Green Cloudwool	近似	minecraft:green_wool
-aether_ii:green_cloudwool_carpet	Green Cloudwool Carpet	近似	minecraft:green_carpet
-aether_ii:green_skyroot_bed	Green Skyroot Bed	近似	minecraft:green_bed
-aether_ii:gridded_quicksoil_glass	Gridded Quicksoil Glass	无对应	-
-aether_ii:gridded_quicksoil_glass_pane	Gridded Quicksoil Glass Pane	无对应	-
-aether_ii:guardian_donation_box	Guardian Donation Box	无对应	-
-aether_ii:guardian_lamp	Guardian Lamp	无对应	-
-aether_ii:guardian_log	Guardian Log	无对应	-
-aether_ii:guardian_log_slab	Guardian Log Slab	无对应	-
-aether_ii:guardian_pew	Guardian Pew	无对应	-
-aether_ii:guardian_roots	Guardian Roots	无对应	-
-aether_ii:guardian_trunk	Guardian Trunk	无对应	-
-aether_ii:guardian_wood	Guardian Wood	无对应	-
-aether_ii:guardian_wood_slab	Guardian Wood Slab	无对应	-
-aether_ii:guidebook_page	Guidebook Page	无对应	-
-aether_ii:hammer_of_demolition	Hammer of Demolition	无对应	-
-aether_ii:hanging_undergrowth	Hanging Undergrowth	无对应	-
-aether_ii:healing_stone	治愈灵石	同名	aether:healing_stone
-aether_ii:hesperose	Hesperose	无对应	-
-aether_ii:highfields_burrukai_spawn_egg	Burrukai Spawn Egg	无对应	-
-aether_ii:highfields_kirrid_spawn_egg	Kirrid Spawn Egg	无对应	-
-aether_ii:highfields_taegore_spawn_egg	Taegore Spawn Egg	无对应	-
-aether_ii:holpupea	Holpupea	无对应	-
-aether_ii:holystone	圣石	同名	aether:holystone
-aether_ii:holystone_axe	圣石斧	同名	aether:holystone_axe
-aether_ii:holystone_base_bricks	Holystone Base Bricks	无对应	-
-aether_ii:holystone_base_pillar	Holystone Base Pillar	无对应	-
-aether_ii:holystone_bookshelf	圣石书架	近似	minecraft:bookshelf
-aether_ii:holystone_brick_slab	圣石砖台阶	同名	aether:holystone_brick_slab
-aether_ii:holystone_brick_stairs	圣石砖楼梯	同名	aether:holystone_brick_stairs
-aether_ii:holystone_brick_wall	圣石砖墙	同名	aether:holystone_brick_wall
-aether_ii:holystone_bricks	圣石砖	同名	aether:holystone_bricks
-aether_ii:holystone_button	圣石按钮	同名	aether:holystone_button
-aether_ii:holystone_capstone_bricks	Holystone Capstone Bricks	无对应	-
-aether_ii:holystone_capstone_pillar	Holystone Capstone Pillar	无对应	-
-aether_ii:holystone_crossbow	圣石重弩	无对应	-
-aether_ii:holystone_flagstones	Holystone Flagstones	无对应	-
-aether_ii:holystone_furnace	圣石炉	近似	minecraft:furnace
-aether_ii:holystone_hammer	Holystone Hammer	无对应	-
-aether_ii:holystone_headstone	Holystone Headstone	无对应	-
-aether_ii:holystone_keystone	Holystone Keystone	无对应	-
-aether_ii:holystone_lever	Holystone Lever	近似	minecraft:lever
-aether_ii:holystone_pickaxe	圣石镐	同名	aether:holystone_pickaxe
-aether_ii:holystone_pike	Holystone Pike	无对应	-
-aether_ii:holystone_pillar	Holystone Pillar	无对应	-
-aether_ii:holystone_pressure_plate	圣石压力板	同名	aether:holystone_pressure_plate
-aether_ii:holystone_quartz_ore	Holystone Quartz Ore	无对应	-
-aether_ii:holystone_rock	圣岩	无对应	-
-aether_ii:holystone_shortsword	Holystone Shortsword	对应	aether:holystone_sword
-aether_ii:holystone_shovel	圣石锹	同名	aether:holystone_shovel
-aether_ii:holystone_slab	圣石台阶	同名	aether:holystone_slab
-aether_ii:holystone_smoker	Holystone Smoker	近似	minecraft:smoker
-aether_ii:holystone_stairs	圣石楼梯	同名	aether:holystone_stairs
-aether_ii:holystone_trowel	Holystone Trowel	对应	aether:holystone_hoe
-aether_ii:holystone_vase	Holystone Vase	无对应	-
-aether_ii:holystone_wall	圣石墙	同名	aether:holystone_wall
-aether_ii:icestone	冰石	同名	aether:icestone
-aether_ii:icestone_base_bricks	Icestone Base Bricks	无对应	-
-aether_ii:icestone_base_pillar	Icestone Base Pillar	无对应	-
-aether_ii:icestone_bricks	冰砖	无对应	-
-aether_ii:icestone_bricks_slab	冰砖台阶	无对应	-
-aether_ii:icestone_bricks_stairs	冰砖楼梯	无对应	-
-aether_ii:icestone_bricks_wall	冰砖墙	无对应	-
-aether_ii:icestone_capstone_bricks	Icestone Capstone Bricks	无对应	-
-aether_ii:icestone_capstone_pillar	Icestone Capstone Pillar	无对应	-
-aether_ii:icestone_flagstones	Icestone Flagstones	无对应	-
-aether_ii:icestone_keystone	Icestone Keystone	无对应	-
-aether_ii:icestone_pendant	Icestone Pendant	对应	aether:ice_pendant
-aether_ii:icestone_pillar	Icestone Pillar	无对应	-
-aether_ii:icestone_slab	冰石台阶	同名	aether:icestone_slab
-aether_ii:icestone_stairs	冰石楼梯	同名	aether:icestone_stairs
-aether_ii:icestone_wall	冰石石墙	同名	aether:icestone_wall
-aether_ii:ichorite	Ichorite	无对应	-
-aether_ii:ichorite_base_bricks	Ichorite Base Bricks	无对应	-
-aether_ii:ichorite_base_pillar	Ichorite Base Pillar	无对应	-
-aether_ii:ichorite_brick_slab	Ichorite Brick Slab	无对应	-
-aether_ii:ichorite_brick_stairs	Ichorite Brick Stairs	无对应	-
-aether_ii:ichorite_brick_wall	Ichorite Brick Wall	无对应	-
-aether_ii:ichorite_bricks	Ichorite Bricks	无对应	-
-aether_ii:ichorite_capstone_bricks	Ichorite Capstone Bricks	无对应	-
-aether_ii:ichorite_capstone_pillar	Ichorite Capstone Pillar	无对应	-
-aether_ii:ichorite_flagstones	Ichorite Flagstones	无对应	-
-aether_ii:ichorite_keystone	Ichorite Keystone	无对应	-
-aether_ii:ichorite_pillar	Ichorite Pillar	无对应	-
-aether_ii:ichorite_runestone	Ichorite Runestone	无对应	-
-aether_ii:ichorite_slab	Ichorite Slab	无对应	-
-aether_ii:ichorite_stairs	Ichorite Stairs	无对应	-
-aether_ii:ichorite_wall	Ichorite Wall	无对应	-
-aether_ii:inert_arkenium	Inert Arkenium	无对应	-
-aether_ii:inert_arkenium_block	Block of Inert Arkenium	无对应	-
-aether_ii:inert_gravitite	Inert Gravitite	无对应	-
-aether_ii:inert_gravitite_block	Block of Inert Gravitite	无对应	-
-aether_ii:infected_log	Infected Log	无对应	-
-aether_ii:infected_log_slab	Infected Log Slab	无对应	-
-aether_ii:infected_trunk	Infected Trunk	无对应	-
-aether_ii:infected_wood	Infected Wood	无对应	-
-aether_ii:infected_wood_slab	Infected Wood Slab	无对应	-
-aether_ii:irradiated_armor	辐化装甲	无对应	-
-aether_ii:irradiated_chunk	辐化原料	无对应	-
-aether_ii:irradiated_dust	辐化粉尘	无对应	-
-aether_ii:irradiated_dust_block	Irradiated Dust Block	无对应	-
-aether_ii:irradiated_greatboa_leaf_pile	Irradiated Greatboa Leaf Pile	无对应	-
-aether_ii:irradiated_greatboa_leaves	Irradiated Greatboa Leaves	无对应	-
-aether_ii:irradiated_greatoak_leaf_pile	Irradiated Greatoak Leaf Pile	无对应	-
-aether_ii:irradiated_greatoak_leaves	Irradiated Greatoak Leaves	无对应	-
-aether_ii:irradiated_greatroot_leaf_pile	Irradiated Greatroot Leaf Pile	无对应	-
-aether_ii:irradiated_greatroot_leaves	Irradiated Greatroot Leaves	无对应	-
-aether_ii:irradiated_holystone	Irradiated Holystone	无对应	-
-aether_ii:irradiated_holystone_slab	Irradiated Holystone Slab	无对应	-
-aether_ii:irradiated_holystone_stairs	Irradiated Holystone Stairs	无对应	-
-aether_ii:irradiated_holystone_wall	Irradiated Holystone Wall	无对应	-
-aether_ii:irradiated_skybirch_leaf_pile	Irradiated Skybirch Leaf Pile	无对应	-
-aether_ii:irradiated_skybirch_leaves	Irradiated Skybirch Leaves	无对应	-
-aether_ii:irradiated_skypine_leaf_pile	Irradiated Skypine Leaf Pile	无对应	-
-aether_ii:irradiated_skypine_leaves	Irradiated Skypine Leaves	无对应	-
-aether_ii:irradiated_skyplane_leaf_pile	Irradiated Skyplane Leaf Pile	无对应	-
-aether_ii:irradiated_skyplane_leaves	Irradiated Skyplane Leaves	无对应	-
-aether_ii:irradiated_skyroot_leaf_pile	Irradiated Skyroot Leaf Pile	无对应	-
-aether_ii:irradiated_skyroot_leaves	Irradiated Skyroot Leaves	无对应	-
-aether_ii:irradiated_tool	辐化工具	无对应	-
-aether_ii:irradiated_weapon	Irradiated Weapon	无对应	-
-aether_ii:irradiated_wisproot_leaf_pile	Irradiated Wisproot Leaf Pile	无对应	-
-aether_ii:irradiated_wisproot_leaves	Irradiated Wisproot Leaves	无对应	-
-aether_ii:irradiated_wisptop_leaf_pile	Irradiated Wisptop Leaf Pile	无对应	-
-aether_ii:irradiated_wisptop_leaves	Irradiated Wisptop Leaves	无对应	-
-aether_ii:kinetic_thrusters	Kinetic Thrusters	无对应	-
-aether_ii:kirrid_cutlet	科里羊排	无对应	-
-aether_ii:kirrid_loin	科里后腰	无对应	-
-aether_ii:kirrid_plate	Kirrid Plate	无对应	-
-aether_ii:large_arctic_ice_crystal	Large Arctic Ice Crystal	无对应	-
-aether_ii:large_moa_saddlebag	Large Moa Saddlebag	无对应	-
-aether_ii:lasso	Brettl Lasso	近似	minecraft:lead
-aether_ii:light_blue_arilum_lantern	Light Blue Arilum Lantern	无对应	-
-aether_ii:light_blue_cloudwool	Light Blue Cloudwool	近似	minecraft:light_blue_wool
-aether_ii:light_blue_cloudwool_carpet	Light Blue Cloudwool Carpet	近似	minecraft:light_blue_carpet
-aether_ii:light_blue_skyroot_bed	Light Blue Skyroot Bed	近似	minecraft:light_blue_bed
-aether_ii:light_gray_arilum_lantern	Light Gray Arilum Lantern	无对应	-
-aether_ii:light_gray_cloudwool	Light Gray Cloudwool	近似	minecraft:light_gray_wool
-aether_ii:light_gray_cloudwool_carpet	Light Gray Cloudwool Carpet	近似	minecraft:light_gray_carpet
-aether_ii:light_gray_skyroot_bed	Light Gray Skyroot Bed	近似	minecraft:light_gray_bed
-aether_ii:lilichime	Lilichime	无对应	-
-aether_ii:lime_arilum_lantern	Lime Arilum Lantern	无对应	-
-aether_ii:lime_cloudwool	Lime Cloudwool	近似	minecraft:lime_wool
-aether_ii:lime_cloudwool_carpet	Lime Cloudwool Carpet	近似	minecraft:lime_carpet
-aether_ii:lime_skyroot_bed	Lime Skyroot Bed	近似	minecraft:lime_bed
-aether_ii:locked_block	Locked Block	无对应	-
-aether_ii:lucent_guardian_roots	Lucent Guardian Roots	无对应	-
-aether_ii:magenta_arilum_lantern	Magenta Arilum Lantern	无对应	-
-aether_ii:magenta_cloudwool	Magenta Cloudwool	近似	minecraft:magenta_wool
-aether_ii:magenta_cloudwool_carpet	Magenta Cloudwool Carpet	近似	minecraft:magenta_carpet
-aether_ii:magenta_skyroot_bed	Magenta Skyroot Bed	近似	minecraft:magenta_bed
-aether_ii:magnetic_burrukai_spawn_egg	Burrukai Spawn Egg	无对应	-
-aether_ii:magnetic_kirrid_spawn_egg	Kirrid Spawn Egg	无对应	-
-aether_ii:magnetic_shroom	磁地蘑菇	无对应	-
-aether_ii:magnetic_shroom_block	Magnetic Shroom Block	无对应	-
-aether_ii:magnetic_shroom_stem	Magnetic Shroom Stem	无对应	-
-aether_ii:magnetic_taegore_spawn_egg	Taegore Spawn Egg	无对应	-
-aether_ii:marbled_base_bricks	Marbled Base Bricks	无对应	-
-aether_ii:marbled_base_pillar	Marbled Base Pillar	无对应	-
-aether_ii:marbled_brick_slab	Marbled Brick Slab	无对应	-
-aether_ii:marbled_brick_stairs	Marbled Brick Stairs	无对应	-
-aether_ii:marbled_brick_wall	Marbled Brick Wall	无对应	-
-aether_ii:marbled_bricks	Marbled Bricks	无对应	-
-aether_ii:marbled_capstone_bricks	Marbled Capstone Bricks	无对应	-
-aether_ii:marbled_capstone_pillar	Marbled Capstone Pillar	无对应	-
-aether_ii:marbled_flagstones	Marbled Flagstones	无对应	-
-aether_ii:marbled_ichorite	Marbled Ichorite	无对应	-
-aether_ii:marbled_ichorite_slab	Marbled Ichorite Slab	无对应	-
-aether_ii:marbled_ichorite_stairs	Marbled Ichorite Stairs	无对应	-
-aether_ii:marbled_ichorite_wall	Marbled Ichorite Wall	无对应	-
-aether_ii:marbled_keystone	Marbled Keystone	无对应	-
-aether_ii:marbled_pillar	Marbled Pillar	无对应	-
-aether_ii:medium_aether_grass	Medium Aether Grass	无对应	-
-aether_ii:medium_arctic_ice_crystal	Medium Arctic Ice Crystal	无对应	-
-aether_ii:moa_egg	恐鸟蛋	近似	aether:blue_moa_egg
-aether_ii:moa_feather	恐鸟羽毛	近似	minecraft:feather
-aether_ii:moa_feed	Moa Feed	无对应	-
-aether_ii:moa_saddle	恐鸟鞍鞯	近似	minecraft:saddle
-aether_ii:moa_saddlebag	Moa Saddlebag	无对应	-
-aether_ii:moa_spawn_egg	恐鸟刷怪蛋	同名	aether:moa_spawn_egg
-aether_ii:mossy_holystone	圣苔石	同名	aether:mossy_holystone
-aether_ii:mossy_holystone_slab	圣苔石台阶	同名	aether:mossy_holystone_slab
-aether_ii:mossy_holystone_stairs	圣苔石楼梯	同名	aether:mossy_holystone_stairs
-aether_ii:mossy_holystone_wall	圣苔石墙	同名	aether:mossy_holystone_wall
-aether_ii:mossy_wisproot_log	Mossy Wisproot Log	无对应	-
-aether_ii:mossy_wisproot_log_base	Mossy Wisproot Log Base	无对应	-
-aether_ii:mossy_wisproot_trunk	Mossy Wisproot Trunk	无对应	-
-aether_ii:mossy_wisproot_wood	Mossy Wisproot Wood	无对应	-
-aether_ii:mural	Mural	无对应	-
-aether_ii:mural_item	Mural	无对应	-
-aether_ii:music_block	Music Block	无对应	-
-aether_ii:music_player	Music Player	无对应	-
-aether_ii:mycelial_aether_dirt	Mycelial Aether Dirt	近似	aether:aether_dirt
-aether_ii:neptune_boots	海皇战靴	同名	aether:neptune_boots
-aether_ii:neptune_chestplate	海皇胸甲	同名	aether:neptune_chestplate
-aether_ii:neptune_gloves	Neptune Gauntlets	同名	aether:neptune_gloves
-aether_ii:neptune_helmet	海皇头盔	同名	aether:neptune_helmet
-aether_ii:neptune_leggings	海皇护腿	同名	aether:neptune_leggings
-aether_ii:neptune_scale	Neptune Scale	无对应	-
-aether_ii:orange	橙子	无对应	-
-aether_ii:orange_arilum_lantern	Orange Arilum Lantern	无对应	-
-aether_ii:orange_cloudwool	Orange Cloudwool	近似	minecraft:orange_wool
-aether_ii:orange_cloudwool_carpet	Orange Cloudwool Carpet	近似	minecraft:orange_carpet
-aether_ii:orange_skyroot_bed	Orange Skyroot Bed	近似	minecraft:orange_bed
-aether_ii:orange_tree	橙子树	无对应	-
-aether_ii:outpost_campfire	哨营篝火	无对应	-
-aether_ii:patterned_arkenium_bars	Patterned Arkenium Bars	无对应	-
-aether_ii:phyg_spawn_egg	飞天猪刷怪蛋	同名	aether:phyg_spawn_egg
-aether_ii:pink_arilum_lantern	Pink Arilum Lantern	无对应	-
-aether_ii:pink_cloudwool	Pink Cloudwool	近似	minecraft:pink_wool
-aether_ii:pink_cloudwool_carpet	Pink Cloudwool Carpet	近似	minecraft:pink_carpet
-aether_ii:pink_skyroot_bed	Pink Skyroot Bed	近似	minecraft:pink_bed
-aether_ii:pluracian	Pluracian	无对应	-
-aether_ii:poasprout	Poasprout	无对应	-
-aether_ii:pointed_holystone	Pointed Holystone	无对应	-
-aether_ii:pointed_ichorite	Pointed Ichorite	无对应	-
-aether_ii:prayer_candle	Prayer Candle	无对应	-
-aether_ii:prismallard_egg	Prismallard Egg	近似	minecraft:egg
-aether_ii:prismallard_feather	Prismallard Feather	近似	minecraft:feather
-aether_ii:prismallard_leg	Prismallard Leg	无对应	-
-aether_ii:prismallard_roast	Prismallard Roast	无对应	-
-aether_ii:prismallard_spawn_egg	Prismallard Spawn Egg	无对应	-
-aether_ii:purple_aercloud	幻紫境云	无对应	-
-aether_ii:purple_aercloud_glider	Purple Aercloud Glider	无对应	-
-aether_ii:purple_arilum_lantern	Purple Arilum Lantern	无对应	-
-aether_ii:purple_cloudwool	Purple Cloudwool	近似	minecraft:purple_wool
-aether_ii:purple_cloudwool_carpet	Purple Cloudwool Carpet	近似	minecraft:purple_carpet
-aether_ii:purple_skyroot_bed	Purple Skyroot Bed	近似	minecraft:purple_bed
-aether_ii:quicksoil	速沙	同名	aether:quicksoil
-aether_ii:quicksoil_glass	速沙玻璃	同名	aether:quicksoil_glass
-aether_ii:quicksoil_glass_pane	速沙玻璃板	同名	aether:quicksoil_glass_pane
-aether_ii:raw_taegore_meat	Raw Taegore Meat	无对应	-
-aether_ii:red_arilum_lantern	Red Arilum Lantern	无对应	-
-aether_ii:red_cloudwool	Red Cloudwool	近似	minecraft:red_wool
-aether_ii:red_cloudwool_carpet	Red Cloudwool Carpet	近似	minecraft:red_carpet
-aether_ii:red_skyroot_bed	Red Skyroot Bed	近似	minecraft:red_bed
-aether_ii:resonant_stone	Resonant Stone	无对应	-
-aether_ii:roasted_skyroot_lizard_on_a_stick	烤天根树蜥串	无对应	-
-aether_ii:rotgrowth_vines	Rotgrowth Vines	无对应	-
-aether_ii:rotshroom	Rotshroom	无对应	-
-aether_ii:rotshroom_block	Rotshroom Block	无对应	-
-aether_ii:rotshroom_cluster	Rotshroom Cluster	无对应	-
-aether_ii:rotshroom_slab	Rotshroom Slab	无对应	-
-aether_ii:rotshroom_stem	Rotshroom Stem	无对应	-
-aether_ii:rotshroom_toadstool	Rotshroom Toadstool	无对应	-
-aether_ii:rusted_ferrosite	锈磁岩	无对应	-
-aether_ii:rustic_arkenium_bars	Rustic Arkenium Bars	无对应	-
-aether_ii:rustic_arkenium_lantern	Rustic Arkenium Lantern	无对应	-
-aether_ii:rustic_curved_arkenium_bars	Rustic Curved Arkenium Bars	无对应	-
-aether_ii:rustic_floral_arkenium_bars	Rustic Floral Arkenium Bars	无对应	-
-aether_ii:rustic_patterned_arkenium_bars	Rustic Patterned Arkenium Bars	无对应	-
-aether_ii:sage_chest	Sage Chest	无对应	-
-aether_ii:satival_bulb	Satival Bulb	无对应	-
-aether_ii:satival_shoot	Satival Shoot	无对应	-
-aether_ii:scatterglass	雾面玻璃	无对应	-
-aether_ii:scatterglass_bolt	Scatterglass Bolt	无对应	-
-aether_ii:scatterglass_pane	雾面玻璃板	无对应	-
-aether_ii:scatterglass_shard	Scatterglass Shard	无对应	-
-aether_ii:scatterglass_vial	Scatterglass Vial	无对应	-
-aether_ii:secret_amberoot_door	Secret Amberoot Door	无对应	-
-aether_ii:secret_amberoot_trapdoor	Secret Amberoot Trapdoor	无对应	-
-aether_ii:secret_greatroot_door	Secret Greatroot Door	无对应	-
-aether_ii:secret_greatroot_trapdoor	Secret Greatroot Trapdoor	无对应	-
-aether_ii:secret_skyroot_door	伪装天根木门	无对应	-
-aether_ii:secret_skyroot_trapdoor	伪装天根木活板门	无对应	-
-aether_ii:secret_wisproot_door	Secret Wisproot Door	无对应	-
-aether_ii:secret_wisproot_trapdoor	Secret Wisproot Trapdoor	无对应	-
-aether_ii:sentry_base_bricks	Sentry Base Bricks	无对应	-
-aether_ii:sentry_base_pillar	Sentry Base Pillar	无对应	-
-aether_ii:sentry_boots	哨卫长靴	同名	aether:sentry_boots
-aether_ii:sentry_brick_slab	Sentry Brick Slab	无对应	-
-aether_ii:sentry_brick_stairs	Sentry Brick Stairs	无对应	-
-aether_ii:sentry_brick_wall	Sentry Brick Wall	无对应	-
-aether_ii:sentry_bricks	Sentry Bricks	无对应	-
-aether_ii:sentry_button	Sentry Button	无对应	-
-aether_ii:sentry_capstone_bricks	Sentry Capstone Bricks	无对应	-
-aether_ii:sentry_capstone_pillar	Sentry Capstone Pillar	无对应	-
-aether_ii:sentry_crate	Sentry Crate	无对应	-
-aether_ii:sentry_crate_mimic_spawn_egg	Sentry Crate Mimic Spawn Egg	近似	aether:mimic_spawn_egg
-aether_ii:sentry_flagstones	Sentry Flagstones	无对应	-
-aether_ii:sentry_golem_spawn_egg	Sentry Golem Spawn Egg	无对应	-
-aether_ii:sentry_lightstone	Sentry Lightstone	无对应	-
-aether_ii:sentry_pillar	Sentry Pillar	无对应	-
-aether_ii:sentry_servo	Sentry Servo	无对应	-
-aether_ii:sentry_spawner	Sentry Spawner	无对应	-
-aether_ii:sentry_tile	Sentry Tile	无对应	-
-aether_ii:sentry_trap	Sentry Trap	无对应	-
-aether_ii:shayelinn_moss_block	Shayelinn Moss Block	无对应	-
-aether_ii:shayelinn_moss_carpet	Shayelinn Moss Carpet	无对应	-
-aether_ii:shayelinn_moss_vines	Shayelinn Moss Vines	无对应	-
-aether_ii:sheepuff_spawn_egg	云跳羊刷怪蛋	同名	aether:sheepuff_spawn_egg
-aether_ii:shelf_rotshroom	Shelf Rotshroom	无对应	-
-aether_ii:shelf_rotshroom_slab	Shelf Rotshroom Slab	无对应	-
-aether_ii:shield_fern	Shield Fern	无对应	-
-aether_ii:shifting_glass	Shifting Glass	无对应	-
-aether_ii:shimmering_silt	Shimmering Silt	无对应	-
-aether_ii:short_aether_grass	Short Aether Grass	近似	minecraft:short_grass
-aether_ii:shroudwing_spawn_egg	Shroudwing Spawn Egg	无对应	-
-aether_ii:skephid_spawn_egg	Skephid Spawn Egg	无对应	-
-aether_ii:sky_roots	Sky Roots	无对应	-
-aether_ii:skybirch_leaf_pile	Skybirch Leaf Pile	无对应	-
-aether_ii:skybirch_leaves	Skybirch Leaves	无对应	-
-aether_ii:skybirch_sapling	Skybirch Sapling	无对应	-
-aether_ii:skypine_leaf_pile	Skypine Leaf Pile	无对应	-
-aether_ii:skypine_leaves	Skypine Leaves	无对应	-
-aether_ii:skypine_sapling	Skypine Sapling	无对应	-
-aether_ii:skyplane_leaf_pile	Skyplane Leaf Pile	无对应	-
-aether_ii:skyplane_leaves	Skyplane Leaves	无对应	-
-aether_ii:skyplane_sapling	Skyplane Sapling	无对应	-
-aether_ii:skyroot_axe	天根木斧	同名	aether:skyroot_axe
-aether_ii:skyroot_axolotl_bucket	天根桶装美西螈	同名	aether:skyroot_axolotl_bucket
-aether_ii:skyroot_barrel	Skyroot Barrel	近似	minecraft:barrel
-aether_ii:skyroot_base_beam	Skyroot Base Beam	无对应	-
-aether_ii:skyroot_base_planks	Skyroot Base Planks	无对应	-
-aether_ii:skyroot_beam	天根木梁	无对应	-
-aether_ii:skyroot_bed	天根床	同名	aether:skyroot_bed
-aether_ii:skyroot_bookshelf	天根木书架	同名	aether:skyroot_bookshelf
-aether_ii:skyroot_bucket	天根木桶	同名	aether:skyroot_bucket
-aether_ii:skyroot_button	天根木按钮	同名	aether:skyroot_button
-aether_ii:skyroot_chest	天根木箱	近似	minecraft:chest
-aether_ii:skyroot_cod_bucket	天根鳕鱼桶	同名	aether:skyroot_cod_bucket
-aether_ii:skyroot_crafting_table	天根木工作台	近似	minecraft:crafting_table
-aether_ii:skyroot_crossbow	天根木弩	无对应	-
-aether_ii:skyroot_door	天根木门	同名	aether:skyroot_door
-aether_ii:skyroot_fence	天根木栅栏	同名	aether:skyroot_fence
-aether_ii:skyroot_fence_gate	天根木栅栏门	同名	aether:skyroot_fence_gate
-aether_ii:skyroot_floorboards	Skyroot Floorboards	无对应	-
-aether_ii:skyroot_framed_crude_scatterglass	Skyroot Framed Crude Scatterglass	无对应	-
-aether_ii:skyroot_framed_crude_scatterglass_pane	Skyroot Framed Crude Scatterglass Pane	无对应	-
-aether_ii:skyroot_framed_scatterglass	Skyroot Framed Scatterglass	无对应	-
-aether_ii:skyroot_framed_scatterglass_pane	Skyroot Framed Scatterglass Pane	无对应	-
-aether_ii:skyroot_hammer	Skyroot Hammer	无对应	-
-aether_ii:skyroot_hanging_sign	悬挂式天根木告示牌	同名	aether:skyroot_hanging_sign
-aether_ii:skyroot_highlight	Skyroot Highlight	无对应	-
-aether_ii:skyroot_ladder	天根木梯	近似	minecraft:ladder
-aether_ii:skyroot_leaf_pile	Skyroot Leaf Pile	近似	minecraft:leaf_litter
-aether_ii:skyroot_leaves	天根树叶	同名	aether:skyroot_leaves
-aether_ii:skyroot_lizard_on_a_stick	生天根树蜥串	无对应	-
-aether_ii:skyroot_lizard_spawn_egg	Skyroot Lizard Spawn Egg	无对应	-
-aether_ii:skyroot_log	天根原木	同名	aether:skyroot_log
-aether_ii:skyroot_milk_bucket	天根牛奶桶	同名	aether:skyroot_milk_bucket
-aether_ii:skyroot_pickaxe	天根木镐	同名	aether:skyroot_pickaxe
-aether_ii:skyroot_pike	Skyroot Pike	无对应	-
-aether_ii:skyroot_pinecone	Skyroot Pinecone	无对应	-
-aether_ii:skyroot_planks	天根木板	同名	aether:skyroot_planks
-aether_ii:skyroot_powder_snow_bucket	天根细雪桶	同名	aether:skyroot_powder_snow_bucket
-aether_ii:skyroot_pressure_plate	天根木压力板	同名	aether:skyroot_pressure_plate
-aether_ii:skyroot_pufferfish_bucket	天根河豚桶	同名	aether:skyroot_pufferfish_bucket
-aether_ii:skyroot_salmon_bucket	天根鲑鱼桶	同名	aether:skyroot_salmon_bucket
-aether_ii:skyroot_sapling	天根木幼苗	同名	aether:skyroot_sapling
-aether_ii:skyroot_shelf	Skyroot Shelf	近似	minecraft:oak_shelf
-aether_ii:skyroot_shield	天根木盾牌	近似	minecraft:shield
-aether_ii:skyroot_shingles	Skyroot Shingles	无对应	-
-aether_ii:skyroot_shortsword	Skyroot Shortsword	对应	aether:skyroot_sword
-aether_ii:skyroot_shovel	天根木锹	同名	aether:skyroot_shovel
-aether_ii:skyroot_sign	天根告示牌	同名	aether:skyroot_sign
-aether_ii:skyroot_slab	天根木台阶	同名	aether:skyroot_slab
-aether_ii:skyroot_small_shingles	Skyroot Small Shingles	无对应	-
-aether_ii:skyroot_stairs	天根木楼梯	同名	aether:skyroot_stairs
-aether_ii:skyroot_stick	天根木棍	同名	aether:skyroot_stick
-aether_ii:skyroot_tadpole_bucket	天根蝌蚪桶	同名	aether:skyroot_tadpole_bucket
-aether_ii:skyroot_top_beam	Skyroot Top Beam	无对应	-
-aether_ii:skyroot_top_planks	Skyroot Top Planks	无对应	-
-aether_ii:skyroot_trapdoor	天根木活板门	同名	aether:skyroot_trapdoor
-aether_ii:skyroot_tropical_fish_bucket	天根热带鱼桶	同名	aether:skyroot_tropical_fish_bucket
-aether_ii:skyroot_trowel	Skyroot Trowel	对应	aether:skyroot_hoe
-aether_ii:skyroot_trunk	Skyroot Trunk	无对应	-
-aether_ii:skyroot_twig	Skyroot Twig	无对应	-
-aether_ii:skyroot_water_bucket	天根水桶	同名	aether:skyroot_water_bucket
-aether_ii:skyroot_wood	天根木	同名	aether:skyroot_wood
-aether_ii:slider_spawn_egg	滑行魔石刷怪蛋	同名	aether:slider_spawn_egg
-aether_ii:small_arctic_ice_crystal	Small Arctic Ice Crystal	无对应	-
-aether_ii:smooth_ichorite	Smooth Ichorite	无对应	-
-aether_ii:smooth_ichorite_slab	Smooth Ichorite Slab	无对应	-
-aether_ii:smooth_ichorite_stairs	Smooth Ichorite Stairs	无对应	-
-aether_ii:smooth_ichorite_wall	Smooth Ichorite Wall	无对应	-
-aether_ii:splint	Splint	无对应	-
-aether_ii:spotted_magnetic_shroom_block	Spotted Magnetic Shroom Block	无对应	-
-aether_ii:storm_aercloud	风暴境云	无对应	-
-aether_ii:stripped_amberoot_log	Stripped Amberoot Log	无对应	-
-aether_ii:stripped_amberoot_trunk	Stripped Amberoot Trunk	无对应	-
-aether_ii:stripped_amberoot_wood	Stripped Amberoot Wood	无对应	-
-aether_ii:stripped_greatroot_log	Stripped Greatroot Log	无对应	-
-aether_ii:stripped_greatroot_trunk	Stripped Greatroot Trunk	无对应	-
-aether_ii:stripped_greatroot_wood	Stripped Greatroot Wood	无对应	-
-aether_ii:stripped_guardian_log	Stripped Guardian Log	无对应	-
-aether_ii:stripped_guardian_log_slab	Stripped Guardian Log Slab	无对应	-
-aether_ii:stripped_guardian_trunk	Stripped Guardian Trunk	无对应	-
-aether_ii:stripped_guardian_wood	Stripped Guardian Wood	无对应	-
-aether_ii:stripped_guardian_wood_slab	Stripped Guardian Wood Slab	无对应	-
-aether_ii:stripped_infected_log	Stripped Infected Log	无对应	-
-aether_ii:stripped_infected_log_slab	Stripped Infected Log Slab	无对应	-
-aether_ii:stripped_infected_trunk	Stripped Infected Trunk	无对应	-
-aether_ii:stripped_infected_wood	Stripped Infected Wood	无对应	-
-aether_ii:stripped_infected_wood_slab	Stripped Infected Wood Slab	无对应	-
-aether_ii:stripped_skyroot_log	去皮天根木	同名	aether:stripped_skyroot_log
-aether_ii:stripped_skyroot_trunk	Stripped Skyroot Trunk	无对应	-
-aether_ii:stripped_skyroot_wood	去皮天根木材	同名	aether:stripped_skyroot_wood
-aether_ii:stripped_wisproot_log	Stripped Wisproot Log	无对应	-
-aether_ii:stripped_wisproot_trunk	Stripped Wisproot Trunk	无对应	-
-aether_ii:stripped_wisproot_wood	Stripped Wisproot Wood	无对应	-
-aether_ii:swet_gel	Swet Gel	近似	aether:swet_ball
-aether_ii:swet_jelly	Swet Jelly	无对应	-
-aether_ii:swet_sugar	史维特糖	近似	minecraft:sugar
-aether_ii:taegore_steak	Taegore Steak	无对应	-
-aether_ii:tall_aether_grass	Tall Aether Grass	近似	minecraft:tall_grass
-aether_ii:tangled_branches	Tangled Branches	无对应	-
-aether_ii:tarabloom	Tarabloom	无对应	-
-aether_ii:tarahesp_flowers	Tarahesp Flowers	无对应	-
-aether_ii:tempest_spawn_egg	Tempest Spawn Egg	无对应	-
-aether_ii:tiled_quicksoil_glass	Tiled Quicksoil Glass	无对应	-
-aether_ii:tiled_quicksoil_glass_pane	Tiled Quicksoil Glass Pane	无对应	-
-aether_ii:treasure_doorway_block	Treasure Doorway Block	无对应	-
-aether_ii:undergrowth_leaves	Undergrowth Leaves	无对应	-
-aether_ii:undergrowth_vines	Undergrowth Vines	无对应	-
-aether_ii:undershale	Undershale	无对应	-
-aether_ii:undershale_ambrosium_ore	Undershale Ambrosium Ore	近似	aether:ambrosium_ore
-aether_ii:undershale_arkenium_ore	Undershale Arkenium Ore	无对应	-
-aether_ii:undershale_base_bricks	Undershale Base Bricks	无对应	-
-aether_ii:undershale_base_pillar	Undershale Base Pillar	无对应	-
-aether_ii:undershale_brick_button	Undershale Brick Button	无对应	-
-aether_ii:undershale_brick_pressure_plate	Undershale Brick Pressure Plate	无对应	-
-aether_ii:undershale_brick_slab	Undershale Brick Slab	无对应	-
-aether_ii:undershale_brick_stairs	Undershale Brick Stairs	无对应	-
-aether_ii:undershale_brick_wall	Undershale Brick Wall	无对应	-
-aether_ii:undershale_bricks	Undershale Bricks	无对应	-
-aether_ii:undershale_capstone_bricks	Undershale Capstone Bricks	无对应	-
-aether_ii:undershale_capstone_pillar	Undershale Capstone Pillar	无对应	-
-aether_ii:undershale_flagstones	Undershale Flagstones	无对应	-
-aether_ii:undershale_glint_ore	Undershale Glint Ore	无对应	-
-aether_ii:undershale_gravitite_ore	Undershale Gravitite Ore	近似	aether:gravitite_ore
-aether_ii:undershale_pillar	Undershale Pillar	无对应	-
-aether_ii:undershale_slab	Undershale Slab	无对应	-
-aether_ii:undershale_stairs	Undershale Stairs	无对应	-
-aether_ii:undershale_tile	Undershale Tile	无对应	-
-aether_ii:undershale_wall	Undershale Wall	无对应	-
-aether_ii:undershale_zanite_ore	Undershale Zanite Ore	近似	aether:zanite_ore
-aether_ii:unstable_guardian_roots	Unstable Guardian Roots	无对应	-
-aether_ii:unstable_holystone	Unstable Holystone	无对应	-
-aether_ii:unstable_undershale	Unstable Undershale	无对应	-
-aether_ii:valkyrie_sprout	Valkyrie Sprout	无对应	-
-aether_ii:valkyrie_tea	Valkyrie Tea	无对应	-
-aether_ii:valkyrie_wings	武神草穗	无对应	-
-aether_ii:veradexian_vase	Veradexian Vase	无对应	-
-aether_ii:water_vial	Water Vial	无对应	-
-aether_ii:white_arilum_lantern	White Arilum Lantern	无对应	-
-aether_ii:white_cloudwool	White Cloudwool	近似	minecraft:white_wool
-aether_ii:white_cloudwool_carpet	White Cloudwool Carpet	近似	minecraft:white_carpet
-aether_ii:white_skyroot_bed	White Skyroot Bed	近似	minecraft:white_bed
-aether_ii:wisproot_base_beam	Wisproot Base Beam	无对应	-
-aether_ii:wisproot_base_planks	Wisproot Base Planks	无对应	-
-aether_ii:wisproot_beam	天纤木梁	无对应	-
-aether_ii:wisproot_bookshelf	Wisproot Bookshelf	无对应	-
-aether_ii:wisproot_button	天纤木按钮	无对应	-
-aether_ii:wisproot_door	Wisproot Door	无对应	-
-aether_ii:wisproot_fence	天纤木栅栏	无对应	-
-aether_ii:wisproot_fence_gate	天纤木栅栏门	无对应	-
-aether_ii:wisproot_floorboards	Wisproot Floorboards	无对应	-
-aether_ii:wisproot_hanging_sign	Wisproot Hanging Sign	无对应	-
-aether_ii:wisproot_highlight	Wisproot Highlight	无对应	-
-aether_ii:wisproot_leaf_pile	Wisproot Leaf Pile	无对应	-
-aether_ii:wisproot_leaves	Wisproot Leaves	无对应	-
-aether_ii:wisproot_log	Wisproot Log	无对应	-
-aether_ii:wisproot_planks	天纤木板	无对应	-
-aether_ii:wisproot_pressure_plate	天纤木压力板	无对应	-
-aether_ii:wisproot_sapling	Wisproot Sapling	无对应	-
-aether_ii:wisproot_shelf	Wisproot Shelf	无对应	-
-aether_ii:wisproot_shingles	Wisproot Shingles	无对应	-
-aether_ii:wisproot_sign	Wisproot Sign	无对应	-
-aether_ii:wisproot_slab	天纤木台阶	无对应	-
-aether_ii:wisproot_small_shingles	Wisproot Small Shingles	无对应	-
-aether_ii:wisproot_stairs	天纤木楼梯	无对应	-
-aether_ii:wisproot_top_beam	Wisproot Top Beam	无对应	-
-aether_ii:wisproot_top_planks	Wisproot Top Planks	无对应	-
-aether_ii:wisproot_trapdoor	Wisproot Trapdoor	无对应	-
-aether_ii:wisproot_trunk	Wisproot Trunk	无对应	-
-aether_ii:wisproot_wood	天纤木	无对应	-
-aether_ii:wisptop_leaf_pile	Wisptop Leaf Pile	无对应	-
-aether_ii:wisptop_leaves	Wisptop Leaves	无对应	-
-aether_ii:wisptop_sapling	Wisptop Sapling	无对应	-
-aether_ii:woven_skyroot_sticks	天根木枝条块	无对应	-
-aether_ii:wyndberry	风莓	无对应	-
-aether_ii:yellow_arilum_lantern	Yellow Arilum Lantern	无对应	-
-aether_ii:yellow_cloudwool	Yellow Cloudwool	近似	minecraft:yellow_wool
-aether_ii:yellow_cloudwool_carpet	Yellow Cloudwool Carpet	近似	minecraft:yellow_carpet
-aether_ii:yellow_skyroot_bed	Yellow Skyroot Bed	近似	minecraft:yellow_bed
-aether_ii:zanite_axe	紫晶斧	同名	aether:zanite_axe
-aether_ii:zanite_block	紫晶块	同名	aether:zanite_block
-aether_ii:zanite_boots	紫晶战靴	同名	aether:zanite_boots
-aether_ii:zanite_chestplate	紫晶胸甲	同名	aether:zanite_chestplate
-aether_ii:zanite_crossbow	紫晶劲弩	无对应	-
-aether_ii:zanite_gemstone	紫晶石	同名	aether:zanite_gemstone
-aether_ii:zanite_gloves	Zanite Gauntlets	同名	aether:zanite_gloves
-aether_ii:zanite_hammer	Zanite Hammer	无对应	-
-aether_ii:zanite_helmet	紫晶头盔	同名	aether:zanite_helmet
-aether_ii:zanite_leggings	紫晶护腿	同名	aether:zanite_leggings
-aether_ii:zanite_ore	紫晶矿石	同名	aether:zanite_ore
-aether_ii:zanite_pendant	紫晶吊坠	同名	aether:zanite_pendant
-aether_ii:zanite_pickaxe	紫晶镐	同名	aether:zanite_pickaxe
-aether_ii:zanite_pike	Zanite Pike	无对应	-
-aether_ii:zanite_shears	Zanite Shears	近似	minecraft:shears
-aether_ii:zanite_shield	紫晶战盾牌	近似	minecraft:shield
-aether_ii:zanite_shortsword	Zanite Shortsword	对应	aether:zanite_sword
-aether_ii:zanite_shovel	紫晶锹	同名	aether:zanite_shovel
-aether_ii:zanite_trowel	Zanite Trowel	对应	aether:zanite_hoe
-aether_ii:zephyr_husk	Zephyr Husk	无对应	-
-aether_ii:zephyr_spawn_egg	西风啸云刷怪蛋	同名	aether:zephyr_spawn_egg
+Aether II ID	Name	Match	Target ID
+aether_ii:abandoned_bag	Abandoned Bag	Unmapped	-
+aether_ii:aechor_cutting	Aechor Cutting	Unmapped	-
+aether_ii:aechor_petal	Aechor Petal	Exact	aether:aechor_petal
+aether_ii:aechor_plant_spawn_egg	Aechor Plant Spawn Egg	Exact	aether:aechor_plant_spawn_egg
+aether_ii:aerbunny_bell	Aerbunny Bell	Unmapped	-
+aether_ii:aerbunny_spawn_egg	Aerbunny Spawn Egg	Exact	aether:aerbunny_spawn_egg
+aether_ii:aerwhale_spawn_egg	Aerwhale Spawn Egg	Exact	aether:aerwhale_spawn_egg
+aether_ii:aether_bush	Aether Bush	Unmapped	-
+aether_ii:aether_dirt	Aether Dirt	Exact	aether:aether_dirt
+aether_ii:aether_dirt_path	Aether Dirt Path	Exact	aether:aether_dirt_path
+aether_ii:aether_farmland	Aether Farmland	Exact	aether:aether_farmland
+aether_ii:aether_fern	Aether Fern	Substitute	minecraft:fern
+aether_ii:aether_grass_block	Aether Grass Block	Exact	aether:aether_grass_block
+aether_ii:aether_portal_frame	Aether Portal Frame	Exact	aether:aether_portal_frame
+aether_ii:agiosite	Agiosite	Unmapped	-
+aether_ii:agiosite_base_bricks	Agiosite Base Bricks	Unmapped	-
+aether_ii:agiosite_base_pillar	Agiosite Base Pillar	Unmapped	-
+aether_ii:agiosite_brick_slab	Agiosite Brick Slab	Unmapped	-
+aether_ii:agiosite_brick_stairs	Agiosite Brick Stairs	Unmapped	-
+aether_ii:agiosite_brick_wall	Agiosite Brick Wall	Unmapped	-
+aether_ii:agiosite_bricks	Agiosite Bricks	Unmapped	-
+aether_ii:agiosite_capstone_bricks	Agiosite Capstone Bricks	Unmapped	-
+aether_ii:agiosite_capstone_pillar	Agiosite Capstone Pillar	Unmapped	-
+aether_ii:agiosite_flagstones	Agiosite Flagstones	Unmapped	-
+aether_ii:agiosite_keystone	Agiosite Keystone	Unmapped	-
+aether_ii:agiosite_pillar	Agiosite Pillar	Unmapped	-
+aether_ii:agiosite_slab	Agiosite Slab	Unmapped	-
+aether_ii:agiosite_stairs	Agiosite Stairs	Unmapped	-
+aether_ii:agiosite_wall	Agiosite Wall	Unmapped	-
+aether_ii:alkahest_purifier	Alkahest Purifier	Unmapped	-
+aether_ii:altar	Altar	Exact	aether:altar
+aether_ii:amber_darts	Amber Darts	Substitute	aether:golden_dart
+aether_ii:amber_hourglass	Amber Hourglass	Unmapped	-
+aether_ii:amberoot_base_beam	Amberoot Base Beam	Unmapped	-
+aether_ii:amberoot_base_planks	Amberoot Base Planks	Unmapped	-
+aether_ii:amberoot_beam	Amberoot Beam	Unmapped	-
+aether_ii:amberoot_bookshelf	Amberoot Bookshelf	Unmapped	-
+aether_ii:amberoot_button	Amberoot Button	Unmapped	-
+aether_ii:amberoot_deposit	Amberoot Deposit	Unmapped	-
+aether_ii:amberoot_door	Amberoot Door	Unmapped	-
+aether_ii:amberoot_fence	Amberoot Fence	Unmapped	-
+aether_ii:amberoot_fence_gate	Amberoot Fence Gate	Unmapped	-
+aether_ii:amberoot_floorboards	Amberoot Floorboards	Unmapped	-
+aether_ii:amberoot_hanging_sign	Amberoot Hanging Sign	Unmapped	-
+aether_ii:amberoot_highlight	Amberoot Highlight	Unmapped	-
+aether_ii:amberoot_leaf_pile	Amberoot Leaf Pile	Unmapped	-
+aether_ii:amberoot_leaves	Amberoot Leaves	Substitute	aether:golden_oak_leaves
+aether_ii:amberoot_log	Amberoot Log	Substitute	aether:golden_oak_log
+aether_ii:amberoot_planks	Amberoot Planks	Unmapped	-
+aether_ii:amberoot_pressure_plate	Amberoot Pressure Plate	Unmapped	-
+aether_ii:amberoot_sapling	Amberoot Sapling	Substitute	aether:golden_oak_sapling
+aether_ii:amberoot_shelf	Amberoot Shelf	Unmapped	-
+aether_ii:amberoot_shingles	Amberoot Shingles	Unmapped	-
+aether_ii:amberoot_sign	Amberoot Sign	Unmapped	-
+aether_ii:amberoot_slab	Amberoot Slab	Unmapped	-
+aether_ii:amberoot_small_shingles	Amberoot Small Shingles	Unmapped	-
+aether_ii:amberoot_stairs	Amberoot Stairs	Unmapped	-
+aether_ii:amberoot_top_beam	Amberoot Top Beam	Unmapped	-
+aether_ii:amberoot_top_planks	Amberoot Top Planks	Unmapped	-
+aether_ii:amberoot_trapdoor	Amberoot Trapdoor	Unmapped	-
+aether_ii:amberoot_trunk	Amberoot Trunk	Unmapped	-
+aether_ii:amberoot_wood	Amberoot Wood	Substitute	aether:golden_oak_wood
+aether_ii:ambrelinn_moss_block	Ambrelinn Moss Block	Unmapped	-
+aether_ii:ambrelinn_moss_carpet	Ambrelinn Moss Carpet	Unmapped	-
+aether_ii:ambrelinn_moss_vines	Ambrelinn Moss Vines	Unmapped	-
+aether_ii:ambrosium_block	Block of Ambrosium	Exact	aether:ambrosium_block
+aether_ii:ambrosium_campfire	Ambrosium Campfire	Substitute	minecraft:campfire
+aether_ii:ambrosium_ore	Ambrosium Ore	Exact	aether:ambrosium_ore
+aether_ii:ambrosium_shard	Ambrosium Shard	Exact	aether:ambrosium_shard
+aether_ii:ambrosium_torch	Ambrosium Torch	Exact	aether:ambrosium_torch
+aether_ii:animal_stash	Animal Stash	Unmapped	-
+aether_ii:antitoxin_vial	Antitoxin Vial	Unmapped	-
+aether_ii:antivenom_vial	Antivenom Vial	Unmapped	-
+aether_ii:arctic_burrukai_spawn_egg	Burrukai Spawn Egg	Unmapped	-
+aether_ii:arctic_ice	Arctic Ice	Substitute	minecraft:ice
+aether_ii:arctic_kirrid_spawn_egg	Kirrid Spawn Egg	Unmapped	-
+aether_ii:arctic_packed_ice	Arctic Packed Ice	Substitute	minecraft:packed_ice
+aether_ii:arctic_snow	Arctic Snow	Substitute	minecraft:snow
+aether_ii:arctic_snow_block	Arctic Snow Block	Substitute	minecraft:snow_block
+aether_ii:arctic_snowball	Arctic Snowball	Substitute	minecraft:snowball
+aether_ii:arctic_taegore_spawn_egg	Taegore Spawn Egg	Unmapped	-
+aether_ii:arilum	Arilum	Unmapped	-
+aether_ii:arilum_bulbs	Arilum Bulbs	Unmapped	-
+aether_ii:arilum_plant	Arilum	Unmapped	-
+aether_ii:arkenium_alkahest_canister	Arkenium Alkahest Canister	Unmapped	-
+aether_ii:arkenium_axe	Arkenium Axe	Unmapped	-
+aether_ii:arkenium_bars	Arkenium Bars	Unmapped	-
+aether_ii:arkenium_block	Block of Arkenium	Unmapped	-
+aether_ii:arkenium_boots	Arkenium Boots	Unmapped	-
+aether_ii:arkenium_canister	Arkenium Canister	Unmapped	-
+aether_ii:arkenium_chain	Arkenium Chain	Unmapped	-
+aether_ii:arkenium_chestplate	Arkenium Chestplate	Unmapped	-
+aether_ii:arkenium_chip	Arkenium Chip	Unmapped	-
+aether_ii:arkenium_core	Arkenium Core	Unmapped	-
+aether_ii:arkenium_crossbow	Arkenium Crossbow	Unmapped	-
+aether_ii:arkenium_door	Arkenium Door	Unmapped	-
+aether_ii:arkenium_forge	Arkenium Forge	Unmapped	-
+aether_ii:arkenium_framed_crude_scatterglass	Arkenium Framed Crude Scatterglass	Unmapped	-
+aether_ii:arkenium_framed_crude_scatterglass_pane	Arkenium Framed Crude Scatterglass Pane	Unmapped	-
+aether_ii:arkenium_framed_scatterglass	Arkenium Framed Scatterglass	Unmapped	-
+aether_ii:arkenium_framed_scatterglass_pane	Arkenium Framed Scatterglass Pane	Unmapped	-
+aether_ii:arkenium_gloves	Arkenium Gauntlets	Unmapped	-
+aether_ii:arkenium_hammer	Arkenium Hammer	Unmapped	-
+aether_ii:arkenium_helmet	Arkenium Helmet	Unmapped	-
+aether_ii:arkenium_hestveil_canister	Arkenium Hestveil Canister	Unmapped	-
+aether_ii:arkenium_lantern	Arkenium Lantern	Unmapped	-
+aether_ii:arkenium_leggings	Arkenium Leggings	Unmapped	-
+aether_ii:arkenium_ore	Arkenium Ore	Unmapped	-
+aether_ii:arkenium_pickaxe	Arkenium Pickaxe	Unmapped	-
+aether_ii:arkenium_pike	Arkenium Pike	Unmapped	-
+aether_ii:arkenium_plate	Arkenium Plate	Unmapped	-
+aether_ii:arkenium_shield	Arkenium Shield	Substitute	minecraft:shield
+aether_ii:arkenium_shortsword	Arkenium Shortsword	Unmapped	-
+aether_ii:arkenium_shovel	Arkenium Shovel	Unmapped	-
+aether_ii:arkenium_taluton_spawn_egg	Arkenium Taluton Spawn Egg	Unmapped	-
+aether_ii:arkenium_trapdoor	Arkenium Trapdoor	Unmapped	-
+aether_ii:arkenium_trowel	Arkenium Trowel	Unmapped	-
+aether_ii:artisans_bench	Artisan's Bench	Unmapped	-
+aether_ii:bandage	Bandage	Unmapped	-
+aether_ii:beast_pelt	Beast Pelt	Substitute	minecraft:leather
+aether_ii:beast_pelt_boots	Beast Pelt Boots	Substitute	minecraft:leather_boots
+aether_ii:beast_pelt_bundle	Beast Pelt Bundle	Equivalent	minecraft:bundle
+aether_ii:beast_pelt_chestplate	Beast Pelt Tunic	Substitute	minecraft:leather_chestplate
+aether_ii:beast_pelt_gloves	Beast Pelt Gloves	Substitute	aether:leather_gloves
+aether_ii:beast_pelt_helmet	Beast Pelt Cap	Substitute	minecraft:leather_helmet
+aether_ii:beast_pelt_leggings	Beast Pelt Pants	Substitute	minecraft:leather_leggings
+aether_ii:black_arilum_lantern	Black Arilum Lantern	Unmapped	-
+aether_ii:black_cloudwool	Black Cloudwool	Substitute	minecraft:black_wool
+aether_ii:black_cloudwool_carpet	Black Cloudwool Carpet	Substitute	minecraft:black_carpet
+aether_ii:black_skyroot_bed	Black Skyroot Bed	Substitute	minecraft:black_bed
+aether_ii:blade_poa	Blade Poa	Unmapped	-
+aether_ii:blooming_arilum	Blooming Arilum	Unmapped	-
+aether_ii:blooming_arilum_plant	Blooming Arilum	Unmapped	-
+aether_ii:blue_aercloud	Blue Aercloud	Exact	aether:blue_aercloud
+aether_ii:blue_aercloud_glider	Blue Aercloud Glider	Unmapped	-
+aether_ii:blue_arilum_lantern	Blue Arilum Lantern	Unmapped	-
+aether_ii:blue_cloudwool	Blue Cloudwool	Substitute	minecraft:blue_wool
+aether_ii:blue_cloudwool_carpet	Blue Cloudwool Carpet	Substitute	minecraft:blue_carpet
+aether_ii:blue_skyroot_bed	Blue Skyroot Bed	Substitute	minecraft:blue_bed
+aether_ii:blue_swet_spawn_egg	Blue Swet Spawn Egg	Exact	aether:blue_swet_spawn_egg
+aether_ii:blueberry	Blueberry	Equivalent	aether:blue_berry
+aether_ii:blueberry_bush	Blueberry Bush	Equivalent	aether:berry_bush
+aether_ii:blueberry_bush_stem	Blueberry Bush Stem	Equivalent	aether:berry_bush_stem
+aether_ii:blueberry_moa_feed	Blueberry Moa Feed	Unmapped	-
+aether_ii:boss_doorway_block	Boss Doorway Block	Unmapped	-
+aether_ii:brettl_cane	Brettl Cane	Unmapped	-
+aether_ii:brettl_flower	Brettl Flower	Unmapped	-
+aether_ii:brettl_grass	Brettl Grass	Unmapped	-
+aether_ii:brettl_grass_bundle	Brettl Grass Bundle	Unmapped	-
+aether_ii:brettl_rope	Brettl Rope	Substitute	minecraft:string
+aether_ii:brexallen_vase	Brexallen Vase	Unmapped	-
+aether_ii:broken_item	Broken Item	Unmapped	-
+aether_ii:brown_arilum_lantern	Brown Arilum Lantern	Unmapped	-
+aether_ii:brown_cloudwool	Brown Cloudwool	Substitute	minecraft:brown_wool
+aether_ii:brown_cloudwool_carpet	Brown Cloudwool Carpet	Substitute	minecraft:brown_carpet
+aether_ii:brown_skyroot_bed	Brown Skyroot Bed	Substitute	minecraft:brown_bed
+aether_ii:bryalinn_moss_block	Bryalinn Moss Block	Unmapped	-
+aether_ii:bryalinn_moss_carpet	Bryalinn Moss Carpet	Unmapped	-
+aether_ii:bryalinn_moss_flowers	Bryalinn Moss Flowers	Unmapped	-
+aether_ii:bryalinn_moss_vines	Bryalinn Moss Vines	Unmapped	-
+aether_ii:burrukai_plate	Burrukai Plate	Unmapped	-
+aether_ii:burrukai_plate_boots	Burrukai Plate Boots	Unmapped	-
+aether_ii:burrukai_plate_chestplate	Burrukai Plate Tunic	Unmapped	-
+aether_ii:burrukai_plate_gloves	Burrukai Plate Gloves	Unmapped	-
+aether_ii:burrukai_plate_helmet	Burrukai Plate Cap	Unmapped	-
+aether_ii:burrukai_plate_leggings	Burrukai Plate Pants	Unmapped	-
+aether_ii:burrukai_plate_shield	Burrukai Plate Shield	Substitute	minecraft:shield
+aether_ii:burrukai_rib_cut	Burrukai Rib Cut	Unmapped	-
+aether_ii:burrukai_ribs	Burrukai Ribs	Unmapped	-
+aether_ii:carrion_cutting	Carrion Cutting	Unmapped	-
+aether_ii:carrion_sprout_spawn_egg	Carrion Sprout Spawn Egg	Unmapped	-
+aether_ii:charge_catalyst	Charge Catalyst	Unmapped	-
+aether_ii:charm_of_agility_1	Charm of Agility I	Unmapped	-
+aether_ii:charm_of_damage_1	Charm of Damage I	Unmapped	-
+aether_ii:charm_of_defense_1	Charm of Defense I	Unmapped	-
+aether_ii:charm_of_dexterity_1	Charm of Dexterity I	Unmapped	-
+aether_ii:charm_of_efficiency_1	Charm of Efficiency I	Unmapped	-
+aether_ii:charm_of_health_1	Charm of Health I	Unmapped	-
+aether_ii:charm_of_knockback_1	Charm of Knockback I	Unmapped	-
+aether_ii:charm_of_reach_1	Charm of Reach I	Unmapped	-
+aether_ii:charm_of_resistance_1	Charm of Resistance I	Unmapped	-
+aether_ii:charm_of_toughness_1	Charm of Toughness I	Unmapped	-
+aether_ii:cloud_skiff	Cloud Skiff	Unmapped	-
+aether_ii:cloudtwine	Cloudtwine	Unmapped	-
+aether_ii:cloudwool	Cloudwool	Substitute	minecraft:white_wool
+aether_ii:cloudwool_bedroll	Cloudwool Bedroll	Unmapped	-
+aether_ii:cloudwool_carpet	Cloudwool Carpet	Substitute	minecraft:white_carpet
+aether_ii:cloudwool_roofing	Cloudwool Roofing	Unmapped	-
+aether_ii:coarse_aether_dirt	Coarse Aether Dirt	Substitute	aether:aether_dirt
+aether_ii:cockatrice_feather	Cockatrice Feather	Substitute	minecraft:feather
+aether_ii:cockatrice_spawn_egg	Cockatrice Spawn Egg	Exact	aether:cockatrice_spawn_egg
+aether_ii:cold_aercloud	Cold Aercloud	Exact	aether:cold_aercloud
+aether_ii:cold_aercloud_glider	Cold Aercloud Glider	Substitute	aether:cold_parachute
+aether_ii:corrobonite_block	Block of Corrobonite	Unmapped	-
+aether_ii:corrobonite_cluster	Corrobonite Cluster	Unmapped	-
+aether_ii:corrobonite_crystal	Corrobonite Crystal	Unmapped	-
+aether_ii:corrobonite_ore	Corrobonite Ore	Unmapped	-
+aether_ii:crude_scatterglass	Crude Scatterglass	Unmapped	-
+aether_ii:crude_scatterglass_pane	Crude Scatterglass Pane	Unmapped	-
+aether_ii:curved_arkenium_bars	Curved Arkenium Bars	Unmapped	-
+aether_ii:cyan_arilum_lantern	Cyan Arilum Lantern	Unmapped	-
+aether_ii:cyan_cloudwool	Cyan Cloudwool	Substitute	minecraft:cyan_wool
+aether_ii:cyan_cloudwool_carpet	Cyan Cloudwool Carpet	Substitute	minecraft:cyan_carpet
+aether_ii:cyan_skyroot_bed	Cyan Skyroot Bed	Substitute	minecraft:cyan_bed
+aether_ii:dart_shooter	Dart Shooter	Substitute	aether:golden_dart_shooter
+aether_ii:detonation_sentry_spawn_egg	Detonation Sentry Spawn Egg	Substitute	aether:sentry_spawn_egg
+aether_ii:enchanted_aether_grass_block	Enchanted Aether Grass Block	Exact	aether:enchanted_aether_grass_block
+aether_ii:enchanted_blueberry	Enchanted Blueberry	Equivalent	aether:enchanted_berry
+aether_ii:enchanted_moa_feed	Enchanted Moa Feed	Unmapped	-
+aether_ii:enchanted_orange	Enchanted Orange	Unmapped	-
+aether_ii:enchanted_swet_jelly	Enchanted Swet Jelly	Substitute	aether:blue_gummy_swet
+aether_ii:enchanted_wyndberry	Enchanted Wyndberry	Unmapped	-
+aether_ii:engraved_disc_aerwhale	Engraved Disc	Unmapped	-
+aether_ii:engraved_disc_approaches	Engraved Disc	Unmapped	-
+aether_ii:engraved_disc_ascending_dawn	Engraved Disc	Equivalent	aether:music_disc_ascending_dawn
+aether_ii:engraved_disc_chinchilla	Engraved Disc	Equivalent	aether:music_disc_chinchilla
+aether_ii:engraved_disc_demise	Engraved Disc	Unmapped	-
+aether_ii:engraved_disc_high	Engraved Disc	Equivalent	aether:music_disc_high
+aether_ii:engraved_disc_revolutions	Engraved Disc	Unmapped	-
+aether_ii:eye_of_the_mimic	Eye of the Mimic	Unmapped	-
+aether_ii:faded_holystone_base_bricks	Faded Holystone Base Bricks	Unmapped	-
+aether_ii:faded_holystone_base_pillar	Faded Holystone Base Pillar	Unmapped	-
+aether_ii:faded_holystone_brick_slab	Faded Holystone Brick Slab	Unmapped	-
+aether_ii:faded_holystone_brick_stairs	Faded Holystone Brick Stairs	Unmapped	-
+aether_ii:faded_holystone_brick_wall	Faded Holystone Brick Wall	Unmapped	-
+aether_ii:faded_holystone_bricks	Faded Holystone Bricks	Unmapped	-
+aether_ii:faded_holystone_capstone_bricks	Faded Holystone Capstone Bricks	Unmapped	-
+aether_ii:faded_holystone_capstone_pillar	Faded Holystone Capstone Pillar	Unmapped	-
+aether_ii:faded_holystone_flagstones	Faded Holystone Flagstones	Unmapped	-
+aether_ii:faded_holystone_headstone	Faded Holystone Headstone	Unmapped	-
+aether_ii:faded_holystone_keystone	Faded Holystone Keystone	Unmapped	-
+aether_ii:faded_holystone_pillar	Faded Holystone Pillar	Unmapped	-
+aether_ii:ferrosite	Ferrosite	Unmapped	-
+aether_ii:ferrosite_mud	Ferrosite Mud	Unmapped	-
+aether_ii:ferrosite_sand	Ferrosite Sand	Unmapped	-
+aether_ii:floral_arkenium_bars	Floral Arkenium Bars	Unmapped	-
+aether_ii:flying_cow_spawn_egg	Flying Cow Spawn Egg	Exact	aether:flying_cow_spawn_egg
+aether_ii:fossilized_corrobonite	Fossilized Corrobonite	Unmapped	-
+aether_ii:fossilized_glint	Fossilized Glint	Unmapped	-
+aether_ii:fossilized_zanite	Fossilized Zanite	Unmapped	-
+aether_ii:fragile_arctic_ice	Fragile Arctic Ice	Unmapped	-
+aether_ii:fried_prismallard_egg	Fried Prismallard Egg	Unmapped	-
+aether_ii:fungal_cache	Fungal Cache	Unmapped	-
+aether_ii:gel_block	Gel Block	Unmapped	-
+aether_ii:glint_block	Block of Glint	Unmapped	-
+aether_ii:glint_coin	Glint Coin	Unmapped	-
+aether_ii:glint_gemstone	Glint Gemstone	Unmapped	-
+aether_ii:glint_ore	Glint Ore	Unmapped	-
+aether_ii:glitterwing_spawn_egg	Glitterwing Spawn Egg	Unmapped	-
+aether_ii:golden_aercloud	Golden Aercloud	Exact	aether:golden_aercloud
+aether_ii:golden_aercloud_glider	Golden Aercloud Glider	Substitute	aether:golden_parachute
+aether_ii:golden_amber	Golden Amber	Exact	aether:golden_amber
+aether_ii:golden_amber_block	Block of Golden Amber	Unmapped	-
+aether_ii:golden_swet_spawn_egg	Golden Swet Spawn Egg	Exact	aether:golden_swet_spawn_egg
+aether_ii:golden_wyndberry	Golden Wyndberry	Unmapped	-
+aether_ii:gravitite_axe	Gravitite Axe	Exact	aether:gravitite_axe
+aether_ii:gravitite_block	Block of Gravitite	Unmapped	-
+aether_ii:gravitite_boots	Gravitite Boots	Exact	aether:gravitite_boots
+aether_ii:gravitite_chestplate	Gravitite Chestplate	Exact	aether:gravitite_chestplate
+aether_ii:gravitite_core	Gravitite Core	Unmapped	-
+aether_ii:gravitite_crossbow	Gravitite Crossbow	Unmapped	-
+aether_ii:gravitite_gloves	Gravitite Gauntlets	Exact	aether:gravitite_gloves
+aether_ii:gravitite_hammer	Gravitite Hammer	Unmapped	-
+aether_ii:gravitite_helmet	Gravitite Helmet	Exact	aether:gravitite_helmet
+aether_ii:gravitite_leggings	Gravitite Leggings	Exact	aether:gravitite_leggings
+aether_ii:gravitite_ore	Gravitite Ore	Exact	aether:gravitite_ore
+aether_ii:gravitite_pickaxe	Gravitite Pickaxe	Exact	aether:gravitite_pickaxe
+aether_ii:gravitite_pike	Gravitite Pike	Unmapped	-
+aether_ii:gravitite_plate	Gravitite Plate	Substitute	aether:enchanted_gravitite
+aether_ii:gravitite_shield	Gravitite Shield	Substitute	minecraft:shield
+aether_ii:gravitite_shortsword	Gravitite Shortsword	Equivalent	aether:gravitite_sword
+aether_ii:gravitite_shovel	Gravitite Shovel	Exact	aether:gravitite_shovel
+aether_ii:gravitite_taluton_spawn_egg	Gravitite Taluton Spawn Egg	Unmapped	-
+aether_ii:gravitite_trowel	Gravitite Trowel	Equivalent	aether:gravitite_hoe
+aether_ii:gray_arilum_lantern	Gray Arilum Lantern	Unmapped	-
+aether_ii:gray_cloudwool	Gray Cloudwool	Substitute	minecraft:gray_wool
+aether_ii:gray_cloudwool_carpet	Gray Cloudwool Carpet	Substitute	minecraft:gray_carpet
+aether_ii:gray_skyroot_bed	Gray Skyroot Bed	Substitute	minecraft:gray_bed
+aether_ii:greatboa_leaf_pile	Greatboa Leaf Pile	Unmapped	-
+aether_ii:greatboa_leaves	Greatboa Leaves	Unmapped	-
+aether_ii:greatboa_sapling	Greatboa Sapling	Unmapped	-
+aether_ii:greatoak_leaf_pile	Greatoak Leaf Pile	Unmapped	-
+aether_ii:greatoak_leaves	Greatoak Leaves	Unmapped	-
+aether_ii:greatoak_sapling	Greatoak Sapling	Unmapped	-
+aether_ii:greatroot_base_beam	Greatroot Base Beam	Unmapped	-
+aether_ii:greatroot_base_planks	Greatroot Base Planks	Unmapped	-
+aether_ii:greatroot_beam	Greatroot Beam	Unmapped	-
+aether_ii:greatroot_bookshelf	Greatroot Bookshelf	Unmapped	-
+aether_ii:greatroot_button	Greatroot Button	Unmapped	-
+aether_ii:greatroot_door	Greatroot Door	Unmapped	-
+aether_ii:greatroot_fence	Greatroot Fence	Unmapped	-
+aether_ii:greatroot_fence_gate	Greatroot Fence Gate	Unmapped	-
+aether_ii:greatroot_floorboards	Greatroot Floorboards	Unmapped	-
+aether_ii:greatroot_hanging_sign	Greatroot Hanging Sign	Unmapped	-
+aether_ii:greatroot_highlight	Greatroot Highlight	Unmapped	-
+aether_ii:greatroot_leaf_pile	Greatroot Leaf Pile	Unmapped	-
+aether_ii:greatroot_leaves	Greatroot Leaves	Unmapped	-
+aether_ii:greatroot_log	Greatroot Log	Unmapped	-
+aether_ii:greatroot_planks	Greatroot Planks	Unmapped	-
+aether_ii:greatroot_pressure_plate	Greatroot Pressure Plate	Unmapped	-
+aether_ii:greatroot_sapling	Greatroot Sapling	Unmapped	-
+aether_ii:greatroot_shelf	Greatroot Shelf	Unmapped	-
+aether_ii:greatroot_shingles	Greatroot Shingles	Unmapped	-
+aether_ii:greatroot_sign	Greatroot Sign	Unmapped	-
+aether_ii:greatroot_slab	Greatroot Slab	Unmapped	-
+aether_ii:greatroot_small_shingles	Greatroot Small Shingles	Unmapped	-
+aether_ii:greatroot_stairs	Greatroot Stairs	Unmapped	-
+aether_ii:greatroot_top_beam	Greatroot Top Beam	Unmapped	-
+aether_ii:greatroot_top_planks	Greatroot Top Planks	Unmapped	-
+aether_ii:greatroot_trapdoor	Greatroot Trapdoor	Unmapped	-
+aether_ii:greatroot_trunk	Greatroot Trunk	Unmapped	-
+aether_ii:greatroot_wood	Greatroot Wood	Unmapped	-
+aether_ii:green_aercloud	Green Aercloud	Unmapped	-
+aether_ii:green_arilum_lantern	Green Arilum Lantern	Unmapped	-
+aether_ii:green_cloudwool	Green Cloudwool	Substitute	minecraft:green_wool
+aether_ii:green_cloudwool_carpet	Green Cloudwool Carpet	Substitute	minecraft:green_carpet
+aether_ii:green_skyroot_bed	Green Skyroot Bed	Substitute	minecraft:green_bed
+aether_ii:gridded_quicksoil_glass	Gridded Quicksoil Glass	Unmapped	-
+aether_ii:gridded_quicksoil_glass_pane	Gridded Quicksoil Glass Pane	Unmapped	-
+aether_ii:guardian_donation_box	Guardian Donation Box	Unmapped	-
+aether_ii:guardian_lamp	Guardian Lamp	Unmapped	-
+aether_ii:guardian_log	Guardian Log	Unmapped	-
+aether_ii:guardian_log_slab	Guardian Log Slab	Unmapped	-
+aether_ii:guardian_pew	Guardian Pew	Unmapped	-
+aether_ii:guardian_roots	Guardian Roots	Unmapped	-
+aether_ii:guardian_trunk	Guardian Trunk	Unmapped	-
+aether_ii:guardian_wood	Guardian Wood	Unmapped	-
+aether_ii:guardian_wood_slab	Guardian Wood Slab	Unmapped	-
+aether_ii:guidebook_page	Guidebook Page	Unmapped	-
+aether_ii:hammer_of_demolition	Hammer of Demolition	Unmapped	-
+aether_ii:hanging_undergrowth	Hanging Undergrowth	Unmapped	-
+aether_ii:healing_stone	Healing Stone	Exact	aether:healing_stone
+aether_ii:hesperose	Hesperose	Unmapped	-
+aether_ii:highfields_burrukai_spawn_egg	Burrukai Spawn Egg	Unmapped	-
+aether_ii:highfields_kirrid_spawn_egg	Kirrid Spawn Egg	Unmapped	-
+aether_ii:highfields_taegore_spawn_egg	Taegore Spawn Egg	Unmapped	-
+aether_ii:holpupea	Holpupea	Unmapped	-
+aether_ii:holystone	Holystone	Exact	aether:holystone
+aether_ii:holystone_axe	Holystone Axe	Exact	aether:holystone_axe
+aether_ii:holystone_base_bricks	Holystone Base Bricks	Unmapped	-
+aether_ii:holystone_base_pillar	Holystone Base Pillar	Unmapped	-
+aether_ii:holystone_bookshelf	Holystone Bookshelf	Substitute	minecraft:bookshelf
+aether_ii:holystone_brick_slab	Holystone Brick Slab	Exact	aether:holystone_brick_slab
+aether_ii:holystone_brick_stairs	Holystone Brick Stairs	Exact	aether:holystone_brick_stairs
+aether_ii:holystone_brick_wall	Holystone Brick Wall	Exact	aether:holystone_brick_wall
+aether_ii:holystone_bricks	Holystone Bricks	Exact	aether:holystone_bricks
+aether_ii:holystone_button	Holystone Button	Exact	aether:holystone_button
+aether_ii:holystone_capstone_bricks	Holystone Capstone Bricks	Unmapped	-
+aether_ii:holystone_capstone_pillar	Holystone Capstone Pillar	Unmapped	-
+aether_ii:holystone_crossbow	Holystone Crossbow	Unmapped	-
+aether_ii:holystone_flagstones	Holystone Flagstones	Unmapped	-
+aether_ii:holystone_furnace	Holystone Furnace	Substitute	minecraft:furnace
+aether_ii:holystone_hammer	Holystone Hammer	Unmapped	-
+aether_ii:holystone_headstone	Holystone Headstone	Unmapped	-
+aether_ii:holystone_keystone	Holystone Keystone	Unmapped	-
+aether_ii:holystone_lever	Holystone Lever	Substitute	minecraft:lever
+aether_ii:holystone_pickaxe	Holystone Pickaxe	Exact	aether:holystone_pickaxe
+aether_ii:holystone_pike	Holystone Pike	Unmapped	-
+aether_ii:holystone_pillar	Holystone Pillar	Unmapped	-
+aether_ii:holystone_pressure_plate	Holystone Pressure Plate	Exact	aether:holystone_pressure_plate
+aether_ii:holystone_quartz_ore	Holystone Quartz Ore	Unmapped	-
+aether_ii:holystone_rock	Holystone Rock	Unmapped	-
+aether_ii:holystone_shortsword	Holystone Shortsword	Equivalent	aether:holystone_sword
+aether_ii:holystone_shovel	Holystone Shovel	Exact	aether:holystone_shovel
+aether_ii:holystone_slab	Holystone Slab	Exact	aether:holystone_slab
+aether_ii:holystone_smoker	Holystone Smoker	Substitute	minecraft:smoker
+aether_ii:holystone_stairs	Holystone Stairs	Exact	aether:holystone_stairs
+aether_ii:holystone_trowel	Holystone Trowel	Equivalent	aether:holystone_hoe
+aether_ii:holystone_vase	Holystone Vase	Unmapped	-
+aether_ii:holystone_wall	Holystone Wall	Exact	aether:holystone_wall
+aether_ii:icestone	Icestone	Exact	aether:icestone
+aether_ii:icestone_base_bricks	Icestone Base Bricks	Unmapped	-
+aether_ii:icestone_base_pillar	Icestone Base Pillar	Unmapped	-
+aether_ii:icestone_bricks	Icestone Bricks	Unmapped	-
+aether_ii:icestone_bricks_slab	Icestone Brick Slab	Unmapped	-
+aether_ii:icestone_bricks_stairs	Icestone Brick Stairs	Unmapped	-
+aether_ii:icestone_bricks_wall	Icestone Brick Wall	Unmapped	-
+aether_ii:icestone_capstone_bricks	Icestone Capstone Bricks	Unmapped	-
+aether_ii:icestone_capstone_pillar	Icestone Capstone Pillar	Unmapped	-
+aether_ii:icestone_flagstones	Icestone Flagstones	Unmapped	-
+aether_ii:icestone_keystone	Icestone Keystone	Unmapped	-
+aether_ii:icestone_pendant	Icestone Pendant	Equivalent	aether:ice_pendant
+aether_ii:icestone_pillar	Icestone Pillar	Unmapped	-
+aether_ii:icestone_slab	Icestone Slab	Exact	aether:icestone_slab
+aether_ii:icestone_stairs	Icestone Stairs	Exact	aether:icestone_stairs
+aether_ii:icestone_wall	Icestone Wall	Exact	aether:icestone_wall
+aether_ii:ichorite	Ichorite	Unmapped	-
+aether_ii:ichorite_base_bricks	Ichorite Base Bricks	Unmapped	-
+aether_ii:ichorite_base_pillar	Ichorite Base Pillar	Unmapped	-
+aether_ii:ichorite_brick_slab	Ichorite Brick Slab	Unmapped	-
+aether_ii:ichorite_brick_stairs	Ichorite Brick Stairs	Unmapped	-
+aether_ii:ichorite_brick_wall	Ichorite Brick Wall	Unmapped	-
+aether_ii:ichorite_bricks	Ichorite Bricks	Unmapped	-
+aether_ii:ichorite_capstone_bricks	Ichorite Capstone Bricks	Unmapped	-
+aether_ii:ichorite_capstone_pillar	Ichorite Capstone Pillar	Unmapped	-
+aether_ii:ichorite_flagstones	Ichorite Flagstones	Unmapped	-
+aether_ii:ichorite_keystone	Ichorite Keystone	Unmapped	-
+aether_ii:ichorite_pillar	Ichorite Pillar	Unmapped	-
+aether_ii:ichorite_runestone	Ichorite Runestone	Unmapped	-
+aether_ii:ichorite_slab	Ichorite Slab	Unmapped	-
+aether_ii:ichorite_stairs	Ichorite Stairs	Unmapped	-
+aether_ii:ichorite_wall	Ichorite Wall	Unmapped	-
+aether_ii:inert_arkenium	Inert Arkenium	Unmapped	-
+aether_ii:inert_arkenium_block	Block of Inert Arkenium	Unmapped	-
+aether_ii:inert_gravitite	Inert Gravitite	Unmapped	-
+aether_ii:inert_gravitite_block	Block of Inert Gravitite	Unmapped	-
+aether_ii:infected_log	Infected Log	Unmapped	-
+aether_ii:infected_log_slab	Infected Log Slab	Unmapped	-
+aether_ii:infected_trunk	Infected Trunk	Unmapped	-
+aether_ii:infected_wood	Infected Wood	Unmapped	-
+aether_ii:infected_wood_slab	Infected Wood Slab	Unmapped	-
+aether_ii:irradiated_armor	Irradiated Armor	Unmapped	-
+aether_ii:irradiated_chunk	Irradiated Chunk	Unmapped	-
+aether_ii:irradiated_dust	Irradiated Dust	Unmapped	-
+aether_ii:irradiated_dust_block	Irradiated Dust Block	Unmapped	-
+aether_ii:irradiated_greatboa_leaf_pile	Irradiated Greatboa Leaf Pile	Unmapped	-
+aether_ii:irradiated_greatboa_leaves	Irradiated Greatboa Leaves	Unmapped	-
+aether_ii:irradiated_greatoak_leaf_pile	Irradiated Greatoak Leaf Pile	Unmapped	-
+aether_ii:irradiated_greatoak_leaves	Irradiated Greatoak Leaves	Unmapped	-
+aether_ii:irradiated_greatroot_leaf_pile	Irradiated Greatroot Leaf Pile	Unmapped	-
+aether_ii:irradiated_greatroot_leaves	Irradiated Greatroot Leaves	Unmapped	-
+aether_ii:irradiated_holystone	Irradiated Holystone	Unmapped	-
+aether_ii:irradiated_holystone_slab	Irradiated Holystone Slab	Unmapped	-
+aether_ii:irradiated_holystone_stairs	Irradiated Holystone Stairs	Unmapped	-
+aether_ii:irradiated_holystone_wall	Irradiated Holystone Wall	Unmapped	-
+aether_ii:irradiated_skybirch_leaf_pile	Irradiated Skybirch Leaf Pile	Unmapped	-
+aether_ii:irradiated_skybirch_leaves	Irradiated Skybirch Leaves	Unmapped	-
+aether_ii:irradiated_skypine_leaf_pile	Irradiated Skypine Leaf Pile	Unmapped	-
+aether_ii:irradiated_skypine_leaves	Irradiated Skypine Leaves	Unmapped	-
+aether_ii:irradiated_skyplane_leaf_pile	Irradiated Skyplane Leaf Pile	Unmapped	-
+aether_ii:irradiated_skyplane_leaves	Irradiated Skyplane Leaves	Unmapped	-
+aether_ii:irradiated_skyroot_leaf_pile	Irradiated Skyroot Leaf Pile	Unmapped	-
+aether_ii:irradiated_skyroot_leaves	Irradiated Skyroot Leaves	Unmapped	-
+aether_ii:irradiated_tool	Irradiated Tool	Unmapped	-
+aether_ii:irradiated_weapon	Irradiated Weapon	Unmapped	-
+aether_ii:irradiated_wisproot_leaf_pile	Irradiated Wisproot Leaf Pile	Unmapped	-
+aether_ii:irradiated_wisproot_leaves	Irradiated Wisproot Leaves	Unmapped	-
+aether_ii:irradiated_wisptop_leaf_pile	Irradiated Wisptop Leaf Pile	Unmapped	-
+aether_ii:irradiated_wisptop_leaves	Irradiated Wisptop Leaves	Unmapped	-
+aether_ii:kinetic_thrusters	Kinetic Thrusters	Unmapped	-
+aether_ii:kirrid_cutlet	Kirrid Cutlet	Unmapped	-
+aether_ii:kirrid_loin	Kirrid Loin	Unmapped	-
+aether_ii:kirrid_plate	Kirrid Plate	Unmapped	-
+aether_ii:large_arctic_ice_crystal	Large Arctic Ice Crystal	Unmapped	-
+aether_ii:large_moa_saddlebag	Large Moa Saddlebag	Unmapped	-
+aether_ii:lasso	Brettl Lasso	Substitute	minecraft:lead
+aether_ii:light_blue_arilum_lantern	Light Blue Arilum Lantern	Unmapped	-
+aether_ii:light_blue_cloudwool	Light Blue Cloudwool	Substitute	minecraft:light_blue_wool
+aether_ii:light_blue_cloudwool_carpet	Light Blue Cloudwool Carpet	Substitute	minecraft:light_blue_carpet
+aether_ii:light_blue_skyroot_bed	Light Blue Skyroot Bed	Substitute	minecraft:light_blue_bed
+aether_ii:light_gray_arilum_lantern	Light Gray Arilum Lantern	Unmapped	-
+aether_ii:light_gray_cloudwool	Light Gray Cloudwool	Substitute	minecraft:light_gray_wool
+aether_ii:light_gray_cloudwool_carpet	Light Gray Cloudwool Carpet	Substitute	minecraft:light_gray_carpet
+aether_ii:light_gray_skyroot_bed	Light Gray Skyroot Bed	Substitute	minecraft:light_gray_bed
+aether_ii:lilichime	Lilichime	Unmapped	-
+aether_ii:lime_arilum_lantern	Lime Arilum Lantern	Unmapped	-
+aether_ii:lime_cloudwool	Lime Cloudwool	Substitute	minecraft:lime_wool
+aether_ii:lime_cloudwool_carpet	Lime Cloudwool Carpet	Substitute	minecraft:lime_carpet
+aether_ii:lime_skyroot_bed	Lime Skyroot Bed	Substitute	minecraft:lime_bed
+aether_ii:locked_block	Locked Block	Unmapped	-
+aether_ii:lucent_guardian_roots	Lucent Guardian Roots	Unmapped	-
+aether_ii:magenta_arilum_lantern	Magenta Arilum Lantern	Unmapped	-
+aether_ii:magenta_cloudwool	Magenta Cloudwool	Substitute	minecraft:magenta_wool
+aether_ii:magenta_cloudwool_carpet	Magenta Cloudwool Carpet	Substitute	minecraft:magenta_carpet
+aether_ii:magenta_skyroot_bed	Magenta Skyroot Bed	Substitute	minecraft:magenta_bed
+aether_ii:magnetic_burrukai_spawn_egg	Burrukai Spawn Egg	Unmapped	-
+aether_ii:magnetic_kirrid_spawn_egg	Kirrid Spawn Egg	Unmapped	-
+aether_ii:magnetic_shroom	Magnetic Shroom	Unmapped	-
+aether_ii:magnetic_shroom_block	Magnetic Shroom Block	Unmapped	-
+aether_ii:magnetic_shroom_stem	Magnetic Shroom Stem	Unmapped	-
+aether_ii:magnetic_taegore_spawn_egg	Taegore Spawn Egg	Unmapped	-
+aether_ii:marbled_base_bricks	Marbled Base Bricks	Unmapped	-
+aether_ii:marbled_base_pillar	Marbled Base Pillar	Unmapped	-
+aether_ii:marbled_brick_slab	Marbled Brick Slab	Unmapped	-
+aether_ii:marbled_brick_stairs	Marbled Brick Stairs	Unmapped	-
+aether_ii:marbled_brick_wall	Marbled Brick Wall	Unmapped	-
+aether_ii:marbled_bricks	Marbled Bricks	Unmapped	-
+aether_ii:marbled_capstone_bricks	Marbled Capstone Bricks	Unmapped	-
+aether_ii:marbled_capstone_pillar	Marbled Capstone Pillar	Unmapped	-
+aether_ii:marbled_flagstones	Marbled Flagstones	Unmapped	-
+aether_ii:marbled_ichorite	Marbled Ichorite	Unmapped	-
+aether_ii:marbled_ichorite_slab	Marbled Ichorite Slab	Unmapped	-
+aether_ii:marbled_ichorite_stairs	Marbled Ichorite Stairs	Unmapped	-
+aether_ii:marbled_ichorite_wall	Marbled Ichorite Wall	Unmapped	-
+aether_ii:marbled_keystone	Marbled Keystone	Unmapped	-
+aether_ii:marbled_pillar	Marbled Pillar	Unmapped	-
+aether_ii:medium_aether_grass	Medium Aether Grass	Unmapped	-
+aether_ii:medium_arctic_ice_crystal	Medium Arctic Ice Crystal	Unmapped	-
+aether_ii:moa_egg	Moa Egg	Substitute	aether:blue_moa_egg
+aether_ii:moa_feather	Moa Feather	Substitute	minecraft:feather
+aether_ii:moa_feed	Moa Feed	Unmapped	-
+aether_ii:moa_saddle	Moa Saddle	Substitute	minecraft:saddle
+aether_ii:moa_saddlebag	Moa Saddlebag	Unmapped	-
+aether_ii:moa_spawn_egg	Moa Spawn Egg	Exact	aether:moa_spawn_egg
+aether_ii:mossy_holystone	Mossy Holystone	Exact	aether:mossy_holystone
+aether_ii:mossy_holystone_slab	Mossy Holystone Slab	Exact	aether:mossy_holystone_slab
+aether_ii:mossy_holystone_stairs	Mossy Holystone Stairs	Exact	aether:mossy_holystone_stairs
+aether_ii:mossy_holystone_wall	Mossy Holystone Wall	Exact	aether:mossy_holystone_wall
+aether_ii:mossy_wisproot_log	Mossy Wisproot Log	Unmapped	-
+aether_ii:mossy_wisproot_log_base	Mossy Wisproot Log Base	Unmapped	-
+aether_ii:mossy_wisproot_trunk	Mossy Wisproot Trunk	Unmapped	-
+aether_ii:mossy_wisproot_wood	Mossy Wisproot Wood	Unmapped	-
+aether_ii:mural	Mural	Unmapped	-
+aether_ii:mural_item	Mural	Unmapped	-
+aether_ii:music_block	Music Block	Unmapped	-
+aether_ii:music_player	Music Player	Unmapped	-
+aether_ii:mycelial_aether_dirt	Mycelial Aether Dirt	Substitute	aether:aether_dirt
+aether_ii:neptune_boots	Neptune Boots	Exact	aether:neptune_boots
+aether_ii:neptune_chestplate	Neptune Chestplate	Exact	aether:neptune_chestplate
+aether_ii:neptune_gloves	Neptune Gauntlets	Exact	aether:neptune_gloves
+aether_ii:neptune_helmet	Neptune Helmet	Exact	aether:neptune_helmet
+aether_ii:neptune_leggings	Neptune Leggings	Exact	aether:neptune_leggings
+aether_ii:neptune_scale	Neptune Scale	Unmapped	-
+aether_ii:orange	Orange	Unmapped	-
+aether_ii:orange_arilum_lantern	Orange Arilum Lantern	Unmapped	-
+aether_ii:orange_cloudwool	Orange Cloudwool	Substitute	minecraft:orange_wool
+aether_ii:orange_cloudwool_carpet	Orange Cloudwool Carpet	Substitute	minecraft:orange_carpet
+aether_ii:orange_skyroot_bed	Orange Skyroot Bed	Substitute	minecraft:orange_bed
+aether_ii:orange_tree	Orange Tree	Unmapped	-
+aether_ii:outpost_campfire	Outpost Campfire	Unmapped	-
+aether_ii:patterned_arkenium_bars	Patterned Arkenium Bars	Unmapped	-
+aether_ii:phyg_spawn_egg	Phyg Spawn Egg	Exact	aether:phyg_spawn_egg
+aether_ii:pink_arilum_lantern	Pink Arilum Lantern	Unmapped	-
+aether_ii:pink_cloudwool	Pink Cloudwool	Substitute	minecraft:pink_wool
+aether_ii:pink_cloudwool_carpet	Pink Cloudwool Carpet	Substitute	minecraft:pink_carpet
+aether_ii:pink_skyroot_bed	Pink Skyroot Bed	Substitute	minecraft:pink_bed
+aether_ii:pluracian	Pluracian	Unmapped	-
+aether_ii:poasprout	Poasprout	Unmapped	-
+aether_ii:pointed_holystone	Pointed Holystone	Unmapped	-
+aether_ii:pointed_ichorite	Pointed Ichorite	Unmapped	-
+aether_ii:prayer_candle	Prayer Candle	Unmapped	-
+aether_ii:prismallard_egg	Prismallard Egg	Substitute	minecraft:egg
+aether_ii:prismallard_feather	Prismallard Feather	Substitute	minecraft:feather
+aether_ii:prismallard_leg	Prismallard Leg	Unmapped	-
+aether_ii:prismallard_roast	Prismallard Roast	Unmapped	-
+aether_ii:prismallard_spawn_egg	Prismallard Spawn Egg	Unmapped	-
+aether_ii:purple_aercloud	Purple Aercloud	Unmapped	-
+aether_ii:purple_aercloud_glider	Purple Aercloud Glider	Unmapped	-
+aether_ii:purple_arilum_lantern	Purple Arilum Lantern	Unmapped	-
+aether_ii:purple_cloudwool	Purple Cloudwool	Substitute	minecraft:purple_wool
+aether_ii:purple_cloudwool_carpet	Purple Cloudwool Carpet	Substitute	minecraft:purple_carpet
+aether_ii:purple_skyroot_bed	Purple Skyroot Bed	Substitute	minecraft:purple_bed
+aether_ii:quicksoil	Quicksoil	Exact	aether:quicksoil
+aether_ii:quicksoil_glass	Quicksoil Glass	Exact	aether:quicksoil_glass
+aether_ii:quicksoil_glass_pane	Quicksoil Glass Pane	Exact	aether:quicksoil_glass_pane
+aether_ii:raw_taegore_meat	Raw Taegore Meat	Unmapped	-
+aether_ii:red_arilum_lantern	Red Arilum Lantern	Unmapped	-
+aether_ii:red_cloudwool	Red Cloudwool	Substitute	minecraft:red_wool
+aether_ii:red_cloudwool_carpet	Red Cloudwool Carpet	Substitute	minecraft:red_carpet
+aether_ii:red_skyroot_bed	Red Skyroot Bed	Substitute	minecraft:red_bed
+aether_ii:resonant_stone	Resonant Stone	Unmapped	-
+aether_ii:roasted_skyroot_lizard_on_a_stick	Roasted Skyroot Lizard on a Stick	Unmapped	-
+aether_ii:rotgrowth_vines	Rotgrowth Vines	Unmapped	-
+aether_ii:rotshroom	Rotshroom	Unmapped	-
+aether_ii:rotshroom_block	Rotshroom Block	Unmapped	-
+aether_ii:rotshroom_cluster	Rotshroom Cluster	Unmapped	-
+aether_ii:rotshroom_slab	Rotshroom Slab	Unmapped	-
+aether_ii:rotshroom_stem	Rotshroom Stem	Unmapped	-
+aether_ii:rotshroom_toadstool	Rotshroom Toadstool	Unmapped	-
+aether_ii:rusted_ferrosite	Rusted Ferrosite	Unmapped	-
+aether_ii:rustic_arkenium_bars	Rustic Arkenium Bars	Unmapped	-
+aether_ii:rustic_arkenium_lantern	Rustic Arkenium Lantern	Unmapped	-
+aether_ii:rustic_curved_arkenium_bars	Rustic Curved Arkenium Bars	Unmapped	-
+aether_ii:rustic_floral_arkenium_bars	Rustic Floral Arkenium Bars	Unmapped	-
+aether_ii:rustic_patterned_arkenium_bars	Rustic Patterned Arkenium Bars	Unmapped	-
+aether_ii:sage_chest	Sage Chest	Unmapped	-
+aether_ii:satival_bulb	Satival Bulb	Unmapped	-
+aether_ii:satival_shoot	Satival Shoot	Unmapped	-
+aether_ii:scatterglass	Scatterglass	Unmapped	-
+aether_ii:scatterglass_bolt	Scatterglass Bolt	Unmapped	-
+aether_ii:scatterglass_pane	Scatterglass Pane	Unmapped	-
+aether_ii:scatterglass_shard	Scatterglass Shard	Unmapped	-
+aether_ii:scatterglass_vial	Scatterglass Vial	Unmapped	-
+aether_ii:secret_amberoot_door	Secret Amberoot Door	Unmapped	-
+aether_ii:secret_amberoot_trapdoor	Secret Amberoot Trapdoor	Unmapped	-
+aether_ii:secret_greatroot_door	Secret Greatroot Door	Unmapped	-
+aether_ii:secret_greatroot_trapdoor	Secret Greatroot Trapdoor	Unmapped	-
+aether_ii:secret_skyroot_door	Secret Skyroot Door	Unmapped	-
+aether_ii:secret_skyroot_trapdoor	Secret Skyroot Trapdoor	Unmapped	-
+aether_ii:secret_wisproot_door	Secret Wisproot Door	Unmapped	-
+aether_ii:secret_wisproot_trapdoor	Secret Wisproot Trapdoor	Unmapped	-
+aether_ii:sentry_base_bricks	Sentry Base Bricks	Unmapped	-
+aether_ii:sentry_base_pillar	Sentry Base Pillar	Unmapped	-
+aether_ii:sentry_boots	Sentry Boots	Exact	aether:sentry_boots
+aether_ii:sentry_brick_slab	Sentry Brick Slab	Unmapped	-
+aether_ii:sentry_brick_stairs	Sentry Brick Stairs	Unmapped	-
+aether_ii:sentry_brick_wall	Sentry Brick Wall	Unmapped	-
+aether_ii:sentry_bricks	Sentry Bricks	Unmapped	-
+aether_ii:sentry_button	Sentry Button	Unmapped	-
+aether_ii:sentry_capstone_bricks	Sentry Capstone Bricks	Unmapped	-
+aether_ii:sentry_capstone_pillar	Sentry Capstone Pillar	Unmapped	-
+aether_ii:sentry_crate	Sentry Crate	Unmapped	-
+aether_ii:sentry_crate_mimic_spawn_egg	Sentry Crate Mimic Spawn Egg	Substitute	aether:mimic_spawn_egg
+aether_ii:sentry_flagstones	Sentry Flagstones	Unmapped	-
+aether_ii:sentry_golem_spawn_egg	Sentry Golem Spawn Egg	Unmapped	-
+aether_ii:sentry_lightstone	Sentry Lightstone	Unmapped	-
+aether_ii:sentry_pillar	Sentry Pillar	Unmapped	-
+aether_ii:sentry_servo	Sentry Servo	Unmapped	-
+aether_ii:sentry_spawner	Sentry Spawner	Unmapped	-
+aether_ii:sentry_tile	Sentry Tile	Unmapped	-
+aether_ii:sentry_trap	Sentry Trap	Unmapped	-
+aether_ii:shayelinn_moss_block	Shayelinn Moss Block	Unmapped	-
+aether_ii:shayelinn_moss_carpet	Shayelinn Moss Carpet	Unmapped	-
+aether_ii:shayelinn_moss_vines	Shayelinn Moss Vines	Unmapped	-
+aether_ii:sheepuff_spawn_egg	Sheepuff Spawn Egg	Exact	aether:sheepuff_spawn_egg
+aether_ii:shelf_rotshroom	Shelf Rotshroom	Unmapped	-
+aether_ii:shelf_rotshroom_slab	Shelf Rotshroom Slab	Unmapped	-
+aether_ii:shield_fern	Shield Fern	Unmapped	-
+aether_ii:shifting_glass	Shifting Glass	Unmapped	-
+aether_ii:shimmering_silt	Shimmering Silt	Unmapped	-
+aether_ii:short_aether_grass	Short Aether Grass	Substitute	minecraft:short_grass
+aether_ii:shroudwing_spawn_egg	Shroudwing Spawn Egg	Unmapped	-
+aether_ii:skephid_spawn_egg	Skephid Spawn Egg	Unmapped	-
+aether_ii:sky_roots	Sky Roots	Unmapped	-
+aether_ii:skybirch_leaf_pile	Skybirch Leaf Pile	Unmapped	-
+aether_ii:skybirch_leaves	Skybirch Leaves	Unmapped	-
+aether_ii:skybirch_sapling	Skybirch Sapling	Unmapped	-
+aether_ii:skypine_leaf_pile	Skypine Leaf Pile	Unmapped	-
+aether_ii:skypine_leaves	Skypine Leaves	Unmapped	-
+aether_ii:skypine_sapling	Skypine Sapling	Unmapped	-
+aether_ii:skyplane_leaf_pile	Skyplane Leaf Pile	Unmapped	-
+aether_ii:skyplane_leaves	Skyplane Leaves	Unmapped	-
+aether_ii:skyplane_sapling	Skyplane Sapling	Unmapped	-
+aether_ii:skyroot_axe	Skyroot Axe	Exact	aether:skyroot_axe
+aether_ii:skyroot_axolotl_bucket	Skyroot Bucket of Axolotl	Exact	aether:skyroot_axolotl_bucket
+aether_ii:skyroot_barrel	Skyroot Barrel	Substitute	minecraft:barrel
+aether_ii:skyroot_base_beam	Skyroot Base Beam	Unmapped	-
+aether_ii:skyroot_base_planks	Skyroot Base Planks	Unmapped	-
+aether_ii:skyroot_beam	Skyroot Beam	Unmapped	-
+aether_ii:skyroot_bed	Skyroot Bed	Exact	aether:skyroot_bed
+aether_ii:skyroot_bookshelf	Skyroot Bookshelf	Exact	aether:skyroot_bookshelf
+aether_ii:skyroot_bucket	Skyroot Bucket	Exact	aether:skyroot_bucket
+aether_ii:skyroot_button	Skyroot Button	Exact	aether:skyroot_button
+aether_ii:skyroot_chest	Skyroot Chest	Substitute	minecraft:chest
+aether_ii:skyroot_cod_bucket	Skyroot Bucket of Cod	Exact	aether:skyroot_cod_bucket
+aether_ii:skyroot_crafting_table	Skyroot Crafting Table	Substitute	minecraft:crafting_table
+aether_ii:skyroot_crossbow	Skyroot Crossbow	Unmapped	-
+aether_ii:skyroot_door	Skyroot Door	Exact	aether:skyroot_door
+aether_ii:skyroot_fence	Skyroot Fence	Exact	aether:skyroot_fence
+aether_ii:skyroot_fence_gate	Skyroot Fence Gate	Exact	aether:skyroot_fence_gate
+aether_ii:skyroot_floorboards	Skyroot Floorboards	Unmapped	-
+aether_ii:skyroot_framed_crude_scatterglass	Skyroot Framed Crude Scatterglass	Unmapped	-
+aether_ii:skyroot_framed_crude_scatterglass_pane	Skyroot Framed Crude Scatterglass Pane	Unmapped	-
+aether_ii:skyroot_framed_scatterglass	Skyroot Framed Scatterglass	Unmapped	-
+aether_ii:skyroot_framed_scatterglass_pane	Skyroot Framed Scatterglass Pane	Unmapped	-
+aether_ii:skyroot_hammer	Skyroot Hammer	Unmapped	-
+aether_ii:skyroot_hanging_sign	Skyroot Hanging Sign	Exact	aether:skyroot_hanging_sign
+aether_ii:skyroot_highlight	Skyroot Highlight	Unmapped	-
+aether_ii:skyroot_ladder	Skyroot Ladder	Substitute	minecraft:ladder
+aether_ii:skyroot_leaf_pile	Skyroot Leaf Pile	Substitute	minecraft:leaf_litter
+aether_ii:skyroot_leaves	Skyroot Leaves	Exact	aether:skyroot_leaves
+aether_ii:skyroot_lizard_on_a_stick	Skyroot Lizard on a Stick	Unmapped	-
+aether_ii:skyroot_lizard_spawn_egg	Skyroot Lizard Spawn Egg	Unmapped	-
+aether_ii:skyroot_log	Skyroot Log	Exact	aether:skyroot_log
+aether_ii:skyroot_milk_bucket	Skyroot Milk Bucket	Exact	aether:skyroot_milk_bucket
+aether_ii:skyroot_pickaxe	Skyroot Pickaxe	Exact	aether:skyroot_pickaxe
+aether_ii:skyroot_pike	Skyroot Pike	Unmapped	-
+aether_ii:skyroot_pinecone	Skyroot Pinecone	Unmapped	-
+aether_ii:skyroot_planks	Skyroot Planks	Exact	aether:skyroot_planks
+aether_ii:skyroot_powder_snow_bucket	Skyroot Powder Snow Bucket	Exact	aether:skyroot_powder_snow_bucket
+aether_ii:skyroot_pressure_plate	Skyroot Pressure Plate	Exact	aether:skyroot_pressure_plate
+aether_ii:skyroot_pufferfish_bucket	Skyroot Bucket of Pufferfish	Exact	aether:skyroot_pufferfish_bucket
+aether_ii:skyroot_salmon_bucket	Skyroot Bucket of Salmon	Exact	aether:skyroot_salmon_bucket
+aether_ii:skyroot_sapling	Skyroot Sapling	Exact	aether:skyroot_sapling
+aether_ii:skyroot_shelf	Skyroot Shelf	Substitute	minecraft:oak_shelf
+aether_ii:skyroot_shield	Skyroot Shield	Substitute	minecraft:shield
+aether_ii:skyroot_shingles	Skyroot Shingles	Unmapped	-
+aether_ii:skyroot_shortsword	Skyroot Shortsword	Equivalent	aether:skyroot_sword
+aether_ii:skyroot_shovel	Skyroot Shovel	Exact	aether:skyroot_shovel
+aether_ii:skyroot_sign	Skyroot Sign	Exact	aether:skyroot_sign
+aether_ii:skyroot_slab	Skyroot Slab	Exact	aether:skyroot_slab
+aether_ii:skyroot_small_shingles	Skyroot Small Shingles	Unmapped	-
+aether_ii:skyroot_stairs	Skyroot Stairs	Exact	aether:skyroot_stairs
+aether_ii:skyroot_stick	Skyroot Stick	Exact	aether:skyroot_stick
+aether_ii:skyroot_tadpole_bucket	Skyroot Bucket of Tadpole	Exact	aether:skyroot_tadpole_bucket
+aether_ii:skyroot_top_beam	Skyroot Top Beam	Unmapped	-
+aether_ii:skyroot_top_planks	Skyroot Top Planks	Unmapped	-
+aether_ii:skyroot_trapdoor	Skyroot Trapdoor	Exact	aether:skyroot_trapdoor
+aether_ii:skyroot_tropical_fish_bucket	Skyroot Bucket of Tropical Fish	Exact	aether:skyroot_tropical_fish_bucket
+aether_ii:skyroot_trowel	Skyroot Trowel	Equivalent	aether:skyroot_hoe
+aether_ii:skyroot_trunk	Skyroot Trunk	Unmapped	-
+aether_ii:skyroot_twig	Skyroot Twig	Unmapped	-
+aether_ii:skyroot_water_bucket	Skyroot Water Bucket	Exact	aether:skyroot_water_bucket
+aether_ii:skyroot_wood	Skyroot Wood	Exact	aether:skyroot_wood
+aether_ii:slider_spawn_egg	Slider Spawn Egg	Exact	aether:slider_spawn_egg
+aether_ii:small_arctic_ice_crystal	Small Arctic Ice Crystal	Unmapped	-
+aether_ii:smooth_ichorite	Smooth Ichorite	Unmapped	-
+aether_ii:smooth_ichorite_slab	Smooth Ichorite Slab	Unmapped	-
+aether_ii:smooth_ichorite_stairs	Smooth Ichorite Stairs	Unmapped	-
+aether_ii:smooth_ichorite_wall	Smooth Ichorite Wall	Unmapped	-
+aether_ii:splint	Splint	Unmapped	-
+aether_ii:spotted_magnetic_shroom_block	Spotted Magnetic Shroom Block	Unmapped	-
+aether_ii:storm_aercloud	Storm Aercloud	Unmapped	-
+aether_ii:stripped_amberoot_log	Stripped Amberoot Log	Unmapped	-
+aether_ii:stripped_amberoot_trunk	Stripped Amberoot Trunk	Unmapped	-
+aether_ii:stripped_amberoot_wood	Stripped Amberoot Wood	Unmapped	-
+aether_ii:stripped_greatroot_log	Stripped Greatroot Log	Unmapped	-
+aether_ii:stripped_greatroot_trunk	Stripped Greatroot Trunk	Unmapped	-
+aether_ii:stripped_greatroot_wood	Stripped Greatroot Wood	Unmapped	-
+aether_ii:stripped_guardian_log	Stripped Guardian Log	Unmapped	-
+aether_ii:stripped_guardian_log_slab	Stripped Guardian Log Slab	Unmapped	-
+aether_ii:stripped_guardian_trunk	Stripped Guardian Trunk	Unmapped	-
+aether_ii:stripped_guardian_wood	Stripped Guardian Wood	Unmapped	-
+aether_ii:stripped_guardian_wood_slab	Stripped Guardian Wood Slab	Unmapped	-
+aether_ii:stripped_infected_log	Stripped Infected Log	Unmapped	-
+aether_ii:stripped_infected_log_slab	Stripped Infected Log Slab	Unmapped	-
+aether_ii:stripped_infected_trunk	Stripped Infected Trunk	Unmapped	-
+aether_ii:stripped_infected_wood	Stripped Infected Wood	Unmapped	-
+aether_ii:stripped_infected_wood_slab	Stripped Infected Wood Slab	Unmapped	-
+aether_ii:stripped_skyroot_log	Stripped Skyroot Log	Exact	aether:stripped_skyroot_log
+aether_ii:stripped_skyroot_trunk	Stripped Skyroot Trunk	Unmapped	-
+aether_ii:stripped_skyroot_wood	Stripped Skyroot Wood	Exact	aether:stripped_skyroot_wood
+aether_ii:stripped_wisproot_log	Stripped Wisproot Log	Unmapped	-
+aether_ii:stripped_wisproot_trunk	Stripped Wisproot Trunk	Unmapped	-
+aether_ii:stripped_wisproot_wood	Stripped Wisproot Wood	Unmapped	-
+aether_ii:swet_gel	Swet Gel	Substitute	aether:swet_ball
+aether_ii:swet_jelly	Swet Jelly	Unmapped	-
+aether_ii:swet_sugar	Swet Sugar	Substitute	minecraft:sugar
+aether_ii:taegore_steak	Taegore Steak	Unmapped	-
+aether_ii:tall_aether_grass	Tall Aether Grass	Substitute	minecraft:tall_grass
+aether_ii:tangled_branches	Tangled Branches	Unmapped	-
+aether_ii:tarabloom	Tarabloom	Unmapped	-
+aether_ii:tarahesp_flowers	Tarahesp Flowers	Unmapped	-
+aether_ii:tempest_spawn_egg	Tempest Spawn Egg	Unmapped	-
+aether_ii:tiled_quicksoil_glass	Tiled Quicksoil Glass	Unmapped	-
+aether_ii:tiled_quicksoil_glass_pane	Tiled Quicksoil Glass Pane	Unmapped	-
+aether_ii:treasure_doorway_block	Treasure Doorway Block	Unmapped	-
+aether_ii:undergrowth_leaves	Undergrowth Leaves	Unmapped	-
+aether_ii:undergrowth_vines	Undergrowth Vines	Unmapped	-
+aether_ii:undershale	Undershale	Unmapped	-
+aether_ii:undershale_ambrosium_ore	Undershale Ambrosium Ore	Substitute	aether:ambrosium_ore
+aether_ii:undershale_arkenium_ore	Undershale Arkenium Ore	Unmapped	-
+aether_ii:undershale_base_bricks	Undershale Base Bricks	Unmapped	-
+aether_ii:undershale_base_pillar	Undershale Base Pillar	Unmapped	-
+aether_ii:undershale_brick_button	Undershale Brick Button	Unmapped	-
+aether_ii:undershale_brick_pressure_plate	Undershale Brick Pressure Plate	Unmapped	-
+aether_ii:undershale_brick_slab	Undershale Brick Slab	Unmapped	-
+aether_ii:undershale_brick_stairs	Undershale Brick Stairs	Unmapped	-
+aether_ii:undershale_brick_wall	Undershale Brick Wall	Unmapped	-
+aether_ii:undershale_bricks	Undershale Bricks	Unmapped	-
+aether_ii:undershale_capstone_bricks	Undershale Capstone Bricks	Unmapped	-
+aether_ii:undershale_capstone_pillar	Undershale Capstone Pillar	Unmapped	-
+aether_ii:undershale_flagstones	Undershale Flagstones	Unmapped	-
+aether_ii:undershale_glint_ore	Undershale Glint Ore	Unmapped	-
+aether_ii:undershale_gravitite_ore	Undershale Gravitite Ore	Substitute	aether:gravitite_ore
+aether_ii:undershale_pillar	Undershale Pillar	Unmapped	-
+aether_ii:undershale_slab	Undershale Slab	Unmapped	-
+aether_ii:undershale_stairs	Undershale Stairs	Unmapped	-
+aether_ii:undershale_tile	Undershale Tile	Unmapped	-
+aether_ii:undershale_wall	Undershale Wall	Unmapped	-
+aether_ii:undershale_zanite_ore	Undershale Zanite Ore	Substitute	aether:zanite_ore
+aether_ii:unstable_guardian_roots	Unstable Guardian Roots	Unmapped	-
+aether_ii:unstable_holystone	Unstable Holystone	Unmapped	-
+aether_ii:unstable_undershale	Unstable Undershale	Unmapped	-
+aether_ii:valkyrie_sprout	Valkyrie Sprout	Unmapped	-
+aether_ii:valkyrie_tea	Valkyrie Tea	Unmapped	-
+aether_ii:valkyrie_wings	Valkyrie Wings	Unmapped	-
+aether_ii:veradexian_vase	Veradexian Vase	Unmapped	-
+aether_ii:water_vial	Water Vial	Unmapped	-
+aether_ii:white_arilum_lantern	White Arilum Lantern	Unmapped	-
+aether_ii:white_cloudwool	White Cloudwool	Substitute	minecraft:white_wool
+aether_ii:white_cloudwool_carpet	White Cloudwool Carpet	Substitute	minecraft:white_carpet
+aether_ii:white_skyroot_bed	White Skyroot Bed	Substitute	minecraft:white_bed
+aether_ii:wisproot_base_beam	Wisproot Base Beam	Unmapped	-
+aether_ii:wisproot_base_planks	Wisproot Base Planks	Unmapped	-
+aether_ii:wisproot_beam	Wisproot Beam	Unmapped	-
+aether_ii:wisproot_bookshelf	Wisproot Bookshelf	Unmapped	-
+aether_ii:wisproot_button	Wisproot Button	Unmapped	-
+aether_ii:wisproot_door	Wisproot Door	Unmapped	-
+aether_ii:wisproot_fence	Wisproot Fence	Unmapped	-
+aether_ii:wisproot_fence_gate	Wisproot Fence Gate	Unmapped	-
+aether_ii:wisproot_floorboards	Wisproot Floorboards	Unmapped	-
+aether_ii:wisproot_hanging_sign	Wisproot Hanging Sign	Unmapped	-
+aether_ii:wisproot_highlight	Wisproot Highlight	Unmapped	-
+aether_ii:wisproot_leaf_pile	Wisproot Leaf Pile	Unmapped	-
+aether_ii:wisproot_leaves	Wisproot Leaves	Unmapped	-
+aether_ii:wisproot_log	Wisproot Log	Unmapped	-
+aether_ii:wisproot_planks	Wisproot Planks	Unmapped	-
+aether_ii:wisproot_pressure_plate	Wisproot Pressure Plate	Unmapped	-
+aether_ii:wisproot_sapling	Wisproot Sapling	Unmapped	-
+aether_ii:wisproot_shelf	Wisproot Shelf	Unmapped	-
+aether_ii:wisproot_shingles	Wisproot Shingles	Unmapped	-
+aether_ii:wisproot_sign	Wisproot Sign	Unmapped	-
+aether_ii:wisproot_slab	Wisproot Slab	Unmapped	-
+aether_ii:wisproot_small_shingles	Wisproot Small Shingles	Unmapped	-
+aether_ii:wisproot_stairs	Wisproot Stairs	Unmapped	-
+aether_ii:wisproot_top_beam	Wisproot Top Beam	Unmapped	-
+aether_ii:wisproot_top_planks	Wisproot Top Planks	Unmapped	-
+aether_ii:wisproot_trapdoor	Wisproot Trapdoor	Unmapped	-
+aether_ii:wisproot_trunk	Wisproot Trunk	Unmapped	-
+aether_ii:wisproot_wood	Wisproot Wood	Unmapped	-
+aether_ii:wisptop_leaf_pile	Wisptop Leaf Pile	Unmapped	-
+aether_ii:wisptop_leaves	Wisptop Leaves	Unmapped	-
+aether_ii:wisptop_sapling	Wisptop Sapling	Unmapped	-
+aether_ii:woven_skyroot_sticks	Woven Skyroot Sticks	Unmapped	-
+aether_ii:wyndberry	Wyndberry	Unmapped	-
+aether_ii:yellow_arilum_lantern	Yellow Arilum Lantern	Unmapped	-
+aether_ii:yellow_cloudwool	Yellow Cloudwool	Substitute	minecraft:yellow_wool
+aether_ii:yellow_cloudwool_carpet	Yellow Cloudwool Carpet	Substitute	minecraft:yellow_carpet
+aether_ii:yellow_skyroot_bed	Yellow Skyroot Bed	Substitute	minecraft:yellow_bed
+aether_ii:zanite_axe	Zanite Axe	Exact	aether:zanite_axe
+aether_ii:zanite_block	Block of Zanite	Exact	aether:zanite_block
+aether_ii:zanite_boots	Zanite Boots	Exact	aether:zanite_boots
+aether_ii:zanite_chestplate	Zanite Chestplate	Exact	aether:zanite_chestplate
+aether_ii:zanite_crossbow	Zanite Crossbow	Unmapped	-
+aether_ii:zanite_gemstone	Zanite Gemstone	Exact	aether:zanite_gemstone
+aether_ii:zanite_gloves	Zanite Gauntlets	Exact	aether:zanite_gloves
+aether_ii:zanite_hammer	Zanite Hammer	Unmapped	-
+aether_ii:zanite_helmet	Zanite Helmet	Exact	aether:zanite_helmet
+aether_ii:zanite_leggings	Zanite Leggings	Exact	aether:zanite_leggings
+aether_ii:zanite_ore	Zanite Ore	Exact	aether:zanite_ore
+aether_ii:zanite_pendant	Zanite Pendant	Exact	aether:zanite_pendant
+aether_ii:zanite_pickaxe	Zanite Pickaxe	Exact	aether:zanite_pickaxe
+aether_ii:zanite_pike	Zanite Pike	Unmapped	-
+aether_ii:zanite_shears	Zanite Shears	Substitute	minecraft:shears
+aether_ii:zanite_shield	Zanite Shield	Substitute	minecraft:shield
+aether_ii:zanite_shortsword	Zanite Shortsword	Equivalent	aether:zanite_sword
+aether_ii:zanite_shovel	Zanite Shovel	Exact	aether:zanite_shovel
+aether_ii:zanite_trowel	Zanite Trowel	Equivalent	aether:zanite_hoe
+aether_ii:zephyr_husk	Zephyr Husk	Unmapped	-
+aether_ii:zephyr_spawn_egg	Zephyr Spawn Egg	Exact	aether:zephyr_spawn_egg

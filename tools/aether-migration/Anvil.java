@@ -21,7 +21,7 @@ class Anvil {
             var palette = states.get("palette").elements();
             if (palette.size() == 1) return palette.getFirst().get("Name").str();
             if (palette.isEmpty() || palette.size() > 4096 || states.get("data").type() != 12)
-                throw new IOException("区块方块调色板缺失或损坏");
+                throw new IOException("Missing or corrupt chunk block palette.");
 
             // SimpleBitStorage pads each long. An index never crosses a word boundary.
             int bits = Math.max(4, Integer.SIZE - Integer.numberOfLeadingZeros(palette.size() - 1));
@@ -29,10 +29,10 @@ class Anvil {
             int index = (y & 15) << 8 | (z & 15) << 4 | (x & 15);
             byte[] data = (byte[]) states.get("data").value();
             if (data.length != Math.ceilDiv(4096, perWord) * Long.BYTES)
-                throw new IOException("区块方块状态长度错误");
+                throw new IOException("Invalid block state array length in chunk.");
             long word = ByteBuffer.wrap(data).getLong(index / perWord * Long.BYTES);
             int state = (int) (word >>> (index % perWord * bits)) & ((1 << bits) - 1);
-            if (state >= palette.size()) throw new IOException("区块方块状态索引错误");
+            if (state >= palette.size()) throw new IOException("Invalid block state index in chunk.");
             return palette.get(state).get("Name").str();
         }
         return "";
@@ -44,7 +44,7 @@ class Anvil {
         try (var input = new RandomAccessFile(source.toFile(), "r");
              var output = copy == null ? null : new RandomAccessFile(copy.toFile(), "rw")) {
             if (input.length() == 0) return;
-            if (input.length() < 2L * SECTOR) throw new IOException("区域文件头丢失");
+            if (input.length() < 2L * SECTOR) throw new IOException("Missing or truncated region file header.");
             long sectors = Math.ceilDiv(input.length(), SECTOR);
             var used = new BitSet();
             for (int i = 0; i < 1024; i++) {
@@ -52,22 +52,22 @@ class Anvil {
                 int entry = input.readInt();
                 if (entry == 0) continue;
                 int start = entry >>> 8, size = entry & 255;
-                if (start + size > sectors) throw new IOException("区域文件扇区超出文件范围");
+                if (start + size > sectors) throw new IOException("Region sector extends beyond the end of the file.");
                 if (start < 2 || size == 0 || used.get(start, start + size).cardinality() != 0)
-                    throw new IOException("区域文件扇区冲突");
+                    throw new IOException("Overlapping or invalid region sectors.");
                 used.set(start, start + size);
                 input.seek((long) start * SECTOR);
                 int length = input.readInt();
                 int version = input.readUnsignedByte();
                 boolean external = (version & 128) != 0;
                 if (length < 1 || length > size * SECTOR - 4 || external && length != 1)
-                    throw new IOException("区块长度错误");
+                    throw new IOException("Invalid chunk length.");
                 int x = regionX * 32 + i % 32, z = regionZ * 32 + i / 32;
                 String file = "c." + x + "." + z + ".mcc";
                 byte[] raw;
                 if (external) {
                     Path path = source.resolveSibling(file);
-                    if (!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) throw new IOException("缺失外置区块 " + file);
+                    if (!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) throw new IOException("Missing external chunk: " + file);
                     try (var stream = Files.newInputStream(path)) {
                         raw = Nbt.decompress(stream, version & 127);
                     }
@@ -93,7 +93,7 @@ class Anvil {
                     // Append instead of shifting existing sectors or overwriting adjacent chunks.
                     int needed = Math.ceilDiv(data.length + 5, SECTOR);
                     long offset = Math.ceilDiv(output.length(), SECTOR);
-                    if (needed > 255 || offset > 0xffffff) throw new IOException("迁移后的区块过大 " + file);
+                    if (needed > 255 || offset > 0xffffff) throw new IOException("Migrated chunk is too large: " + file);
                     output.setLength((offset + needed) * SECTOR);
                     output.seek(offset * SECTOR);
                     output.writeInt(data.length + 1);

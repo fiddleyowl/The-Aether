@@ -6,14 +6,14 @@
 
 ## 哪些能带走
 
-[完整物品清单](aether-ii-items.tsv) 可按第三列筛选。按天境 II 源码中实际注册的 821 个物品 ID 统计，含背包中的方块物品。另有 7 个唱片动画模型、7 个损坏状态模型和 4 个 `irradiated_*_result` 模型，没有独立物品 ID，未重复计入。名称优先使用 II 的简中翻译，缺少时用英文。
+[英文物品清单](aether-ii-items.tsv) 可按第三列 `Match` 筛选。原有 217 个中文物品名可查[中英文名称对照表](aether-ii-names.zh-CN.tsv)。按天境 II 源码中实际注册的 821 个物品 ID 统计，含背包中的方块物品。另有 7 个唱片动画模型、7 个损坏状态模型和 4 个 `irradiated_*_result` 模型，没有独立物品 ID，未重复计入。
 
 | 迁移方式 | II 物品种数 | 副本中的结果 |
 | --- | ---: | --- |
-| 同名 | 113 | 默认改为天境 I 对应 ID，例如圣石、紫晶石、重力晶矿石 |
-| 对应 | 17 | 默认转换，例如蓝莓、短剑、园艺铲、同曲唱片。兽皮收纳袋转为原版收纳袋 |
-| 近似 | 108 | 仅加 `--substitute` 时替代。例如彩色卷云羊毛转对应原版羊毛，冷云和金云滑翔翼转对应降落伞 |
-| 无对应 | 583 | 无法保留原功能，包括多数新木材、阿肯钢、护符、背囊、坐骑和同伴道具。可封存 |
+| `Exact` 同名 | 113 | 默认改为天境 I 对应 ID，例如圣石、紫晶石、重力晶矿石 |
+| `Equivalent` 对应 | 17 | 默认转换，例如蓝莓、短剑、园艺铲、同曲唱片。兽皮收纳袋转为原版收纳袋 |
+| `Substitute` 近似 | 108 | 仅加 `--substitute` 时替代。例如彩色卷云羊毛转对应原版羊毛，冷云和金云滑翔翼转对应降落伞 |
+| `Unmapped` 无对应 | 583 | 无法保留原功能，包括多数新木材、阿肯钢、护符、背囊、坐骑和同伴道具。可封存 |
 
 默认可转 130 种。启用近似替代后可转 238 种，其中 149 种转为天境 I 物品，89 种转为原版物品。每堆按原数量转换，多个 II 类型可能归为同一目标。物品行为、属性、配方、耐久和外观以新版本为准。近似替代中的恐鸟蛋，白色转白蛋，黑色和经典黑色转黑蛋，其余转蓝蛋。
 
@@ -25,20 +25,23 @@
 2. 确保有完整备份和足够空间再存一份世界。使用 Java 25，在本项目根目录执行下面的命令。路径替换为含 `level.dat` 的原存档目录。报告写在项目根目录，勿重定向到存档内。**迁移工具是独立程序，不要放进 mods 文件夹。** 工具内置清单，复制到别处后将命令中的 jar 路径相应改掉即可。
 
 ```sh
-java -jar build/tools/aether-migration-26.1.2.jar scan "/路径/原世界" > scan.tsv
+java -jar build/tools/aether-migration-26.1.2.jar --help
+java -jar build/tools/aether-migration-26.1.2.jar scan "C:/Minecraft/saves/My World" > scan.tsv
 ```
 
-3. 查看报告。**阻塞**表示当前选项不能完成转换，程序返回 1，拒绝生成副本。**警告**表示发现放置的 II 方块、实体或其他引用，换模组时可能消失。坐标可用来定位箱子，`Slot` 为从 0 开始的槽位。下列两个参数可独立使用，先用相同参数再扫一次。
+3. 在 Git Bash 中，终端提示和 TSV 报告都使用英文。路径按实际名称输入，带空格时加双引号。路径或存档字段中的非 ASCII 字符仅在输出中显示为 `\uXXXX`，原文件名和物品自定义名称保持原样。报告写入标准输出，汇总和错误写入标准错误。
+
+   报告中的 **`Blocked`** 表示当前选项不能完成转换，程序返回 1，拒绝生成副本。**`Warning`** 表示发现放置的 II 方块、实体或其他引用，换模组时可能消失。坐标可用来定位箱子，`Slot` 为从 0 开始的槽位。下列两个参数可独立使用，先用相同参数再扫一次。
 
 ```sh
-java -jar build/tools/aether-migration-26.1.2.jar scan "/路径/原世界" --substitute --souvenirs > preview.tsv
-java -jar build/tools/aether-migration-26.1.2.jar copy "/路径/原世界" "/路径/天境一副本" --substitute --souvenirs > result.tsv
+java -jar build/tools/aether-migration-26.1.2.jar scan "C:/Minecraft/saves/My World" --substitute --souvenirs > preview.tsv
+java -jar build/tools/aether-migration-26.1.2.jar copy "C:/Minecraft/saves/My World" "C:/Minecraft/saves/My World Aether I" --substitute --souvenirs > result.tsv
 ```
 
 - `--substitute` 允许清单列出的近似替代。去掉它即可拒绝这些替代。
-- `--souvenirs` 将其余无法转换的物品变成等数量、带名称的原版纸。每堆原始物品数据放在 `minecraft:custom_data.aether_ii_archive` 下。纸可被合成消耗，**不能使用原功能，也没有自动还原功能**。特殊容器和同伴物品的内容一并封存，请先取出。
+- `--souvenirs` 将其余无法转换的物品变成等数量的原版纸，新生成的纸使用英文名，如 `Aether II - Arkenium Plate`。每堆原始物品数据放在 `minecraft:custom_data.aether_ii_archive` 下。纸可被合成消耗，**不能使用原功能，也没有自动还原功能**。特殊容器和同伴物品的内容一并封存，请先取出。
 - 不带任何参数时只做同名和对应转换。遇到未匹配的物品、无法安全处理的组件、过大的堆叠或未清空的 II 容器时，回到 II 环境处理报告所列问题。工具不会自动拆堆。每堆最多 64 个，若目标物品的默认上限或保留组件的上限更低，按较低值拆分。旧维度内的物品不会扫描或迁移。
-- 若提示 LZ4，使用 Minecraft 本地的 `lz4-java-1.10.1.jar`。在 macOS 或 Linux 上将 `java -jar build/tools/aether-migration-26.1.2.jar` 替换成 `java -cp "build/tools/aether-migration-26.1.2.jar:/路径/lz4-java-1.10.1.jar" AetherMigration`。默认压缩的存档不需要它。
+- 若提示 LZ4，使用 Minecraft 本地的 `lz4-java-1.10.1.jar`。Windows Git Bash 下将 `java -jar build/tools/aether-migration-26.1.2.jar` 替换成 `java -cp "build/tools/aether-migration-26.1.2.jar;C:/path/to/lz4-java-1.10.1.jar" AetherMigration`，macOS 和 Linux 使用 `:` 分隔两个 jar 的路径。默认压缩的存档不需要它。
 
 4. 输出路径须为原存档之外尚不存在的目录，父目录要存在。成功时副本已跳过 `dimensions/aether_ii/aether_holy_isles`。若 `data/minecraft/world_gen_settings.dat` 的维度表中存在 `aether_ii:aether_holy_isles`，仅移除这一项。无需手删维度。可以对副本再执行 `scan`，确认没有待转换的物品堆。
 5. 在独立实例中移除 II 和专用附属模组，将 `build/libs/aether-26.1.2-1.5.10-port.6-neoforge.jar` 加入 `mods`，保留其他模组及其依赖。已有兼容版本的 Jade、JEI 可以继续用，见[安装说明](neoforge-26.1.2.zh-CN.md)。**只打开新副本**，检查日志、玩家背包、末影箱、原版箱子、潜影盒及装备。重新搭建传送门，验证能进入新天境并返回。正常保存退出后再打开一次复查。出现缺失数据、崩溃或世界生成错误时，保留原件并放弃有问题的副本。

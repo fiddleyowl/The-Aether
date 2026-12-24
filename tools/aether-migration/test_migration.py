@@ -110,14 +110,50 @@ class MigrationTest(unittest.TestCase):
         dat(self.world / "level.dat", compound("Data", tag(3, "DataVersion", integer(4790))))
         (self.world / "session.lock").write_bytes(b"lock")
 
+    def invoke(self, *args):
+        # Strict decoding covers both the TSV and diagnostics, even with a non-English locale.
+        return subprocess.run(["java", "-Duser.language=zh", "-Duser.country=CN", "-cp",
+                               self.classes.name, "AetherMigration", *args],
+                              cwd=ROOT, capture_output=True, encoding="ascii")
+
     def cli(self, *args, success=True):
         before = digest(self.world)
-        result = subprocess.run(["java", "-cp", self.classes.name, "AetherMigration", *args],
-                                cwd=ROOT, capture_output=True, text=True)
-        self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
+        result = self.invoke(*args)
+        self.assertEqual(result.returncode, 0 if success else 1, result.stdout + result.stderr)
+        for line in result.stdout.splitlines():
+            self.assertEqual(len(line.split("\t")), 6, line)
         self.assertEqual(before, digest(self.world))
         self.assertFalse(list(self.world.parent.glob(".aether-copy-*")))
         return result.stdout + result.stderr
+
+    def test_help_and_errors(self):
+        help_text = self.invoke("--help")
+        self.assertEqual(help_text.returncode, 0)
+        self.assertIn("scan <world>", help_text.stdout)
+        self.assertIn("--souvenirs", help_text.stdout)
+        self.assertFalse(help_text.stderr)
+        invalid = self.invoke("copy", self.world, "--unknown")
+        self.assertEqual(invalid.returncode, 2)
+        self.assertEqual(invalid.stderr, help_text.stdout)
+        self.assertFalse(invalid.stdout)
+        missing = self.invoke("scan", self.new)
+        self.assertEqual(missing.returncode, 1)
+        self.assertFalse(missing.stdout)
+        self.assertIn("File or directory not found", missing.stderr)
+        self.assertIn(r"\u526F\u672C", missing.stderr)
+
+    def test_ascii_report_and_unicode_data(self):
+        key = "箱\t1\n"
+        original = string("minecraft:custom_name", "我的方块")
+        dat(self.world / self.player, contents(key, stack(OLD + "holystone", 5, components=original)))
+        result = self.invoke("copy", self.world, self.new)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        header, row = result.stdout.splitlines()
+        self.assertEqual(header, "Action\tID\tName\tCount\tTarget or reason\tLocation")
+        self.assertEqual(row.split("\t")[:5], ["Exact", OLD + "holystone", "Holystone", "5", "aether:holystone"])
+        self.assertIn(r"\u7BB1\u00091\u000A", row)
+        self.assertIn(r"\u526F\u672C", result.stderr)
+        self.assertIn(original, gzip.decompress((self.new / self.player).read_bytes()))
 
     def test_inventory_equipment_ender_bundle_settings(self):
         original = tag(3, "minecraft:damage", integer(220))
@@ -132,7 +168,7 @@ class MigrationTest(unittest.TestCase):
         dat(self.world / self.settings, compound("data", compound("dimensions", dimensions + compound(DIM, b""))))
         dat(self.world / "dimensions/aether_ii/aether_holy_isles/data/dummy.dat", b"")
         report = self.cli("scan", self.world)
-        self.assertIn("可转换 4 堆", report)
+        self.assertIn("Mapped stacks: 4", report)
         self.cli("copy", self.world, self.new)
         actual = gzip.decompress((self.new / self.player).read_bytes())
         self.assertIn(compound("head", stack("aether:neptune_helmet",
@@ -144,7 +180,7 @@ class MigrationTest(unittest.TestCase):
                          compound("", compound("data", compound("dimensions", dimensions))))
         self.assertFalse((self.new / "dimensions/aether_ii/aether_holy_isles").exists())
         self.assertFalse((self.new / "session.lock").exists())
-        self.assertIn("可转换 0 堆", self.cli("scan", self.new))
+        self.assertIn("Mapped stacks: 0", self.cli("scan", self.new))
 
     def test_regions_chests_entities_external_and_nested(self):
         inside = compound("item", stack(OLD + "zanite_gemstone", 42))
@@ -163,7 +199,7 @@ class MigrationTest(unittest.TestCase):
         entity = contents("Entities", string("id", "minecraft:item") + compound("Item", stack(OLD + "holystone")))
         region(self.world / entity_path, [(2, entity)])
         report = self.cli("copy", self.world, self.new)
-        self.assertIn("可转换 4 堆", report)
+        self.assertIn("Mapped stacks: 4", report)
         self.assertIn("(-5,73,520)", report)
         self.assertIn("chunk(-29,32)", report)
         for i in (0, 2, 3):
@@ -177,15 +213,16 @@ class MigrationTest(unittest.TestCase):
         moa = stack(OLD + "moa_egg", components=compound("aether_ii:moa_egg_type", string("feather_color", "white")))
         vanilla = stack("minecraft:stone", components=tag(3, "aether_ii:healing_stone_charges", integer(1)))
         dat(self.world / self.player, contents("Inventory", charm, moa, vanilla))
-        self.assertIn("需先处理 2 处", self.cli("copy", self.world, self.new, success=False))
+        self.assertIn("blockers: 2", self.cli("copy", self.world, self.new, success=False))
         self.assertFalse(self.new.exists())
         self.cli("copy", self.world, self.new, "--souvenirs", "--substitute")
         actual = gzip.decompress((self.new / self.player).read_bytes())
         self.assertIn(compound("minecraft:custom_data", compound("aether_ii_archive", charm)), actual)
+        self.assertIn(string("minecraft:custom_name", "Aether II - Arkenium Core"), actual)
         self.assertIn(stack("minecraft:paper", 3, slot=2), actual)
         self.assertIn(stack("aether:white_moa_egg"), actual)
         self.assertIn(compound("aether_ii_archive", tag(3, "aether_ii:healing_stone_charges", integer(1))), actual)
-        self.assertIn("需先处理 0 处", self.cli("scan", self.new))
+        self.assertIn("blockers: 0", self.cli("scan", self.new))
 
     def test_nested_templates_default_one_and_display_text(self):
         # ItemStackTemplate omits count for a single item, unlike an ordinary saved ItemStack.
@@ -198,12 +235,12 @@ class MigrationTest(unittest.TestCase):
                                  stack(OLD + "skyroot_milk_bucket", components=remainder))
         dat(self.world / self.player, contents("Inventory", stack("minecraft:bundle", components=contents_list)))
         report = self.cli("copy", self.world, self.new, "--substitute")
-        self.assertIn("可转换 3 堆", report)
+        self.assertIn("Mapped stacks: 3", report)
         actual = gzip.decompress((self.new / self.player).read_bytes())
         self.assertIn(name + lore, actual)
         self.assertIn(contents("minecraft:charged_projectiles", string("id", "aether:golden_dart")), actual)
         self.assertIn(compound("minecraft:use_remainder", string("id", "aether:skyroot_bucket")), actual)
-        self.assertIn("需先处理 0 处", self.cli("scan", self.new))
+        self.assertIn("blockers: 0", self.cli("scan", self.new))
 
     def test_component_stack_limits_and_nested_blockers(self):
         low = tag(3, "minecraft:max_stack_size", integer(2))
@@ -216,15 +253,15 @@ class MigrationTest(unittest.TestCase):
             stack(OLD + "skyroot_log", components=stackable_damage),
             stack("minecraft:bundle", components=nested)))
         report = self.cli("copy", self.world, self.new, "--souvenirs", success=False)
-        self.assertIn("需先处理 4 处", report)
-        self.assertIn("每堆最多 2 个", report)
-        self.assertIn("每堆最多 1 个", report)
-        self.assertIn("每堆最多 16 个", report)
+        self.assertIn("blockers: 4", report)
+        self.assertIn("Split into stacks of at most 2 before", report)
+        self.assertIn("Split into stacks of at most 1 before", report)
+        self.assertIn("Split into stacks of at most 16 before", report)
         self.assertFalse(self.new.exists())
         dat(self.world / self.player, contents("Inventory",
             stack(OLD + "holystone", 2, components=low),
             stack(OLD + "skyroot_sign", 16), stack(OLD + "skyroot_bucket", 16)))
-        self.assertIn("可转换 3 堆", self.cli("copy", self.world, self.new))
+        self.assertIn("Mapped stacks: 3", self.cli("copy", self.world, self.new))
 
     def test_accessories_dimension_containers_mixed_components_are_blockers(self):
         attachment = compound("aether_ii:accessories", contents("current_items", stack(OLD + "zanite_gloves")))
@@ -233,7 +270,7 @@ class MigrationTest(unittest.TestCase):
         storage = string("id", OLD + "skyroot_chest") + contents("Items", stack("minecraft:diamond", 10))
         region(self.world / self.region, [(2, contents("block_entities", storage))])
         report = self.cli("copy", self.world, self.new, "--souvenirs", success=False)
-        self.assertIn("需先处理 4 处", report)
+        self.assertIn("blockers: 4", report)
         self.assertIn("minecraft:diamond", report)
         self.assertFalse(self.new.exists())
 
@@ -279,13 +316,13 @@ class MigrationTest(unittest.TestCase):
 
         region(self.world / self.region, [(2, chunk("minecraft:diamond", OLD + "skyroot_log"))])
         report = self.cli("copy", self.world, self.new, "--souvenirs", success=False)
-        self.assertIn("需先处理 2 处", report)
-        self.assertIn("阻塞\tminecraft:diamond", report)
+        self.assertIn("blockers: 2", report)
+        self.assertIn("Blocked\tminecraft:diamond", report)
         self.assertIn("(-509,-1,515)", report)
         self.assertFalse(self.new.exists())
         region(self.world / self.region, [(2, chunk(None, None))])
         report = self.cli("copy", self.world, self.new)
-        self.assertIn("可转换 2 堆", report)
+        self.assertIn("Mapped stacks: 2", report)
         actual = read_chunk(self.new / self.region, 0)
         self.assertIn(stack("aether:holystone", slot=0), actual)
         self.assertIn(stack("aether:blue_berry", slot=0), actual)
@@ -298,10 +335,10 @@ class MigrationTest(unittest.TestCase):
         self.cli("copy", self.world, self.new, success=False)
         link.unlink()
         dat(self.world / self.player, contents("Inventory", stack(OLD + "engraved_disc_high", 2)))
-        self.assertIn("每堆最多", self.cli("copy", self.world, self.new, success=False))
+        self.assertIn("Split into stacks of at most", self.cli("copy", self.world, self.new, success=False))
         (self.world / self.region).parent.mkdir(parents=True)
         (self.world / self.region).write_bytes(b"broken")
-        self.assertIn("区域文件头", self.cli("copy", self.world, self.new, success=False))
+        self.assertIn("region file header", self.cli("copy", self.world, self.new, success=False))
         dat(self.world / "level.dat", compound("Data", tag(3, "DataVersion", integer(4000))))
         self.assertIn("DataVersion 4790", self.cli("copy", self.world, self.new, success=False))
         self.assertFalse(self.new.exists())
@@ -317,13 +354,13 @@ class MigrationTest(unittest.TestCase):
                                                + compound("Player", old)))
         for relative in (legacy, nested, backup):
             region(self.world / relative, [(2, old)])
-        self.assertIn("可转换 4 堆", self.cli("copy", self.world, self.new))
+        self.assertIn("Mapped stacks: 4", self.cli("copy", self.world, self.new))
         self.assertEqual((self.new / backup).read_bytes(), (self.world / backup).read_bytes())
         for relative in (legacy, nested):
             self.assertIn(stack("aether:holystone", 20), read_chunk(self.new / relative, 0))
         for relative in (old_player, "level.dat"):
             self.assertIn(stack("aether:holystone", 20), gzip.decompress((self.new / relative).read_bytes()))
-        self.assertIn("可转换 0 堆", self.cli("scan", self.new))
+        self.assertIn("Mapped stacks: 0", self.cli("scan", self.new))
 
     def test_player_vehicle_and_shoulder_entity_cleanup(self):
         attachment = compound("neoforge:attachments", compound(OLD + "accessories", contents("current_items")))
@@ -343,10 +380,9 @@ class MigrationTest(unittest.TestCase):
         before = digest(self.world)
         with (self.world / "session.lock").open("r+b") as lock:
             fcntl.lockf(lock, fcntl.LOCK_EX)
-            result = subprocess.run(["java", "-cp", self.classes.name, "AetherMigration",
-                                     "copy", self.world, self.new], cwd=ROOT, capture_output=True, text=True)
+            result = self.invoke("copy", self.world, self.new)
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("存档正在使用", result.stderr)
+        self.assertIn("World is in use", result.stderr)
         self.assertFalse(self.new.exists())
         self.assertEqual(before, digest(self.world))
 
@@ -355,14 +391,14 @@ class MigrationTest(unittest.TestCase):
         updated = contents("Items", stack(OLD + "holystone"))
         region(path, [(2, updated), (130, updated)])
         path.with_name("c.-31.32.mcc").unlink()
-        self.assertIn("缺失外置区块", self.cli("copy", self.world, self.new, success=False))
+        self.assertIn("Missing external chunk", self.cli("copy", self.world, self.new, success=False))
         self.assertFalse(self.new.exists())
         region(path, [(2, updated)])
         # The one valid chunk falsely claims an extra sector, where appending a new chunk would overlap.
         data = bytearray(path.read_bytes())
         data[3] = 2
         path.write_bytes(data)
-        self.assertIn("区域文件扇区", self.cli("copy", self.world, self.new, success=False))
+        self.assertIn("Region sector", self.cli("copy", self.world, self.new, success=False))
         self.assertFalse(self.new.exists())
 
     def test_archive_cannot_exceed_nbt_depth_limit(self):
@@ -372,25 +408,25 @@ class MigrationTest(unittest.TestCase):
             nested = compound("key", nested)
         item = stack(OLD + "arkenium_core", components=compound("minecraft:custom_data", nested))
         dat(self.world / self.player, contents("Inventory", item))
-        self.assertIn("无对应", self.cli("scan", self.world, success=False))
-        self.assertIn("嵌套过深", self.cli("scan", self.world, "--souvenirs", success=False))
-        self.assertIn("嵌套过深", self.cli("copy", self.world, self.new, "--souvenirs", success=False))
+        self.assertIn("No equivalent", self.cli("scan", self.world, success=False))
+        self.assertIn("NBT nesting exceeds", self.cli("scan", self.world, "--souvenirs", success=False))
+        self.assertIn("NBT nesting exceeds", self.cli("copy", self.world, self.new, "--souvenirs", success=False))
         self.assertFalse(self.new.exists())
 
     def test_mapping_targets(self):
-        with (ROOT / "docs/aether-ii-items.tsv").open(encoding="utf-8") as table:
+        with (ROOT / "docs/aether-ii-items.tsv").open(encoding="ascii") as table:
             rows = list(csv.reader(table, delimiter="\t"))[1:]
         self.assertEqual(len({row[0] for row in rows}), 821)
         targets = {"aether:" + p.stem for p in ROOT.glob("src/*/resources/assets/aether/items/*.json")}
         self.assertEqual({r[3] for r in rows if r[3].startswith("aether:")} - targets, set())
-        self.assertEqual(sum(r[2] == "同名" for r in rows), 113)
-        self.assertEqual(sum(r[2] == "对应" for r in rows), 17)
-        self.assertEqual(sum(r[2] == "近似" for r in rows), 108)
+        self.assertEqual(sum(r[2] == "Exact" for r in rows), 113)
+        self.assertEqual(sum(r[2] == "Equivalent" for r in rows), 17)
+        self.assertEqual(sum(r[2] == "Substitute" for r in rows), 108)
         self.assertEqual(sum(r[3].startswith("aether:") for r in rows), 149)
         self.assertEqual(sum(r[3].startswith("minecraft:") for r in rows), 89)
         for source, _, kind, target in rows:
-            self.assertEqual(kind == "无对应", target == "-")
-            if kind == "同名":
+            self.assertEqual(kind == "Unmapped", target == "-")
+            if kind == "Exact":
                 self.assertEqual(target, source.replace(OLD, "aether:"))
 
     def test_full_catalog(self):
@@ -402,17 +438,17 @@ class MigrationTest(unittest.TestCase):
         data = contents("Items", *(stack(row[0], components=patch) for row in rows))
         dat(self.world / self.player, data)
         report = self.cli("scan", self.world, success=False)
-        self.assertIn("可转换 130 堆，纪念纸 0 堆，需先处理 691 处", report)
+        self.assertIn("Mapped stacks: 130, souvenir stacks: 0, blockers: 691", report)
         report = self.cli("scan", self.world, "--substitute", success=False)
-        self.assertIn("可转换 238 堆，纪念纸 0 堆，需先处理 583 处", report)
+        self.assertIn("Mapped stacks: 238, souvenir stacks: 0, blockers: 583", report)
         report = self.cli("scan", self.world, "--souvenirs")
-        self.assertIn("可转换 130 堆，纪念纸 691 堆，需先处理 0 处", report)
+        self.assertIn("Mapped stacks: 130, souvenir stacks: 691, blockers: 0", report)
         report = self.cli("copy", self.world, self.new, "--substitute", "--souvenirs")
-        self.assertIn("可转换 238 堆，纪念纸 583 堆，需先处理 0 处", report)
+        self.assertIn("Mapped stacks: 238, souvenir stacks: 583, blockers: 0", report)
         result = gzip.decompress((self.new / self.player).read_bytes())
         self.assertEqual(result.count(string("id", "minecraft:paper")), 583)
         self.assertEqual(result.count(name), 821)
-        self.assertIn("可转换 0 堆，纪念纸 0 堆，需先处理 0 处", self.cli("scan", self.new))
+        self.assertIn("Mapped stacks: 0, souvenir stacks: 0, blockers: 0", self.cli("scan", self.new))
         if fixture is not None:
             fixture.parent.mkdir(parents=True, exist_ok=True)
             with fixture.open("xb") as out:
@@ -421,9 +457,9 @@ class MigrationTest(unittest.TestCase):
     def test_old_stack_format_is_blocked_but_attributes_are_not_stacks(self):
         attributes = contents("attributes", string("id", OLD + "slash_damage") + tag(6, "base", bytes(8)))
         dat(self.world / self.player, attributes + contents("Inventory", string("id", OLD + "holystone")))
-        self.assertIn("可转换 1 堆，纪念纸 0 堆，需先处理 0 处，警告 0 处", self.cli("scan", self.world))
+        self.assertIn("Mapped stacks: 1, souvenir stacks: 0, blockers: 0, warnings: 0", self.cli("scan", self.world))
         dat(self.world / self.player, contents("Inventory", string("id", OLD + "holystone") + tag(1, "Count", b"\1")))
-        self.assertIn("无法安全识别", self.cli("copy", self.world, self.new, success=False))
+        self.assertIn("Unrecognized item format", self.cli("copy", self.world, self.new, success=False))
         self.assertFalse(self.new.exists())
 
 
