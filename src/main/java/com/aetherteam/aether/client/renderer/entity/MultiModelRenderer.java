@@ -3,24 +3,26 @@ package com.aetherteam.aether.client.renderer.entity;
 import com.aetherteam.aether.AetherConfig;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.EntityModel;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Mob;
 
 /**
  * Used for renderers that have swappable models and textures.
  */
-public abstract class MultiModelRenderer<T extends Mob, M extends EntityModel<T>, N extends M, O extends M> extends MobRenderer<T, M> {
+public abstract class MultiModelRenderer<T extends Mob, R extends LivingEntityRenderState, M extends EntityModel<R>, N extends M, O extends M> extends MobRenderer<T, R, M> {
     public MultiModelRenderer(EntityRendererProvider.Context context, N defaultModel, float shadowRadius) {
         super(context, defaultModel, shadowRadius);
     }
 
     @Override
-    public void render(T entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
+    public void submit(R renderState, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState cameraRenderState) {
         this.model = this.getModel();
-        super.render(entity, entityYaw, partialTicks, poseStack, buffer, packedLight);
+        super.submit(renderState, poseStack, collector, cameraRenderState);
     }
 
     @Override
@@ -33,11 +35,11 @@ public abstract class MultiModelRenderer<T extends Mob, M extends EntityModel<T>
     public abstract O getOldModel();
 
     @Override
-    public ResourceLocation getTextureLocation(T entity) {
+    public Identifier getTextureLocation(R renderState) {
         return AetherConfig.CLIENT.legacy_models.get() ? this.getOldTexture() : this.getDefaultTexture();
     }
 
-    public abstract ResourceLocation getDefaultTexture();
+    public abstract Identifier getDefaultTexture();
 
-    public abstract ResourceLocation getOldTexture();
+    public abstract Identifier getOldTexture();
 }

@@ -1,9 +1,8 @@
 package com.aetherteam.aether.entity.projectile.weapon;
 
 import com.aetherteam.aether.entity.AetherEntityTypes;
-import com.aetherteam.aether.network.packet.serverbound.HammerProjectileLaunchPacket;
+import com.aetherteam.aether.item.AetherItems;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -11,16 +10,19 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.ItemSupplier;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.neoforged.neoforge.network.PacketDistributor;
 
-import java.util.List;
 
-public class HammerProjectile extends ThrowableProjectile {
+public class HammerProjectile extends ThrowableProjectile implements ItemSupplier {
     private static final EntityDataAccessor<Boolean> DATA_JEB_ID = SynchedEntityData.defineId(HammerProjectile.class, EntityDataSerializers.BOOLEAN);
 
     private int ticksInAir = 0;
@@ -30,7 +32,9 @@ public class HammerProjectile extends ThrowableProjectile {
     }
 
     public HammerProjectile(LivingEntity owner, Level level) {
-        super(AetherEntityTypes.HAMMER_PROJECTILE.get(), owner, level);
+        super(AetherEntityTypes.HAMMER_PROJECTILE.get(), level);
+        this.setOwner(owner);
+        this.setPos(owner.getX(), owner.getEyeY(), owner.getZ());
     }
 
     public HammerProjectile(Level level) {
@@ -99,7 +103,6 @@ public class HammerProjectile extends ThrowableProjectile {
             this.launchTarget(target);
             this.level().broadcastEntityEvent(this, (byte) 70);
         } else {
-            PacketDistributor.sendToServer(new HammerProjectileLaunchPacket(target.getId(), this.getId()));
             this.spawnParticles();
         }
     }
@@ -112,15 +115,10 @@ public class HammerProjectile extends ThrowableProjectile {
     @Override
     protected void onHitBlock(BlockHitResult result) {
         super.onHitBlock(result);
-        List<Entity> list = this.level().getEntities(this, this.getBoundingBox().inflate(5.0));
-        for (Entity target : list) {
-            if (!this.level().isClientSide()) {
-                this.launchTarget(target);
-            } else {
-                PacketDistributor.sendToServer(new HammerProjectileLaunchPacket(target.getId(), this.getId()));
-            }
-        }
         if (!this.level().isClientSide()) {
+            for (Entity target : this.level().getEntities(this, this.getBoundingBox().inflate(5.0))) {
+                this.launchTarget(target);
+            }
             this.level().broadcastEntityEvent(this, (byte) 70);
         } else {
             this.spawnParticles();
@@ -145,8 +143,8 @@ public class HammerProjectile extends ThrowableProjectile {
     public void launchTarget(Entity target) {
         if (target != this.getOwner()) {
             if (this.getOwner() == null || target != this.getOwner().getVehicle()) {
-                if (target instanceof LivingEntity livingEntity) {
-                    livingEntity.hurt(this.damageSources().thrown(this, this.getOwner()), 7);
+                if (this.level() instanceof ServerLevel serverLevel && target instanceof LivingEntity livingEntity) {
+                    livingEntity.hurtServer(serverLevel, this.damageSources().thrown(this, this.getOwner()), 7);
                     livingEntity.push(this.getDeltaMovement().x(), 0.6, this.getDeltaMovement().z());
                 }
             }
@@ -179,16 +177,19 @@ public class HammerProjectile extends ThrowableProjectile {
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        tag.putInt("TicksInAir", this.ticksInAir);
+    public void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putInt("TicksInAir", this.ticksInAir);
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        if (tag.contains("TicksInAir")) {
-            this.ticksInAir = tag.getInt("TicksInAir");
-        }
+    public void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        this.ticksInAir = input.getIntOr("TicksInAir", this.ticksInAir);
+    }
+
+    @Override
+    public ItemStack getItem() {
+        return AetherItems.HAMMER_OF_KINGBDOGZ.get().getDefaultInstance();
     }
 }

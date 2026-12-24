@@ -9,19 +9,16 @@ import mezz.jei.api.gui.drawable.IDrawableAnimated;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
-import mezz.jei.api.recipe.RecipeIngredientRole;
-import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.types.IRecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.core.NonNullList;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
 
 public class IncubationRecipeCategory extends AbstractAetherCookingRecipeCategory<IncubationRecipe> implements IRecipeCategory<IncubationRecipe> {
-    public static final ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(Aether.MODID, "incubation");
-    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(Aether.MODID, "textures/gui/menu/incubator.png");
-    public static final RecipeType<IncubationRecipe> RECIPE_TYPE = RecipeType.create(Aether.MODID, "incubation", IncubationRecipe.class);
+    public static final Identifier UID = Identifier.fromNamespaceAndPath(Aether.MODID, "incubation");
+    public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(Aether.MODID, "textures/gui/menu/incubator.png");
+    public static final IRecipeType<IncubationRecipe> RECIPE_TYPE = IRecipeType.create(Aether.MODID, "incubation", IncubationRecipe.class);
 
     public IncubationRecipeCategory(IGuiHelper guiHelper) {
         super("incubating", UID,
@@ -34,13 +31,13 @@ public class IncubationRecipeCategory extends AbstractAetherCookingRecipeCategor
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, IncubationRecipe recipe, IFocusGroup focusGroup) {
-        NonNullList<Ingredient> recipeIngredients = recipe.getIngredients();
-
-        builder.addSlot(RecipeIngredientRole.INPUT, 1, 1).addIngredients(recipeIngredients.getFirst());
+        builder.addInputSlot(1, 1).add(recipe.ingredient())
+                .addRichTooltipCallback((view, tooltip) -> tooltip.add(recipe.getEntity().getDescription()));
     }
 
     @Override
-    public void draw(IncubationRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
+    public void draw(IncubationRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor guiGraphics, double mouseX, double mouseY) {
+        super.draw(recipe, recipeSlotsView, guiGraphics, mouseX, mouseY);
         this.animatedProgressArrow.draw(guiGraphics, 31, 0);
         this.fuelIndicator.draw(guiGraphics, 1, 20);
         this.drawCookingTime(guiGraphics, 45, recipe.getIncubationTime(), this.background);

@@ -2,12 +2,12 @@ package com.aetherteam.aether.blockentity;
 
 import com.aetherteam.aether.AetherTags;
 import com.aetherteam.aether.mixin.mixins.common.accessor.AbstractFurnaceBlockEntityAccessor;
-import net.minecraft.core.*;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.NonNullList;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
-import net.minecraft.world.ContainerHelper;
-import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
@@ -15,9 +15,8 @@ import net.minecraft.world.level.block.AbstractFurnaceBlock;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.Optional;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 /**
  * [CODE COPY] - {@link AbstractFurnaceBlockEntity}.<br><br>
@@ -27,121 +26,123 @@ public abstract class AbstractAetherFurnaceBlockEntity extends AbstractFurnaceBl
     private static final int[] SLOTS_FOR_UP = new int[]{0};
     private static final int[] SLOTS_FOR_DOWN = new int[]{2, 0};
     private static final int[] SLOTS_FOR_SIDES = new int[]{1};
-    protected ItemStack remainderItem = ItemStack.EMPTY;
+    private ItemStack remainderItem = ItemStack.EMPTY;
 
     public AbstractAetherFurnaceBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, RecipeType<? extends AbstractCookingRecipe> recipeType) {
         super(type, pos, state, recipeType);
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, AbstractAetherFurnaceBlockEntity blockEntity) {
-        AbstractFurnaceBlockEntityAccessor abstractFurnaceBlockEntityAccessor = (AbstractFurnaceBlockEntityAccessor) blockEntity;
-        boolean flag = abstractFurnaceBlockEntityAccessor.callIsLit();
-        boolean flag1 = false;
-
-        if (abstractFurnaceBlockEntityAccessor.callIsLit()) {
-            abstractFurnaceBlockEntityAccessor.aether$setLitTime(abstractFurnaceBlockEntityAccessor.aether$getLitTime() - 1);
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return;
         }
 
-        ItemStack itemstack = abstractFurnaceBlockEntityAccessor.aether$getItems().get(1);
-        ItemStack itemstack1 = abstractFurnaceBlockEntityAccessor.aether$getItems().get(0);
-        boolean flag2 = !itemstack1.isEmpty();
-        boolean flag3 = !itemstack.isEmpty();
-        if (abstractFurnaceBlockEntityAccessor.callIsLit() || flag3 && flag2) {
-            RecipeHolder<? extends AbstractCookingRecipe> recipe;
-            if (flag2) {
-                recipe = abstractFurnaceBlockEntityAccessor.aether$getQuickCheck().getRecipeFor(new SingleRecipeInput(itemstack1), level).orElse(null);
-            } else {
-                recipe = null;
-            }
+        AbstractFurnaceBlockEntityAccessor timers = (AbstractFurnaceBlockEntityAccessor) blockEntity;
+        boolean wasLit = timers.aether$getLitTimeRemaining() > 0;
+        boolean changed = false;
 
-            int i = blockEntity.getMaxStackSize();
-            if (!abstractFurnaceBlockEntityAccessor.callIsLit() && AbstractFurnaceBlockEntityAccessor.callCanBurn(level.registryAccess(), recipe, abstractFurnaceBlockEntityAccessor.aether$getItems(), i, blockEntity)) {
-                abstractFurnaceBlockEntityAccessor.aether$setLitTime(abstractFurnaceBlockEntityAccessor.callGetBurnDuration(itemstack));
-                abstractFurnaceBlockEntityAccessor.aether$setLitDuration(abstractFurnaceBlockEntityAccessor.aether$getLitTime());
-                if (abstractFurnaceBlockEntityAccessor.callIsLit()) {
-                    flag1 = true;
-                    if (itemstack.hasCraftingRemainingItem())
-                        abstractFurnaceBlockEntityAccessor.aether$getItems().set(1, itemstack.getCraftingRemainingItem());
-                    else if (flag3) {
-                        itemstack.shrink(1);
-                        if (itemstack.isEmpty()) {
-                            abstractFurnaceBlockEntityAccessor.aether$getItems().set(1, itemstack.getCraftingRemainingItem());
-                        }
-                    }
+        if (wasLit) {
+            timers.aether$setLitTimeRemaining(timers.aether$getLitTimeRemaining() - 1);
+        }
+
+        ItemStack fuel = blockEntity.items.get(1);
+        ItemStack ingredient = blockEntity.items.get(0);
+        boolean hasInput = !ingredient.isEmpty();
+        boolean hasFuel = !fuel.isEmpty();
+        if (timers.aether$getLitTimeRemaining() > 0 || hasFuel && hasInput) {
+            SingleRecipeInput input = new SingleRecipeInput(ingredient);
+            var recipe = hasInput ? timers.aether$getQuickCheck().getRecipeFor(input, serverLevel).orElse(null) : null;
+            ItemStack result = recipe == null ? ItemStack.EMPTY : recipe.value().assemble(input);
+            if (!result.isEmpty() && result.is(AetherTags.Items.SAVE_NBT_IN_RECIPE)) {
+                result.applyComponents(ingredient.getComponentsPatch());
+            }
+            boolean canBurn = blockEntity.canBurn(result);
+            if (timers.aether$getLitTimeRemaining() <= 0 && canBurn) {
+                int duration = blockEntity.getBurnDuration(fuel);
+                timers.aether$setLitTimeRemaining(duration);
+                timers.aether$setLitTotalTime(duration);
+                if (duration > 0) {
+                    changed = true;
+                    consumeFuel(blockEntity.items);
                 }
             }
 
-            if (abstractFurnaceBlockEntityAccessor.callIsLit() && AbstractFurnaceBlockEntityAccessor.callCanBurn(level.registryAccess(), recipe, abstractFurnaceBlockEntityAccessor.aether$getItems(), i, blockEntity)) {
-                abstractFurnaceBlockEntityAccessor.aether$setCookingProgress(abstractFurnaceBlockEntityAccessor.aether$getCookingProgress() + 1);
-                if (abstractFurnaceBlockEntityAccessor.aether$getCookingProgress() == abstractFurnaceBlockEntityAccessor.aether$getCookingTotalTime()) {
-                    abstractFurnaceBlockEntityAccessor.aether$setCookingProgress(0);
-                    abstractFurnaceBlockEntityAccessor.aether$setCookingTotalTime(AbstractFurnaceBlockEntityAccessor.callGetTotalCookTime(level, blockEntity));
-                    if (blockEntity.burn(level.registryAccess(), recipe, blockEntity.items, i)) {
-                        blockEntity.setRecipeUsed(recipe);
-                    }
-
-                    flag1 = true;
+            if (timers.aether$getLitTimeRemaining() > 0 && canBurn && recipe != null) {
+                int elapsed = timers.aether$getCookingTimer() + 1;
+                timers.aether$setCookingTimer(elapsed);
+                if (elapsed >= timers.aether$getCookingTotalTime()) {
+                    timers.aether$setCookingTimer(0);
+                    timers.aether$setCookingTotalTime(recipe.value().cookingTime());
+                    blockEntity.burn(result);
+                    blockEntity.setRecipeUsed(recipe);
+                    changed = true;
                 }
             } else {
-                abstractFurnaceBlockEntityAccessor.aether$setCookingProgress(0);
+                timers.aether$setCookingTimer(0);
             }
-        } else if (!abstractFurnaceBlockEntityAccessor.callIsLit() && abstractFurnaceBlockEntityAccessor.aether$getCookingProgress() > 0) {
-            abstractFurnaceBlockEntityAccessor.aether$setCookingProgress(Mth.clamp(abstractFurnaceBlockEntityAccessor.aether$getCookingProgress() - 2, 0, abstractFurnaceBlockEntityAccessor.aether$getCookingTotalTime()));
+        } else if (timers.aether$getLitTimeRemaining() <= 0 && timers.aether$getCookingTimer() > 0) {
+            timers.aether$setCookingTimer(Mth.clamp(timers.aether$getCookingTimer() - 2, 0, timers.aether$getCookingTotalTime()));
         }
 
-        if (flag != abstractFurnaceBlockEntityAccessor.callIsLit()) {
-            flag1 = true;
-            state = state.setValue(AbstractFurnaceBlock.LIT, abstractFurnaceBlockEntityAccessor.callIsLit());
+        if (wasLit != (timers.aether$getLitTimeRemaining() > 0)) {
+            changed = true;
+            state = state.setValue(AbstractFurnaceBlock.LIT, timers.aether$getLitTimeRemaining() > 0);
             level.setBlock(pos, state, 1 | 2);
         }
 
-        if (flag1) {
+        if (changed) {
             setChanged(level, pos, state);
-        }
-
-        if (abstractFurnaceBlockEntityAccessor.aether$getItems().get(0).isEmpty() && abstractFurnaceBlockEntityAccessor.aether$getItems().get(2).isEmpty()) {
-            blockEntity.remainderItem = ItemStack.EMPTY; // Resets the remainder item variable used for hopper extraction at the end of the tick loop. This is necessary so that it actually has enough time to get extracted.
         }
     }
 
-    /**
-     * Ensures that NBT is carried over between input and result stacks.<br><br>
-     * Warning for "unchecked" is suppressed because casting {@link Recipe}<{@link WorldlyContainer}> is fine and done by vanilla.
-     *
-     * @param recipe    The {@link Recipe Recipe<?>} being burned.
-     * @param stacks    The {@link NonNullList NonNullList<ItemStack>} of items in the menu.
-     * @param stackSize The max stack size as an {@link Integer}.
-     * @return A {@link Boolean} for whether the item successfully burnt.
-     */
-    @SuppressWarnings("unchecked")
-    private boolean burn(RegistryAccess registryAccess, @Nullable RecipeHolder<?> recipe, NonNullList<ItemStack> stacks, int stackSize) {
-        AbstractFurnaceBlockEntityAccessor abstractFurnaceBlockEntityAccessor = (AbstractFurnaceBlockEntityAccessor) this;
-        if (recipe != null && AbstractFurnaceBlockEntityAccessor.callCanBurn(registryAccess, recipe, stacks, stackSize, this)) {
-            ItemStack inputSlotStack = stacks.get(0);
-            ItemStack resultStack = ((Recipe<SingleRecipeInput>) recipe.value()).assemble(new SingleRecipeInput(abstractFurnaceBlockEntityAccessor.aether$getItems().getFirst()), registryAccess);
-            ItemStack resultSlotStack = stacks.get(2);
+    // Remainders are nullable, and may depend on the original stack's components.
+    static void consumeFuel(NonNullList<ItemStack> items) {
+        ItemStack fuel = items.get(1);
+        var remainder = fuel.getCraftingRemainder();
+        fuel.shrink(1);
+        if (fuel.isEmpty()) {
+            items.set(1, remainder == null ? ItemStack.EMPTY : remainder.create());
+        }
+    }
 
-            if (inputSlotStack.is(resultStack.getItem()) || resultStack.is(AetherTags.Items.SAVE_NBT_IN_RECIPE)) {
-                resultStack = new ItemStack(resultStack.getItemHolder(), 1, inputSlotStack.getComponentsPatch());
-            }
-            if (inputSlotStack.is(resultStack.getItem())) {
-                resultStack.setDamageValue(0);
-            }
+    private boolean canBurn(ItemStack result) {
+        if (result.isEmpty()) return false;
+        ItemStack output = this.items.get(2);
+        return (output.isEmpty() || ItemStack.isSameItemSameComponents(output, result))
+                && output.getCount() + result.getCount() <= this.getMaxStackSize(result);
+    }
 
-            if (resultSlotStack.isEmpty()) {
-                stacks.set(2, resultStack.copy());
-            } else if (resultSlotStack.is(resultStack.getItem())) {
-                resultSlotStack.grow(resultStack.getCount());
-            }
-
-            if (inputSlotStack.hasCraftingRemainingItem() && !inputSlotStack.getCraftingRemainingItem().is(resultStack.getCraftingRemainingItem().getItem())) {
-                stacks.set(0, inputSlotStack.getCraftingRemainingItem());
-            } else {
-                inputSlotStack.shrink(1);
-            }
-            return true;
+    private void burn(ItemStack result) {
+        ItemStack output = this.items.get(2);
+        if (output.isEmpty()) {
+            this.items.set(2, result);
         } else {
-            return false;
+            output.grow(result.getCount());
+        }
+
+        ItemStack input = this.items.getFirst();
+        var remainder = input.getCraftingRemainder();
+        var resultRemainder = result.getCraftingRemainder();
+        input.shrink(1);
+        // A filled bucket converted to another filled bucket already returns its container.
+        this.remainderItem = ItemStack.EMPTY;
+        if (input.isEmpty() && remainder != null && (resultRemainder == null || !remainder.item().equals(resultRemainder.item()))) {
+            this.remainderItem = remainder.create();
+            this.items.set(0, this.remainderItem);
+        }
+    }
+
+    @Override
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        this.remainderItem = input.getBooleanOr("aether:input_remainder", false) ? this.items.getFirst() : ItemStack.EMPTY;
+    }
+
+    @Override
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        if (!this.remainderItem.isEmpty() && this.remainderItem == this.items.getFirst()) {
+            output.putBoolean("aether:input_remainder", true);
         }
     }
 
@@ -175,20 +176,10 @@ public abstract class AbstractAetherFurnaceBlockEntity extends AbstractFurnaceBl
      */
     @Override
     public boolean canTakeItemThroughFace(int index, ItemStack stack, Direction direction) {
-        AbstractFurnaceBlockEntityAccessor abstractFurnaceBlockEntityAccessor = (AbstractFurnaceBlockEntityAccessor) this;
-        Optional<NonNullList<Ingredient>> ingredient = abstractFurnaceBlockEntityAccessor.aether$getQuickCheck().getRecipeFor(new SingleRecipeInput(abstractFurnaceBlockEntityAccessor.aether$getItems().getFirst()), this.level).map((recipe) -> recipe.value().getIngredients());
-        if (this.remainderItem.isEmpty()) {
-            ingredient.ifPresent(ing -> this.remainderItem = stack.getCraftingRemainingItem()); // Stores the correlating crafting remainder item.
-        }
-        if (direction == Direction.DOWN && index == 0) {
-            if (!this.remainderItem.isEmpty()) {
-                return stack.is(this.remainderItem.getItem()); // An item can be taken as long as it matches the stored crafting remainder item.
-            } else {
-                return false;
-            }
-        } else {
-            return true;
-        }
+        // Only an actual byproduct may leave the input slot, even if no hopper probed it during cooking.
+        return direction != Direction.DOWN || index != 0
+                || (!this.remainderItem.isEmpty() && this.remainderItem == this.items.getFirst()
+                && ItemStack.isSameItemSameComponents(this.remainderItem, stack));
     }
 
     @Override
@@ -200,20 +191,9 @@ public abstract class AbstractAetherFurnaceBlockEntity extends AbstractFurnaceBl
     }
 
     @Override
-    public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registry) {
-        this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
-        ContainerHelper.loadAllItems(tag, this.items, registry);
-    }
-
-    @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registry) {
-        CompoundTag tag = super.getUpdateTag(registry);
-        ContainerHelper.saveAllItems(tag, this.items, registry);
-        return tag;
-    }
-
-    @Override
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
     }
+
+    protected abstract int getBurnDuration(ItemStack fuelStack);
 }

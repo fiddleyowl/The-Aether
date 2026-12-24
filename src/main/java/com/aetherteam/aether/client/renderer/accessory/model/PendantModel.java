@@ -1,13 +1,12 @@
 package com.aetherteam.aether.client.renderer.accessory.model;
 
-import com.google.common.collect.ImmutableList;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 
-public class PendantModel extends HumanoidModel<LivingEntity> {
+public class PendantModel<T extends HumanoidRenderState> extends HumanoidModel<T> {
     public PendantModel(ModelPart root) {
         super(root);
     }
@@ -21,12 +20,13 @@ public class PendantModel extends HumanoidModel<LivingEntity> {
     }
 
     @Override
-    protected Iterable<ModelPart> headParts() {
-        return ImmutableList.of();
-    }
-
-    @Override
-    protected Iterable<ModelPart> bodyParts() {
-        return ImmutableList.of(this.body);
+    public void setupAnim(T renderState) {
+        super.setupAnim(renderState);
+        this.head.visible = false;
+        this.leftArm.visible = false;
+        this.rightArm.visible = false;
+        this.leftLeg.visible = false;
+        this.rightLeg.visible = false;
+        this.body.visible = true;
     }
 }

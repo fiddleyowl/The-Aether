@@ -6,7 +6,7 @@ import com.aetherteam.aether.item.AetherItems;
 import com.aetherteam.aether.recipe.recipes.block.AbstractBiomeParameterRecipe;
 import com.aetherteam.aether.recipe.recipes.block.PlacementConversionRecipe;
 import com.aetherteam.aether.recipe.recipes.block.SwetBallRecipe;
-import com.aetherteam.nitrogen.integration.rei.displays.BlockStateRecipeDisplay;
+import com.aetherteam.aether.internal.integration.rei.displays.BlockStateRecipeDisplay;
 import me.shedaniel.rei.api.client.gui.Renderer;
 import me.shedaniel.rei.api.client.gui.widgets.Tooltip;
 import me.shedaniel.rei.api.common.category.CategoryIdentifier;

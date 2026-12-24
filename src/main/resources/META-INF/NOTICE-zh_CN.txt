@@ -1,0 +1,127 @@
+Simplified Chinese supplemental translations for The Aether
+Source: The Aether translation by ChuijkYahus and contributors to
+CFPAOrg's Minecraft Mod Language Package (unmerged contribution #3832).
+https://github.com/CFPAOrg/Minecraft-Mod-Language-Package/pull/3832
+https://github.com/ChuijkYahus/Minecraft-Mod-Language-Package/blob/5f711f3d476834331beb484da311a6500cf280a9/projects/assets/aether/1.21/aether/lang/zh_cn.json
+
+The listed translations in assets/aether/lang/zh_cn.json and the edits
+to those translations in this port are licensed under Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
+See META-INF/LICENSE-CFPA.txt for the full terms, including the disclaimer
+of warranties and limitation of liability.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+https://github.com/ChuijkYahus/Minecraft-Mod-Language-Package/blob/5f711f3d476834331beb484da311a6500cf280a9/LICENSE
+
+Only missing entries with matching English source text were selected.
+Of the 107 translations, 65 are unchanged and 42 have edits to terminology
+or wording. The original game text, other assets and code retain their
+respective rights and licenses. The upstream asset reservation does not
+override the CC license for the contributions listed below.
+
+advancement.aether.prevent_aechor_petal_spawning.desc
+advancement.aether.prevent_swet_spawning.desc
+aether.configuration.section.aether.server.toml.title
+aether.configuration.title
+config.aether.client.gui.button_inventory_x
+config.aether.client.gui.button_inventory_x.tooltip
+config.aether.client.gui.button_inventory_y
+config.aether.client.gui.button_inventory_y.tooltip
+config.aether.client.gui.disable_skins_button
+config.aether.client.gui.disable_skins_button.tooltip
+config.aether.client.gui.layout_perks_x
+config.aether.client.gui.layout_perks_x.tooltip
+config.aether.client.gui.layout_perks_y
+config.aether.client.gui.layout_perks_y.tooltip
+config.aether.client.rendering.disable_clouds
+config.aether.client.rendering.disable_clouds.tooltip
+config.aether.common.gameplay.reposition_slider_message
+config.aether.common.gameplay.reposition_slider_message.tooltip
+config.aether.common.modpack.enable_immersive_portals_compatibility
+config.aether.common.modpack.enable_immersive_portals_compatibility.tooltip
+config.aether.server.modpack.normal_length_aether_time
+config.aether.server.modpack.normal_length_aether_time.tooltip
+config.aether.server.modpack.sync_aether_time
+config.aether.server.modpack.sync_aether_time.tooltip
+entity.aether.floating_block_type
+gui.aether.sun_spirit.message.attack.weakened
+lore.block.aether.aether_dirt_path
+lore.block.aether.aether_farmland
+lore.block.aether.ambrosium_block
+lore.block.aether.ambrosium_ore
+lore.block.aether.crystal_leaves
+lore.block.aether.enchanted_gravitite
+lore.block.aether.golden_oak_leaves
+lore.block.aether.golden_oak_log
+lore.block.aether.golden_oak_wood
+lore.block.aether.hellfire_stone
+lore.block.aether.holystone
+lore.block.aether.holystone_button
+lore.block.aether.holystone_pressure_plate
+lore.block.aether.mossy_holystone
+lore.block.aether.present
+lore.block.aether.skyroot_button
+lore.block.aether.skyroot_door
+lore.block.aether.skyroot_leaves
+lore.block.aether.skyroot_pressure_plate
+lore.block.aether.skyroot_trapdoor
+lore.block.aether.zanite_block
+lore.block.aether.zanite_ore
+lore.item.aether.aechor_petal
+lore.item.aether.agility_cape
+lore.item.aether.black_moa_egg
+lore.item.aether.blue_gummy_swet
+lore.item.aether.candy_cane_sword
+lore.item.aether.chainmail_gloves
+lore.item.aether.diamond_gloves
+lore.item.aether.flaming_sword
+lore.item.aether.golden_gloves
+lore.item.aether.golden_gummy_swet
+lore.item.aether.gravitite_gloves
+lore.item.aether.gravitite_hoe
+lore.item.aether.gravitite_pickaxe
+lore.item.aether.gravitite_shovel
+lore.item.aether.holy_sword
+lore.item.aether.holystone_hoe
+lore.item.aether.ice_pendant
+lore.item.aether.ice_ring
+lore.item.aether.iron_gloves
+lore.item.aether.leather_gloves
+lore.item.aether.lightning_sword
+lore.item.aether.music_disc_sliders_wrath
+lore.item.aether.nature_staff
+lore.item.aether.netherite_gloves
+lore.item.aether.phoenix_boots
+lore.item.aether.phoenix_chestplate
+lore.item.aether.phoenix_gloves
+lore.item.aether.phoenix_helmet
+lore.item.aether.phoenix_leggings
+lore.item.aether.pig_slayer
+lore.item.aether.red_cape
+lore.item.aether.sentry_boots
+lore.item.aether.skyroot_boat
+lore.item.aether.skyroot_hoe
+lore.item.aether.swet_ball
+lore.item.aether.swet_cape
+lore.item.aether.valkyrie_cape
+lore.item.aether.valkyrie_gloves
+lore.item.aether.valkyrie_hoe
+lore.item.aether.valkyrie_pickaxe
+lore.item.aether.valkyrie_shovel
+lore.item.aether.vampire_blade
+lore.item.aether.white_cape
+lore.item.aether.zanite_boots
+lore.item.aether.zanite_chestplate
+lore.item.aether.zanite_gloves
+lore.item.aether.zanite_helmet
+lore.item.aether.zanite_hoe
+lore.item.aether.zanite_leggings
+lore.item.aether.zanite_pendant
+lore.item.aether.zanite_ring
+lore.item.aether.zanite_shovel
+lore.item.aether.zanite_sword
+pack.aether.aether_accessories.title
+pack.aether.default_accessories.description
+pack.aether.default_accessories.title
+pack.aether.imm_ptl_compat.description
+pack.aether.imm_ptl_compat.title
+subtitles.aether.entity.valkyrie_queen.interact

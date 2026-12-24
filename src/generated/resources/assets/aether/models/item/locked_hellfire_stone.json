@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/cube",
+  "parent": "minecraft:block/block",
   "display": {
     "firstperson_lefthand": {
       "rotation": [
@@ -138,10 +138,6 @@
     {
       "faces": {
         "north": {
-          "neoforge_data": {
-            "block_light": 15,
-            "sky_light": 15
-          },
           "texture": "#overlay"
         }
       },
@@ -167,7 +163,8 @@
     }
   ],
   "textures": {
-    "face": "aether:block/dungeon/hellfire_stone",
-    "overlay": "aether:block/dungeon/lock"
+    "face": "aether:item/block/dungeon/hellfire_stone",
+    "overlay": "aether:item/block/dungeon/lock",
+    "particle": "#face"
   }
 }

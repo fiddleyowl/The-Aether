@@ -2,9 +2,9 @@ package com.aetherteam.aether.integration.rei.categories.ban;
 
 import com.aetherteam.aether.integration.rei.AetherREIServerPlugin;
 import com.aetherteam.aether.recipe.recipes.ban.BlockBanRecipe;
-import com.aetherteam.nitrogen.integration.rei.REIClientUtils;
-import com.aetherteam.nitrogen.recipe.BlockStateIngredient;
-import com.aetherteam.nitrogen.recipe.input.BlockStateRecipeInput;
+import com.aetherteam.aether.internal.integration.rei.REIClientUtils;
+import com.aetherteam.aether.internal.recipe.BlockStateIngredient;
+import com.aetherteam.aether.internal.recipe.input.BlockStateRecipeInput;
 import me.shedaniel.math.Point;
 import me.shedaniel.math.Rectangle;
 import me.shedaniel.rei.api.client.gui.widgets.Widget;

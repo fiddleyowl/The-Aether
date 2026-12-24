@@ -2,13 +2,14 @@ package com.aetherteam.aether.attachment;
 
 import com.aetherteam.aether.AetherConfig;
 import com.aetherteam.aether.network.packet.AetherTimeSyncPacket;
-import com.aetherteam.aether.world.AetherLevelData;
-import com.aetherteam.nitrogen.attachment.INBTSynchable;
-import com.aetherteam.nitrogen.network.packet.SyncPacket;
+import com.aetherteam.aether.data.resources.registries.AetherDimensions;
+import com.aetherteam.aether.internal.attachment.INBTSynchable;
+import com.aetherteam.aether.internal.network.packet.SyncPacket;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.clock.WorldClocks;
 import net.minecraft.world.level.Level;
 import org.apache.commons.lang3.tuple.Triple;
 
@@ -23,8 +24,8 @@ import java.util.function.Supplier;
  * @see com.aetherteam.aether.event.hooks.CapabilityHooks.AetherTimeHooks
  */
 public class AetherTimeAttachment implements INBTSynchable {
-    private static int ticksPerDayMultiplier = -1;
-    private long dayTime = -1;
+    // Clock position and rate are saved and synchronized by ServerClockManager.
+    private Boolean paused;
     private boolean isEternalDay = true;
     private boolean shouldWait = false;
 
@@ -37,7 +38,6 @@ public class AetherTimeAttachment implements INBTSynchable {
     );
 
     public static final Codec<AetherTimeAttachment> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            Codec.LONG.fieldOf("day_time").forGetter(AetherTimeAttachment::getDayTime),
             Codec.BOOL.fieldOf("eternal_day").forGetter(AetherTimeAttachment::isEternalDay),
             Codec.BOOL.fieldOf("should_wait").forGetter(AetherTimeAttachment::getShouldWait)
     ).apply(instance, AetherTimeAttachment::new));
@@ -46,8 +46,7 @@ public class AetherTimeAttachment implements INBTSynchable {
 
     }
 
-    private AetherTimeAttachment(long time, boolean eternalDay, boolean shouldWait) {
-        this.setDayTime(time);
+    private AetherTimeAttachment(boolean eternalDay, boolean shouldWait) {
         this.setEternalDay(eternalDay);
         this.setShouldWait(shouldWait);
     }
@@ -58,47 +57,32 @@ public class AetherTimeAttachment implements INBTSynchable {
     }
 
     /**
-     * Used to increment the time in Aether levels.
+     * Aether uses its own 24,000-unit world clock. A rate of 1/3 gives a 72,000-tick day.
+     * Never change level game time, which is also used by scheduled ticks and entity AI.
      */
-    public long tickTime(Level level) {
-        long dayTime = level.getDayTime();
-        if (this.getDayTime() == -1 && !AetherConfig.SERVER.disable_eternal_day.get()) {
-            dayTime = getTicksPerDay() / 4;
+    public void updateClock(ServerLevel level) {
+        var clock = level.registryAccess().getOrThrow(AetherDimensions.AETHER_CLOCK);
+        var manager = level.clockManager();
+        boolean sync = AetherConfig.SERVER.sync_aether_time.get();
+        long overworld = level.getOverworldClockTime();
+        if (this.shouldWait && (!sync || (!this.isEternalDay && overworld % 24000L == 6000L))) {
+            this.setSynched(-1, Direction.DIMENSION, "setShouldWait", false, level);
         }
-        dayTime = this.configsChanged(dayTime);
-        if (!this.isTimeSynced()) {
-            if (this.isEternalDay() || this.getShouldWait()) {
-                if (dayTime != getTicksPerDay() / 4) {
-                    long tempTime = dayTime % (long) getTicksPerDay();
-                    if (tempTime > getTicksPerDay() * 0.75) {
-                        tempTime -= getTicksPerDay();
-                    }
-                    long target = Mth.clamp((getTicksPerDay() / 4) - tempTime, -10, 10);
-                    dayTime += target;
-                }
-                if (!level.isClientSide() && level.getLevelData() instanceof AetherLevelData aetherLevelData) {
-                    if (AetherConfig.SERVER.sync_aether_time.get()) {
-                        if (aetherLevelData.getOverworldDayTime() == aetherLevelData.getDayTime()) {
-                            this.setSynched(-1, Direction.DIMENSION, "setShouldWait", false, level);
-                        }
-                    } else if (this.getShouldWait()) {
-                        this.setSynched(-1, Direction.DIMENSION, "setShouldWait", false, level);
-                    }
-                }
-            } else {
-                dayTime++;
-            }
+        boolean freeze = this.isEternalDay || this.shouldWait;
+        if (this.paused == null || this.paused != freeze) {
+            manager.setPaused(clock, freeze);
+            this.paused = freeze;
         }
-        this.setDayTime(dayTime);
-        return dayTime;
-    }
-
-    private long configsChanged(long time) {
-        int multiplier = configMultiplier();
-        if (ticksPerDayMultiplier != multiplier) {
-            ticksPerDayMultiplier = multiplier;
+        float rate = sync ? manager.getRate(level.registryAccess().getOrThrow(WorldClocks.OVERWORLD)) : 1.0F / getTicksPerDayMultiplier();
+        if (manager.getRate(clock) != rate) {
+            manager.setRate(clock, rate);
         }
-        return time;
+        long now = manager.getTotalTicks(clock);
+        if (freeze && now % 24000L != 6000L) {
+            manager.setTotalTicks(clock, now - Math.floorMod(now, 24000L) + 6000L);
+        } else if (!freeze && sync && now != overworld) {
+            manager.setTotalTicks(clock, overworld);
+        }
     }
 
     /**
@@ -113,17 +97,6 @@ public class AetherTimeAttachment implements INBTSynchable {
      */
     public void updateEternalDay(ServerPlayer player) {
         this.setSynched(player.getId(), Direction.PLAYER, "setEternalDay", this.isEternalDay, player);
-    }
-
-    public void setDayTime(long time) {
-        this.dayTime = time;
-    }
-
-    /**
-     * @return A {@link Long} for the time in the Aether.
-     */
-    public long getDayTime() {
-        return this.dayTime;
     }
 
     public void setEternalDay(boolean isEternalDay) {
@@ -158,17 +131,10 @@ public class AetherTimeAttachment implements INBTSynchable {
     }
 
     public static int getTicksPerDayMultiplier() {
-        if (ticksPerDayMultiplier < 0) {
-            ticksPerDayMultiplier = AetherConfig.SERVER.normal_length_aether_time.get() || AetherConfig.SERVER.sync_aether_time.get() ? 1 : 3;
-        }
-        return ticksPerDayMultiplier;
+        return AetherConfig.SERVER.normal_length_aether_time.get() || AetherConfig.SERVER.sync_aether_time.get() ? 1 : 3;
     }
 
     public static int getTicksPerDay() {
-        return Level.TICKS_PER_DAY * getTicksPerDayMultiplier(); // Time in ticks of how long a day/night cycle lasts.
-    }
-
-    public static int configMultiplier() {
-        return AetherConfig.SERVER.normal_length_aether_time.get() || AetherConfig.SERVER.sync_aether_time.get() ? 1 : 3;
+        return 24000 * getTicksPerDayMultiplier();
     }
 }

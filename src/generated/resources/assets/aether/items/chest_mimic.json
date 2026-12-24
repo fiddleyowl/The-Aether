@@ -1,0 +1,10 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "aether:item/chest_mimic",
+    "model": {
+      "type": "minecraft:chest",
+      "texture": "minecraft:normal"
+    }
+  }
+}

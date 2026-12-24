@@ -1,11 +1,15 @@
 package com.aetherteam.aether.attachment;
 
 import com.mojang.serialization.Codec;
+import net.minecraft.core.UUIDUtil;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.Optional;
+import java.util.UUID;
 
 /**
  * Capability class used to track {@link LightningBolt}s created by entities and weapons.
@@ -13,34 +17,26 @@ import org.jetbrains.annotations.Nullable;
  * @see com.aetherteam.aether.event.hooks.AbilityHooks.WeaponHooks#lightningTracking(Entity, LightningBolt)
  */
 public class LightningTrackerAttachment {
-    private int ownerID;
-    @Nullable
-    private Entity owner;
+    private Optional<UUID> ownerId;
 
     public static final Codec<LightningTrackerAttachment> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            Codec.INT.fieldOf("owner_id").forGetter(o -> o.owner.getId())
+            UUIDUtil.CODEC.optionalFieldOf("owner_uuid").forGetter(o -> o.ownerId)
     ).apply(instance, LightningTrackerAttachment::new));
 
     protected LightningTrackerAttachment() {
-
+        this(Optional.empty());
     }
 
-    private LightningTrackerAttachment(int ownerID) {
-        this.ownerID = ownerID;
+    private LightningTrackerAttachment(Optional<UUID> ownerId) {
+        this.ownerId = ownerId;
     }
 
-    public void setOwner(Entity owner) {
-        this.owner = owner;
+    public void setOwner(@Nullable Entity owner) {
+        this.ownerId = Optional.ofNullable(owner).map(Entity::getUUID);
     }
 
-    /**
-     * @return The owner {@link Entity} of the lightning.
-     */
     @Nullable
     public Entity getOwner(Level level) {
-        if (this.owner == null) {
-            this.owner = level.getEntity(this.ownerID);
-        }
-        return this.owner;
+        return this.ownerId.map(level::getEntity).orElse(null);
     }
 }

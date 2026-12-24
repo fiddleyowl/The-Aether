@@ -1,6 +1,7 @@
 package com.aetherteam.aether.entity;
 
 import com.aetherteam.aether.attachment.AetherDataAttachments;
+import com.aetherteam.aether.data.resources.registries.AetherDimensions;
 import com.aetherteam.aether.mixin.mixins.common.accessor.EntityAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -9,10 +10,12 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.ServerLevelAccessor;
 
 public final class EntityUtil {
     /**
@@ -85,12 +88,30 @@ public final class EntityUtil {
      * @param projectile The {@link Projectile} that is summoning lightning.
      */
     public static void summonLightningFromProjectile(Projectile projectile) {
-        LightningBolt lightningBolt = EntityType.LIGHTNING_BOLT.create(projectile.level());
-        if (lightningBolt != null) {
-            lightningBolt.getData(AetherDataAttachments.LIGHTNING_TRACKER).setOwner(projectile.getOwner());
-            lightningBolt.setPos(projectile.getX(), projectile.getY(), projectile.getZ());
-            projectile.level().addFreshEntity(lightningBolt);
+        if (projectile.level() instanceof ServerLevel serverLevel) {
+            LightningBolt lightningBolt = EntityType.LIGHTNING_BOLT.create(serverLevel, EntitySpawnReason.TRIGGERED);
+            if (lightningBolt != null) {
+                lightningBolt.getData(AetherDataAttachments.LIGHTNING_TRACKER).setOwner(projectile.getOwner());
+                lightningBolt.setPos(projectile.getX(), projectile.getY(), projectile.getZ());
+                serverLevel.addFreshEntity(lightningBolt);
+            }
         }
+    }
+
+    /**
+     * Checks whether the current spawn context is in the Aether dimension.
+     *
+     * @param level The {@link LevelAccessor} to check in.
+     * @return Whether the level resolves to the Aether dimension, as a {@link Boolean}.
+     */
+    public static boolean isInAether(LevelAccessor level) {
+        if (level instanceof Level actualLevel) {
+            return actualLevel.dimension().equals(AetherDimensions.AETHER_LEVEL);
+        }
+        if (level instanceof ServerLevelAccessor serverLevelAccessor) {
+            return serverLevelAccessor.getLevel().dimension().equals(AetherDimensions.AETHER_LEVEL);
+        }
+        return false;
     }
 
     /**

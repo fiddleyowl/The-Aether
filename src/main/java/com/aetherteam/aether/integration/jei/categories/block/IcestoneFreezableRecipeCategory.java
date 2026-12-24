@@ -6,14 +6,14 @@ import com.aetherteam.aether.recipe.recipes.block.IcestoneFreezableRecipe;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.helpers.IPlatformFluidHelper;
-import mezz.jei.api.recipe.RecipeType;
-import net.minecraft.resources.ResourceLocation;
+import mezz.jei.api.recipe.types.IRecipeType;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 public class IcestoneFreezableRecipeCategory extends AbstractAetherBlockStateRecipeCategory<IcestoneFreezableRecipe> {
-    public static final ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(Aether.MODID, "icestone_freezable");
-    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(Aether.MODID, "textures/gui/menu/jei_render.png");
-    public static final RecipeType<IcestoneFreezableRecipe> RECIPE_TYPE = RecipeType.create(Aether.MODID, "icestone_freezable", IcestoneFreezableRecipe.class);
+    public static final Identifier UID = Identifier.fromNamespaceAndPath(Aether.MODID, "icestone_freezable");
+    public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(Aether.MODID, "textures/gui/menu/jei_render.png");
+    public static final IRecipeType<IcestoneFreezableRecipe> RECIPE_TYPE = IRecipeType.create(Aether.MODID, "icestone_freezable", IcestoneFreezableRecipe.class);
 
     public IcestoneFreezableRecipeCategory(IGuiHelper guiHelper, IPlatformFluidHelper<?> fluidHelper) {
         super("icestone_freezable", UID,

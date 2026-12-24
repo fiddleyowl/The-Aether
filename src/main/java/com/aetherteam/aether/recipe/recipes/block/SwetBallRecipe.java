@@ -3,12 +3,12 @@ package com.aetherteam.aether.recipe.recipes.block;
 import com.aetherteam.aether.recipe.AetherRecipeSerializers;
 import com.aetherteam.aether.recipe.AetherRecipeTypes;
 import com.aetherteam.aether.recipe.serializer.BiomeParameterRecipeSerializer;
-import com.aetherteam.nitrogen.recipe.BlockPropertyPair;
-import com.aetherteam.nitrogen.recipe.BlockStateIngredient;
+import com.aetherteam.aether.internal.recipe.BlockPropertyPair;
+import com.aetherteam.aether.internal.recipe.BlockStateIngredient;
 import com.mojang.datafixers.util.Either;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -22,11 +22,11 @@ import javax.annotation.Nullable;
 import java.util.Optional;
 
 public class SwetBallRecipe extends AbstractBiomeParameterRecipe implements MatchEventRecipe {
-    public SwetBallRecipe(Optional<Either<ResourceKey<Biome>, TagKey<Biome>>> biome, BlockStateIngredient ingredient, BlockPropertyPair result, Optional<ResourceLocation> function) {
+    public SwetBallRecipe(Optional<Either<ResourceKey<Biome>, TagKey<Biome>>> biome, BlockStateIngredient ingredient, BlockPropertyPair result, Optional<Identifier> function) {
         super(AetherRecipeTypes.SWET_BALL_CONVERSION.get(), biome, ingredient, result, function);
     }
 
-    public SwetBallRecipe(BlockStateIngredient ingredient, BlockPropertyPair result, Optional<ResourceLocation> function) {
+    public SwetBallRecipe(BlockStateIngredient ingredient, BlockPropertyPair result, Optional<Identifier> function) {
         this(Optional.empty(), ingredient, result, function);
     }
 
@@ -36,13 +36,16 @@ public class SwetBallRecipe extends AbstractBiomeParameterRecipe implements Matc
     }
 
     @Override
-    public RecipeSerializer<?> getSerializer() {
+    public RecipeSerializer<SwetBallRecipe> getSerializer() {
         return AetherRecipeSerializers.SWET_BALL_CONVERSION.get();
     }
 
-    public static class Serializer extends BiomeParameterRecipeSerializer<SwetBallRecipe> {
-        public Serializer() {
-            super(SwetBallRecipe::new, SwetBallRecipe::new);
+    public static final class Serializer {
+        private Serializer() {
+        }
+
+        public static RecipeSerializer<SwetBallRecipe> create() {
+            return BiomeParameterRecipeSerializer.create(SwetBallRecipe::new);
         }
     }
 }

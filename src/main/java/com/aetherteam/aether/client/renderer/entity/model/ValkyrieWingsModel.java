@@ -1,7 +1,7 @@
 package com.aetherteam.aether.client.renderer.entity.model;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.aetherteam.aether.client.renderer.accessory.state.AvatarAccessories;
+import com.aetherteam.aether.client.renderer.entity.state.ValkyrieRenderState;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -9,13 +9,15 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.minecraft.util.Mth;
 
-public class ValkyrieWingsModel<T extends Entity> extends EntityModel<T> {
+public class ValkyrieWingsModel<T extends HumanoidRenderState> extends EntityModel<T> {
     public final ModelPart rightWing;
     public final ModelPart leftWing;
 
     public ValkyrieWingsModel(ModelPart root) {
+        super(root);
         this.rightWing = root.getChild("right_wing");
         this.leftWing = root.getChild("left_wing");
     }
@@ -29,12 +31,32 @@ public class ValkyrieWingsModel<T extends Entity> extends EntityModel<T> {
     }
 
     @Override
-    public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer consumer, int packedLight, int packedOverlay, int color) {
-        this.rightWing.render(poseStack, consumer, packedLight, packedOverlay, color);
-        this.leftWing.render(poseStack, consumer, packedLight, packedOverlay, color);
+    public void setupAnim(T state) {
+        super.setupAnim(state);
+        float phase;
+        float baseYaw;
+        boolean grounded;
+        if (state instanceof ValkyrieRenderState valkyrie) {
+            grounded = valkyrie.onGround;
+            phase = state.ageInTicks * (grounded ? 0.15F : 0.75F);
+            baseYaw = 0.2F;
+        } else {
+            var pose = state.getRenderData(AvatarAccessories.WINGS);
+            if (pose == null) {
+                return;
+            }
+            phase = pose.phase();
+            grounded = pose.grounded();
+            baseYaw = 0.4F;
+            if (state.isCrouching) {
+                this.rightWing.xRot = this.leftWing.xRot = 0.45F;
+                this.rightWing.y = this.leftWing.y = 3.33F;
+                this.rightWing.z = this.leftWing.z = 3.388F;
+            }
+        }
+        this.leftWing.yRot = Mth.sin(phase) / 6.0F - baseYaw;
+        this.leftWing.zRot = Mth.cos(phase) / (grounded ? 8.0F : 3.0F) - 0.125F;
+        this.rightWing.yRot = -this.leftWing.yRot;
+        this.rightWing.zRot = -this.leftWing.zRot;
     }
 }

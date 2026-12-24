@@ -5,10 +5,10 @@ import com.aetherteam.aether.network.packet.serverbound.ServerMoaSkinPacket;
 import com.aetherteam.aether.perk.CustomizationsOptions;
 import com.aetherteam.aether.perk.types.MoaData;
 import com.aetherteam.aether.perk.types.MoaSkins;
-import com.aetherteam.nitrogen.api.users.User;
-import com.aetherteam.nitrogen.api.users.UserData;
+import com.aetherteam.aether.internal.api.users.User;
+import com.aetherteam.aether.internal.api.users.UserData;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.network.PacketDistributor;
+import com.aetherteam.aether.network.PacketDistributor;
 
 import java.util.HashMap;
 import java.util.Map;

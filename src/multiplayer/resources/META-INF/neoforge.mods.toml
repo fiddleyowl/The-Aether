@@ -1,0 +1,10 @@
+license = "LGPL-3.0"
+[[mods]]
+modId = "aether_mp"
+version = "1"
+displayName = "The Aether multiplayer regression"
+[[dependencies.aether_mp]]
+modId = "aether"
+type = "required"
+ordering = "AFTER"
+side = "BOTH"

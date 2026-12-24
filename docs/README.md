@@ -1,6 +1,8 @@
 ![Banner image](assets/banner.webp)
 # The Aether
 
+> **26.1.2 NeoForge 非官方移植**　[构建、安装和回归说明](neoforge-26.1.2.zh-CN.md) · [从天境 II 迁移物品](aether-ii-migration.zh-CN.md) · [完整对照表](aether-ii-items.tsv)
+
 The Aether Team presents the original Aether mod! Up to date for modern Minecraft versions and fully compatible with multiplayer. The Aether is a dimension of floating islands high in the sky, where you can begin a new survival adventure packed with new ores, mythical creatures and perilous Dungeons! All you need to do is construct a Glowstone frame and add water to light the mystical portal, and once you step in you’ll be transported immediately to the luscious hostile paradise of the Aether! The Aether Team has ensured to maintain the Aether as close to its original state from 2011 as possible, while still making improvements for modern versions. The team also continues to work on the mod's sequel, [The Aether II](https://github.com/The-Aether-Team/The-Aether-II).
 
 ## :heart: Support The Aether Team
@@ -79,6 +81,8 @@ Looking to contribute to the project? We ask that you read over our [Contributor
 Not sure what to help with? Take a look at our issue tracker for some ideas! [Here's a quick link](https://github.com/The-Aether-Team/The-Aether/labels/status%2Fhelp-wanted) which shows all the currently open issues that we'd love some help on.
 
 ## :scroll: License information
+This unofficial NeoForge port includes 107 supplemental Simplified Chinese translations from [ChuijkYahus and the CFPA contributors](https://github.com/CFPAOrg/Minecraft-Mod-Language-Package/pull/3832). Those entries and the edits to them retain [CC BY-NC-SA 4.0](../src/main/resources/META-INF/LICENSE-CFPA.txt). The [attribution and list of covered keys](../src/main/resources/META-INF/NOTICE-zh_CN.txt) are also bundled in the jar. The upstream asset terms below apply to the original assets.
+
 [![Asset license (Unlicensed)](https://img.shields.io/badge/assets%20license-All%20Rights%20Reserved-red.svg?style=flat-square)](https://en.wikipedia.org/wiki/All_rights_reserved)
 [![Code license (LGPL v3.0)](https://img.shields.io/badge/code%20license-LGPL%20v3.0-green.svg?style=flat-square)](https://github.com/The-Aether-Team/The-Aether/blob/1.21.1-develop/LICENSE.txt)
 

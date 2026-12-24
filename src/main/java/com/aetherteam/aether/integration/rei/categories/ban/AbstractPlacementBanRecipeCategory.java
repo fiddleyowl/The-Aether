@@ -2,9 +2,9 @@ package com.aetherteam.aether.integration.rei.categories.ban;
 
 import com.aetherteam.aether.integration.rei.categories.BiomeTooltip;
 import com.aetherteam.aether.recipe.recipes.ban.AbstractPlacementBanRecipe;
-import com.aetherteam.nitrogen.integration.rei.REIClientUtils;
-import com.aetherteam.nitrogen.integration.rei.categories.AbstractRecipeCategory;
-import com.aetherteam.nitrogen.recipe.BlockStateIngredient;
+import com.aetherteam.aether.internal.integration.rei.REIClientUtils;
+import com.aetherteam.aether.internal.integration.rei.categories.AbstractRecipeCategory;
+import com.aetherteam.aether.internal.recipe.BlockStateIngredient;
 import me.shedaniel.math.Point;
 import me.shedaniel.math.Rectangle;
 import me.shedaniel.rei.api.client.gui.Renderer;

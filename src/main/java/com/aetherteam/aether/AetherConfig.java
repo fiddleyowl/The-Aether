@@ -1,8 +1,8 @@
 package com.aetherteam.aether;
 
 import com.aetherteam.aether.data.resources.registries.AetherDimensions;
-import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.ModConfigSpec.ConfigValue;
 import org.apache.commons.lang3.tuple.Pair;
 
@@ -172,17 +172,16 @@ public class AetherConfig {
             portal_destination_dimension_ID = builder
                     .comment("Sets the ID of the dimension that the Aether Portal will send the player to")
                     .translation("config.aether.server.modpack.portal_destination_dimension_ID")
-                    .define("Sets portal destination dimension", AetherDimensions.AETHER_LEVEL.location().toString());
+                    .define("Sets portal destination dimension", AetherDimensions.AETHER_LEVEL.identifier().toString());
             portal_return_dimension_ID = builder
                     .comment("Sets the ID of the dimension that the Aether Portal will return the player to")
                     .translation("config.aether.server.modpack.portal_return_dimension_ID")
-                    .define("Sets portal return dimension", Level.OVERWORLD.location().toString());
+                    .define("Sets portal return dimension", Level.OVERWORLD.identifier().toString());
             builder.pop();
         }
     }
 
     public static class Common {
-        public final ConfigValue<Boolean> use_default_accessories_menu;
         public final ConfigValue<Boolean> start_with_portal;
         public final ConfigValue<Boolean> enable_startup_loot;
         public final ConfigValue<Boolean> reposition_slider_message;
@@ -197,11 +196,6 @@ public class AetherConfig {
 
         public Common(ModConfigSpec.Builder builder) {
             builder.push("Gameplay");
-            use_default_accessories_menu = builder
-                    .gameRestart()
-                    .comment("Use the default Accessories menu instead of the Aether's Accessories Menu. WARNING: Do not enable this without emptying your equipped accessories")
-                    .translation("config.aether.common.gameplay.use_default_accessories_menu")
-                    .define("Use default Accessories' menu", false);
             start_with_portal = builder
                     .comment("On world creation, the player is given an Aether Portal Frame item to automatically go to the Aether with")
                     .translation("config.aether.common.gameplay.start_with_portal")

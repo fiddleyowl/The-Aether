@@ -3,14 +3,11 @@ package com.aetherteam.aether.event.hooks;
 import com.aetherteam.aether.attachment.AetherDataAttachments;
 import com.aetherteam.aether.attachment.AetherPlayerAttachment;
 import com.aetherteam.aether.data.resources.registries.AetherDimensions;
-import com.aetherteam.nitrogen.attachment.INBTSynchable;
+import com.aetherteam.aether.internal.attachment.INBTSynchable;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 public class CapabilityHooks {
     public static class AetherPlayerHooks {
@@ -106,7 +103,7 @@ public class CapabilityHooks {
          */
         private static void syncAetherTime(Player player) {
             if (player instanceof ServerPlayer serverPlayer) {
-                if (player.level().dimensionType().effectsLocation().equals(AetherDimensions.AETHER_DIMENSION_TYPE.location())) {
+                if (player.level().dimension().equals(AetherDimensions.AETHER_LEVEL)) {
                     player.level().getData(AetherDataAttachments.AETHER_TIME).updateEternalDay(serverPlayer);
                 }
             }

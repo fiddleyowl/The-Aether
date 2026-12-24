@@ -2,30 +2,30 @@ package com.aetherteam.aether.client.particle;
 
 import com.aetherteam.aether.entity.monster.AbstractWhirlwind;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.particle.ParticleRenderType;
+import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.particle.SpriteSet;
-import net.minecraft.client.particle.TextureSheetParticle;
-import net.minecraft.util.Mth;
-import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.phys.AABB;
 
 import javax.annotation.Nullable;
+import java.util.Comparator;
 
-public abstract class AbstractWhirlwindParticle<T extends AbstractWhirlwind> extends TextureSheetParticle {
-    private static final TargetingConditions TARGET_CONDITION = TargetingConditions.forNonCombat();
+public abstract class AbstractWhirlwindParticle<T extends AbstractWhirlwind> extends SingleQuadParticle {
     private final SpriteSet animatedSprite;
     @Nullable
-    protected final AbstractWhirlwind whirlwind;
+    protected final T whirlwind;
 
     public AbstractWhirlwindParticle(ClientLevel level, double xCoord, double yCoord, double zCoord, double xSpeed, double ySpeed, double zSpeed, SpriteSet sprite) {
-        super(level, xCoord, yCoord, zCoord, xSpeed, ySpeed, zSpeed);
+        super(level, xCoord, yCoord, zCoord, xSpeed, ySpeed, zSpeed, sprite.get(level.getRandom()));
         this.animatedSprite = sprite;
-        this.whirlwind = level.getNearestEntity(this.getWhirlwindType(), TARGET_CONDITION, null, xCoord, yCoord, zCoord, new AABB(this.x, this.y, this.z, this.x + 1, this.y + 1, this.z + 1));
+        AABB bounds = new AABB(xCoord - 0.5, yCoord - 0.5, zCoord - 0.5, xCoord + 0.5, yCoord + 0.5, zCoord + 0.5);
+        this.whirlwind = level.getEntitiesOfClass(this.getWhirlwindType(), bounds).stream()
+                .min(Comparator.comparingDouble(entity -> entity.distanceToSqr(xCoord, yCoord, zCoord)))
+                .orElse(null);
         if (this.whirlwind != null) {
             this.setPos(this.whirlwind.getX(), this.whirlwind.getY(), this.whirlwind.getZ());
-            this.xd = xSpeed + (Math.random() * 2.0 - 1.0) * this.getBaseSpeedModifier();
-            this.yd = ySpeed + (Math.random() * 2.0 - 1.0) * this.getBaseSpeedModifier();
-            this.zd = zSpeed + (Math.random() * 2.0 - 1.0) * this.getBaseSpeedModifier();
+            this.xd = xSpeed + (this.random.nextDouble() * 2.0 - 1.0) * this.getBaseSpeedModifier();
+            this.yd = ySpeed + (this.random.nextDouble() * 2.0 - 1.0) * this.getBaseSpeedModifier();
+            this.zd = zSpeed + (this.random.nextDouble() * 2.0 - 1.0) * this.getBaseSpeedModifier();
         }
     }
 
@@ -36,19 +36,14 @@ public abstract class AbstractWhirlwindParticle<T extends AbstractWhirlwind> ext
         this.zo = this.z;
         if (this.age++ >= this.lifetime) {
             this.remove();
+            return;
         }
         this.setSpriteFromAge(this.animatedSprite);
         if (this.whirlwind != null && this.whirlwind.isAlive()) {
-            float x = (float) (this.whirlwind.getX() - this.x);
-            float y = (float) (this.whirlwind.getY() - this.y);
-            float z = (float) (this.whirlwind.getZ() - this.z);
-            float d1 = Mth.sqrt(x * x + y * y + z * z);
-
-            double minY = this.getBoundingBox().minY - this.y;
-            double d2 = Math.atan2(this.whirlwind.getX() - this.x, this.whirlwind.getZ() - this.z) / 0.0175;
-            d2 += 160.0;
-            this.xd = -Math.cos(0.0175 * d2) * (d1 * 2.5 - minY) * 0.1;
-            this.zd = Math.sin(0.01745 * d2) * (d1 * 2.5 - minY) * 0.1;
+            double angle = Math.atan2(this.whirlwind.getX() - this.x, this.whirlwind.getZ() - this.z) + Math.toRadians(160.0);
+            double speed = Math.sqrt(this.whirlwind.distanceToSqr(this.x, this.y, this.z)) * 0.25;
+            this.xd = -Math.cos(angle) * speed;
+            this.zd = Math.sin(angle) * speed;
             this.yd = 0.115;
         }
         this.yd += 0.004;
@@ -56,8 +51,8 @@ public abstract class AbstractWhirlwindParticle<T extends AbstractWhirlwind> ext
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
+    protected Layer getLayer() {
+        return Layer.OPAQUE;
     }
 
     protected abstract double getBaseSpeedModifier();

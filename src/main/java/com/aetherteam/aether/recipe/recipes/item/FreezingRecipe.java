@@ -5,7 +5,9 @@ import com.aetherteam.aether.recipe.AetherBookCategory;
 import com.aetherteam.aether.recipe.AetherRecipeSerializers;
 import com.aetherteam.aether.recipe.AetherRecipeTypes;
 import com.aetherteam.aether.recipe.serializer.AetherCookingSerializer;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
@@ -14,19 +16,26 @@ public class FreezingRecipe extends AbstractAetherCookingRecipe {
         super(AetherRecipeTypes.FREEZING.get(), group, category, ingredient, result, experience, freezingTime);
     }
 
-    @Override
-    public ItemStack getToastSymbol() {
-        return new ItemStack(AetherBlocks.FREEZER.get());
+    public FreezingRecipe(String group, AetherBookCategory category, Ingredient ingredient, ItemStackTemplate result, float experience, int freezingTime) {
+        super(AetherRecipeTypes.FREEZING.get(), group, category, ingredient, result, experience, freezingTime);
     }
 
     @Override
-    public RecipeSerializer<?> getSerializer() {
+    protected Item furnaceIcon() {
+        return AetherBlocks.FREEZER.get().asItem();
+    }
+
+    @Override
+    public RecipeSerializer<FreezingRecipe> getSerializer() {
         return AetherRecipeSerializers.FREEZING.get();
     }
 
-    public static class Serializer extends AetherCookingSerializer<FreezingRecipe> {
-        public Serializer() {
-            super(FreezingRecipe::new, 800);
+    public static final class Serializer {
+        private Serializer() {
+        }
+
+        public static RecipeSerializer<FreezingRecipe> create() {
+            return AetherCookingSerializer.create(FreezingRecipe::new, 800);
         }
     }
 }

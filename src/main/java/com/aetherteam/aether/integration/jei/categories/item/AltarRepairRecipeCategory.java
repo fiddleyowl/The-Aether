@@ -9,19 +9,19 @@ import mezz.jei.api.gui.drawable.IDrawableAnimated;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
-import mezz.jei.api.recipe.RecipeIngredientRole;
-import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.types.IRecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.core.NonNullList;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.item.crafting.display.SlotDisplayContext;
 
 public class AltarRepairRecipeCategory extends AbstractAetherCookingRecipeCategory<AltarRepairRecipe> implements IRecipeCategory<AltarRepairRecipe> {
-    public static final ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(Aether.MODID, "repairing");
-    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(Aether.MODID, "textures/gui/menu/altar.png");
-    public static final RecipeType<AltarRepairRecipe> RECIPE_TYPE = RecipeType.create(Aether.MODID, "repairing", AltarRepairRecipe.class);
+    public static final Identifier UID = Identifier.fromNamespaceAndPath(Aether.MODID, "repairing");
+    public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(Aether.MODID, "textures/gui/menu/altar.png");
+    public static final IRecipeType<AltarRepairRecipe> RECIPE_TYPE = IRecipeType.create(Aether.MODID, "repairing", AltarRepairRecipe.class);
 
     public AltarRepairRecipeCategory(IGuiHelper guiHelper) {
         super("altar.repairing", UID,
@@ -34,20 +34,29 @@ public class AltarRepairRecipeCategory extends AbstractAetherCookingRecipeCatego
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, AltarRepairRecipe recipe, IFocusGroup focusGroup) {
-        NonNullList<Ingredient> recipeIngredients = recipe.getIngredients();
-
-        ItemStack damagedItem = recipeIngredients.getFirst().getItems()[0].copy();
-        damagedItem.setDamageValue(damagedItem.getMaxDamage() * 3 / 4);
-
-        builder.addSlot(RecipeIngredientRole.INPUT, 1, 1).addIngredients(Ingredient.of(damagedItem));
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 61, 19).addItemStack(recipe.getResult());
+        var input = builder.addInputSlot(1, 1);
+        var output = builder.addOutputSlot(61, 19);
+        var context = SlotDisplayContext.fromLevel(Minecraft.getInstance().level);
+        for (ItemStack stack : recipe.input().display().resolveForStacks(context)) {
+            ItemStack damaged = stack.copy();
+            if (damaged.isDamageableItem() && !damaged.isDamaged()) {
+                damaged.setDamageValue(damaged.getMaxDamage() * 3 / 4);
+            }
+            // Custom ingredients may require particular components, including exact damage.
+            ItemStack example = recipe.input().test(damaged) ? damaged : stack;
+            input.add(example);
+            output.add(recipe.assemble(new SingleRecipeInput(example)));
+        }
+        // A tag can offer many tools. Focusing one must show that same tool on both sides.
+        builder.createFocusLink(input, output);
     }
 
     @Override
-    public void draw(AltarRepairRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
+    public void draw(AltarRepairRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor guiGraphics, double mouseX, double mouseY) {
+        super.draw(recipe, recipeSlotsView, guiGraphics, mouseX, mouseY);
         this.animatedProgressArrow.draw(guiGraphics, 24, 18);
         this.fuelIndicator.draw(guiGraphics, 1, 20);
         this.drawExperience(recipe, guiGraphics, 1, this.background);
-        this.drawCookingTime(guiGraphics, 45, recipe.getCookingTime(), this.background);
+        this.drawCookingTime(guiGraphics, 45, recipe.cookingTime(), this.background);
     }
 }

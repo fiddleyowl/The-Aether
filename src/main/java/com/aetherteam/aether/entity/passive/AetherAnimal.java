@@ -2,10 +2,11 @@ package com.aetherteam.aether.entity.passive;
 
 import com.aetherteam.aether.AetherTags;
 import com.aetherteam.aether.block.AetherBlocks;
+import com.aetherteam.aether.entity.EntityUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -20,10 +21,11 @@ public abstract class AetherAnimal extends Animal {
     }
 
     /**
-     * [CODE COPY] - {@link Animal#checkAnimalSpawnRules(EntityType, LevelAccessor, MobSpawnType, BlockPos, RandomSource)}.
+     * [CODE COPY] - {@link Animal#checkAnimalSpawnRules(EntityType, LevelAccessor, EntitySpawnReason, BlockPos, RandomSource)}.
      */
-    public static boolean checkAetherAnimalSpawnRules(EntityType<? extends AetherAnimal> animal, LevelAccessor level, MobSpawnType spawnReason, BlockPos pos, RandomSource random) {
-        return level.getBlockState(pos.below()).is(AetherTags.Blocks.AETHER_ANIMALS_SPAWNABLE_ON)
+    public static boolean checkAetherAnimalSpawnRules(EntityType<? extends AetherAnimal> animal, LevelAccessor level, EntitySpawnReason spawnReason, BlockPos pos, RandomSource random) {
+        return EntityUtil.isInAether(level)
+                && level.getBlockState(pos.below()).is(AetherTags.Blocks.AETHER_ANIMALS_SPAWNABLE_ON)
                 && level.getRawBrightness(pos, 0) > 8;
     }
 

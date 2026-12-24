@@ -5,15 +5,17 @@ import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementRewards;
 import net.minecraft.advancements.Criterion;
-import net.minecraft.advancements.critereon.RecipeUnlockedTrigger;
+import net.minecraft.advancements.criterion.RecipeUnlockedTrigger;
 import net.minecraft.data.recipes.RecipeBuilder;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 
 import javax.annotation.Nullable;
 import java.util.LinkedHashMap;
@@ -48,7 +50,6 @@ public class IncubationBuilder implements RecipeBuilder {
         return this;
     }
 
-    @Override
     public Item getResult() {
         return Items.AIR;
     }
@@ -60,15 +61,21 @@ public class IncubationBuilder implements RecipeBuilder {
     }
 
     @Override
-    public void save(RecipeOutput recipeOutput, ResourceLocation id) {
-        this.ensureValid(id);
-        Advancement.Builder advancement$builder = recipeOutput.advancement().addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(id)).rewards(AdvancementRewards.Builder.recipe(id)).requirements(AdvancementRequirements.Strategy.OR);
-        Objects.requireNonNull(advancement$builder);
-        this.criteria.forEach(advancement$builder::addCriterion);
-        recipeOutput.accept(id, new IncubationRecipe(this.group == null ? "" : this.group, this.ingredient, this.entity, Optional.ofNullable(this.tag), this.incubationTime), advancement$builder.build(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "recipes/incubation/" + id.getPath())));
+    public ResourceKey<Recipe<?>> defaultId() {
+        return RecipeBuilder.getDefaultRecipeId(this.getResult().getDefaultInstance());
     }
 
-    private void ensureValid(ResourceLocation id) {
+    @Override
+    public void save(RecipeOutput recipeOutput, ResourceKey<Recipe<?>> recipeKey) {
+        Identifier id = recipeKey.identifier();
+        this.ensureValid(id);
+        Advancement.Builder advancement$builder = recipeOutput.advancement().addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(recipeKey)).rewards(AdvancementRewards.Builder.recipe(recipeKey)).requirements(AdvancementRequirements.Strategy.OR);
+        Objects.requireNonNull(advancement$builder);
+        this.criteria.forEach(advancement$builder::addCriterion);
+        recipeOutput.accept(recipeKey, new IncubationRecipe(this.group == null ? "" : this.group, this.ingredient, this.entity, Optional.ofNullable(this.tag), this.incubationTime), advancement$builder.build(Identifier.fromNamespaceAndPath(id.getNamespace(), "recipes/incubation/" + id.getPath())));
+    }
+
+    private void ensureValid(Identifier id) {
         if (this.criteria.isEmpty()) {
             throw new IllegalStateException("No way of obtaining recipe " + id);
         }

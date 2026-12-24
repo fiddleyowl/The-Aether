@@ -1,6 +1,7 @@
 package com.aetherteam.aether.event;
 
 import net.minecraft.world.entity.Entity;
+import net.minecraft.server.level.ServerLevel;
 import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.fml.LogicalSide;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
@@ -21,6 +22,6 @@ import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
  */
 public class ValkyrieTeleportEvent extends EntityTeleportEvent implements ICancellableEvent {
     public ValkyrieTeleportEvent(Entity entity, double targetX, double targetY, double targetZ) {
-        super(entity, targetX, targetY, targetZ);
+        super(entity, (ServerLevel) entity.level(), targetX, targetY, targetZ);
     }
 }

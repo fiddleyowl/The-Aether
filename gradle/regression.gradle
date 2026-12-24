@@ -1,0 +1,76 @@
+// Neither driver is included in a release. Multiplayer runs use the real distribution jar.
+def port = providers.gradleProperty('multiplayerPort').orNull
+if (port != null) {
+    if (!port.isInteger() || port.toInteger() < 1024 || port.toInteger() > 65535) {
+        throw new GradleException('Invalid loopback multiplayer port')
+    }
+    def root = file("build/multiplayer/$port")
+    sourceSets {
+        multiplayer {
+            compileClasspath += sourceSets.main.compileClasspath + files(tasks.named('jar'))
+            runtimeClasspath += configurations.runtimeClasspath + files(tasks.named('jar'))
+        }
+    }
+    neoForge {
+        mods { aether_mp { sourceSet sourceSets.multiplayer } }
+        runs {
+            ['Server', 'Alice', 'Bob'].each { role ->
+                create("mp${role}") {
+                    sourceSet = sourceSets.multiplayer
+                    gameDirectory = new File(root, role)
+                    systemProperty 'aether.mp.root', root.absolutePath
+                    jvmArgument '-Xmx2500m'
+                    jvmArgument '-XX:ActiveProcessorCount=4'
+                    if (role == 'Server') {
+                        server()
+                        programArgument '--nogui'
+                    } else {
+                        client()
+                        programArguments.addAll '--username', "Aether${role}".toString(),
+                                '--quickPlayMultiplayer', "127.0.0.1:${port}".toString(), '--width', '640', '--height', '400'
+                    }
+                }
+            }
+        }
+    }
+} else {
+    // Keep incompatible versions of the optional mods' test configs separate.
+    def language = providers.gradleProperty('smokeLanguage').getOrElse('en_us')
+    if (!(language in ['en_us', 'zh_cn'])) {
+        throw new GradleException('smokeLanguage must be en_us or zh_cn')
+    }
+    def languageSuffix = language == 'en_us' ? '' : "-$language"
+    def smokePacks = providers.gradleProperty('smokePacks').isPresent()
+    def smokeDir = file("build/smoke/${neo_version}-${withJei ? jei_version : 'no-jei'}-${withJade ? jade_version : 'no-jade'}${languageSuffix}${smokePacks ? '-packs' : ''}")
+    sourceSets.main.java.srcDir 'src/smoke/java'
+    tasks.withType(Jar).configureEach { exclude 'com/aetherteam/aether/smoke/**' }
+    neoForge.runs.client {
+        gameDirectory = smokeDir
+        systemProperty 'aether.smokeSeed', providers.gradleProperty('smokeSeed').getOrElse('12345')
+        systemProperty 'aether.smokeLanguage', language
+        systemProperty 'aether.smokePacks', smokePacks.toString()
+        systemProperty 'aether.expectJade', withJade.toString()
+        systemProperty 'aether.expectJei', withJei.toString()
+        if (project.hasProperty('migrationFixture')) {
+            systemProperty 'aether.migrationFixture', file(project.property('migrationFixture')).absolutePath
+        }
+    }
+    tasks.named('runClient') {
+        doLast {
+            def log = new File(smokeDir, 'logs/latest.log')
+            if (!log.text.contains('Aether integration test passed')) {
+                throw new GradleException("Aether integration test failed. See $log")
+            }
+        }
+        doFirst {
+            def options = new File(smokeDir, 'options.txt')
+            if (!options.exists()) {
+                options.parentFile.mkdirs()
+                options.text = "lang:$language\nonboardAccessibility:false\nrenderDistance:4\nsimulationDistance:5\npauseOnLostFocus:false\n"
+                if (smokePacks) {
+                    options << 'resourcePacks:["mod/aether:packs/tooltips","mod/aether:packs/classic_b173"]\n'
+                }
+            }
+        }
+    }
+}

@@ -1,21 +1,29 @@
 package com.aetherteam.aether.mixin.mixins.common;
 
 import com.aetherteam.aether.entity.passive.MountableAnimal;
+import com.aetherteam.aether.entity.monster.Swet;
 import com.aetherteam.aether.event.hooks.AbilityHooks;
-import com.aetherteam.aether.mixin.AetherMixinHooks;
+import com.aetherteam.aether.event.hooks.CapabilityHooks;
+import com.aetherteam.aether.event.hooks.DimensionHooks;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
+import net.minecraft.util.RandomSource;
+import net.minecraft.util.Util;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.PlayerModelPart;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import java.util.List;
 
 @Mixin(Player.class)
 public abstract class PlayerMixin {
@@ -57,23 +65,46 @@ public abstract class PlayerMixin {
     private void rideTickTail(CallbackInfo ci, @Share("wantsToStopRiding") LocalBooleanRef wantsToStopRiding) {
         Player player = (Player) (Object) this;
         if (!player.level().isClientSide() && !player.isShiftKeyDown() && wantsToStopRiding.get()) {
-            if (player.isPassenger() && player.getVehicle() instanceof MountableAnimal) {
+            if (player.isPassenger() && (player.getVehicle() instanceof MountableAnimal || player.getVehicle() instanceof Swet)) {
                 player.setShiftKeyDown(true);
             }
         }
     }
 
     /**
-     * Sets the player as having a loaded cape if they have a cape accessory equipped and visible.
-     *
-     * @param cir The {@link Boolean} {@link CallbackInfoReturnable} used for the method's return value.
+     * Update player attachments and dimension travel state after movement.
      */
-    @Inject(at = @At(value = "HEAD"), method = "isModelPartShown(Lnet/minecraft/world/entity/player/PlayerModelPart;)Z", cancellable = true)
-    private void isModelPartShown(PlayerModelPart part, CallbackInfoReturnable<Boolean> cir) {
+    @Inject(at = @At("TAIL"), method = "tick()V")
+    private void tick(CallbackInfo ci) {
         Player player = (Player) (Object) this;
-        ItemStack stack = AetherMixinHooks.isCapeVisible(player);
-        if (!stack.isEmpty()) {
-            cir.setReturnValue(true);
+        CapabilityHooks.AetherPlayerHooks.update(player);
+        DimensionHooks.travelling(player);
+    }
+
+    /**
+     * Vanilla guards this path with `isEmpty()`, but a transformed runtime can still reach `Util#getRandom` with an empty list.
+     * Preserve the normal selection logic and only short-circuit the impossible empty-list edge case.
+     */
+    @WrapOperation(method = "aiStep()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Util;getRandom(Ljava/util/List;Lnet/minecraft/util/RandomSource;)Ljava/lang/Object;"))
+    private <T> T aether$guardRandomTouchedExperienceOrb(List<T> entities, RandomSource random, Operation<T> original) {
+        return entities.isEmpty() ? null : original.call(entities, random);
+    }
+
+    @WrapOperation(method = "aiStep()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;touch(Lnet/minecraft/world/entity/Entity;)V", ordinal = 1))
+    private void aether$skipMissingRandomTouch(Player instance, Entity entity, Operation<Void> original) {
+        if (entity != null) {
+            original.call(instance, entity);
         }
+    }
+
+    @ModifyReturnValue(method = "getDestroySpeed(Lnet/minecraft/world/level/block/state/BlockState;)F", at = @At("RETURN"))
+    private float aether$modifyBreakSpeed(float original, BlockState state) {
+        Player player = (Player) (Object) this;
+        ItemStack stack = player.getMainHandItem();
+        float speed = original;
+        speed = AbilityHooks.AccessoryHooks.handleZaniteRingAbility(player, speed);
+        speed = AbilityHooks.AccessoryHooks.handleZanitePendantAbility(player, speed);
+        speed = AbilityHooks.ToolHooks.handleZaniteToolAbility(stack, speed);
+        return AbilityHooks.ToolHooks.reduceToolEffectiveness(player, state, stack, speed);
     }
 }

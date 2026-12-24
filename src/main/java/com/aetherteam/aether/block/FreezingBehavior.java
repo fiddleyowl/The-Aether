@@ -1,7 +1,7 @@
 package com.aetherteam.aether.block;
 
 import com.aetherteam.aether.event.FreezeEvent;
-import com.aetherteam.nitrogen.recipe.BlockStateRecipeUtil;
+import com.aetherteam.aether.internal.recipe.BlockStateRecipeUtil;
 import net.minecraft.commands.CacheableFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;

@@ -1,5 +1,3 @@
-modLoader = "javafml"
-loaderVersion = "${loader_version_range}"
 license = "${mod_license}"
 issueTrackerURL = "${mod_tracker}"
 
@@ -7,13 +5,11 @@ issueTrackerURL = "${mod_tracker}"
     modId = "${mod_id}"
     version = "${mod_version}"
     displayName = "${mod_name}"
-    updateJSONURL = "${mod_update}"
     displayURL = "${mod_url}"
     logoFile = "${mod_id}.png"
     credits = "${mod_credits}"
     authors = "${mod_authors}"
     description = '''${mod_description}'''
-    enumExtensions = "META-INF/enumextensions.json"
 
 [[dependencies.${mod_id}]]
     modId = "neoforge"

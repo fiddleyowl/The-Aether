@@ -1,0 +1,11 @@
+{
+  "clock": "aether:the_aether",
+  "period_ticks": 24000,
+  "time_markers": {
+    "minecraft:day": { "ticks": 1000, "show_in_commands": true },
+    "minecraft:noon": { "ticks": 6000, "show_in_commands": true },
+    "minecraft:night": { "ticks": 13000, "show_in_commands": true },
+    "minecraft:midnight": { "ticks": 18000, "show_in_commands": true },
+    "minecraft:wake_up_from_sleep": 0
+  }
+}

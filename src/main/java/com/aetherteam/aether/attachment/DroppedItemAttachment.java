@@ -1,6 +1,7 @@
 package com.aetherteam.aether.attachment;
 
 import com.mojang.serialization.Codec;
+import net.minecraft.core.UUIDUtil;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -10,6 +11,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.Optional;
+import java.util.UUID;
 
 /**
  * Capability class used to track {@link ItemEntity}s dropped by player death.
@@ -17,39 +19,26 @@ import java.util.Optional;
  * @see com.aetherteam.aether.event.hooks.EntityHooks#trackDrops(LivingEntity, Collection)
  */
 public class DroppedItemAttachment {
-    private Optional<Integer> ownerID;
-    @Nullable
-    private Entity owner;
+    private Optional<UUID> ownerId;
 
     public static final Codec<DroppedItemAttachment> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            Codec.INT.optionalFieldOf("owner_id").forGetter(o -> o.ownerID)
+            UUIDUtil.CODEC.optionalFieldOf("owner_uuid").forGetter(o -> o.ownerId)
     ).apply(instance, DroppedItemAttachment::new));
 
     protected DroppedItemAttachment() {
-
+        this(Optional.empty());
     }
 
-    private DroppedItemAttachment(Optional<Integer> ownerID) {
-        this.ownerID = ownerID;
+    private DroppedItemAttachment(Optional<UUID> ownerId) {
+        this.ownerId = ownerId;
     }
 
-    public void setOwner(Entity owner) {
-        this.owner = owner;
-        if (this.owner != null) {
-            this.ownerID = Optional.of(this.owner.getId());
-        } else {
-            this.ownerID = Optional.empty();
-        }
+    public void setOwner(@Nullable Entity owner) {
+        this.ownerId = Optional.ofNullable(owner).map(Entity::getUUID);
     }
 
-    /**
-     * @return The owner {@link Entity} of the dropped item.
-     */
     @Nullable
     public Entity getOwner(Level level) {
-        if (this.owner == null && this.ownerID.isPresent()) {
-            this.owner = level.getEntity(this.ownerID.get());
-        }
-        return this.owner;
+        return this.ownerId.map(level::getEntity).orElse(null);
     }
 }

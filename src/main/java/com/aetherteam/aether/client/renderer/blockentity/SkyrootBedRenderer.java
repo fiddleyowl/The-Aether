@@ -1,64 +1,47 @@
 package com.aetherteam.aether.client.renderer.blockentity;
 
 import com.aetherteam.aether.Aether;
-import com.aetherteam.aether.block.utility.SkyrootBedBlock;
-import com.aetherteam.aether.blockentity.AetherBlockEntityTypes;
 import com.aetherteam.aether.blockentity.SkyrootBedBlockEntity;
-import com.aetherteam.aether.client.renderer.AetherModelLayers;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
-import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.blockentity.BedRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.blockentity.BrightnessCombiner;
-import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.ChestBlock;
-import net.minecraft.world.level.block.DoubleBlockCombiner;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.client.renderer.blockentity.state.BedRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.resources.model.sprite.SpriteId;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.phys.Vec3;
 
-/**
- * [CODE COPY] - {@link net.minecraft.client.renderer.blockentity.BedRenderer}.<br><br>
- * Stripped down to only use what is necessary.
- */
-public class SkyrootBedRenderer implements BlockEntityRenderer<SkyrootBedBlockEntity> {
-    private static final ResourceLocation BED_LOCATION = ResourceLocation.fromNamespaceAndPath(Aether.MODID, "textures/entity/tiles/bed/skyroot_bed.png");
-    private final ModelPart headRoot;
-    private final ModelPart footRoot;
+public class SkyrootBedRenderer implements BlockEntityRenderer<SkyrootBedBlockEntity, BedRenderState> {
+    private static final SpriteId SKYROOT = Sheets.BED_MAPPER.apply(Identifier.fromNamespaceAndPath(Aether.MODID, "skyroot"));
+    private final BedRenderer renderer;
 
     public SkyrootBedRenderer(BlockEntityRendererProvider.Context context) {
-        this.headRoot = context.bakeLayer(AetherModelLayers.SKYROOT_BED_HEAD);
-        this.footRoot = context.bakeLayer(AetherModelLayers.SKYROOT_BED_FOOT);
+        this.renderer = new BedRenderer(context);
     }
 
     @Override
-    public void render(SkyrootBedBlockEntity bed, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int combinedLight, int combinedOverlay) {
-        Level level = bed.getLevel();
-        if (level != null) {
-            BlockState blockstate = bed.getBlockState();
-            DoubleBlockCombiner.NeighborCombineResult<? extends SkyrootBedBlockEntity> combineResult = DoubleBlockCombiner.combineWithNeigbour(AetherBlockEntityTypes.SKYROOT_BED.get(), SkyrootBedBlock::getBlockType, SkyrootBedBlock::getConnectedDirection, ChestBlock.FACING, blockstate, level, bed.getBlockPos(), (levelAccessor, pos) -> false);
-            int i = combineResult.apply(new BrightnessCombiner<>()).get(combinedLight);
-            this.renderPiece(poseStack, buffer, blockstate.getValue(SkyrootBedBlock.PART) == BedPart.HEAD ? this.headRoot : this.footRoot, blockstate.getValue(SkyrootBedBlock.FACING), i, combinedOverlay, false);
-        } else {
-            this.renderPiece(poseStack, buffer, this.headRoot, Direction.SOUTH, combinedLight, combinedOverlay, false);
-            this.renderPiece(poseStack, buffer, this.footRoot, Direction.SOUTH, combinedLight, combinedOverlay, true);
-        }
+    public BedRenderState createRenderState() {
+        return this.renderer.createRenderState();
     }
 
-    private void renderPiece(PoseStack poseStack, MultiBufferSource buffer, ModelPart model, Direction direction, int packedLight, int packedOverlay, boolean foot) {
+    @Override
+    public void extractRenderState(SkyrootBedBlockEntity blockEntity, BedRenderState state, float partialTick, Vec3 cameraPos, ModelFeatureRenderer.CrumblingOverlay crumblingOverlay) {
+        BlockEntityRenderer.super.extractRenderState(blockEntity, state, partialTick, cameraPos, crumblingOverlay);
+        state.facing = blockEntity.getBlockState().getValue(BedBlock.FACING);
+        state.part = blockEntity.getBlockState().getValue(BedBlock.PART);
+    }
+
+    @Override
+    public void submit(BedRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState cameraRenderState) {
         poseStack.pushPose();
-        poseStack.translate(0.0, 0.5625, foot ? -1.0 : 0.0);
-        poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
-        poseStack.translate(0.5, 0.5, 0.5);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F + direction.toYRot()));
-        poseStack.translate(-0.5, -0.5, -0.5);
-        VertexConsumer vertexconsumer = buffer.getBuffer(RenderType.entitySolid(BED_LOCATION));
-        model.render(poseStack, vertexconsumer, packedLight, packedOverlay);
+        poseStack.mulPose(BedRenderer.modelTransform(state.facing));
+        this.renderer.submitPiece(state.part, SKYROOT, poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, state.breakProgress, 0);
         poseStack.popPose();
     }
 }

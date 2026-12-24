@@ -2,7 +2,7 @@ package com.aetherteam.aether.recipe.recipes.block;
 
 import com.aetherteam.aether.event.AetherEventDispatch;
 import com.aetherteam.aether.event.ItemUseConvertEvent;
-import com.aetherteam.nitrogen.recipe.BlockStateRecipeUtil;
+import com.aetherteam.aether.internal.recipe.BlockStateRecipeUtil;
 import net.minecraft.commands.CacheableFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;

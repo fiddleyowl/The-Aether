@@ -6,12 +6,12 @@ import com.aetherteam.aether.item.AetherItems;
 import com.aetherteam.aether.item.accessories.gloves.GlovesItem;
 import com.aetherteam.aether.item.combat.loot.HammerOfKingbdogzItem;
 import com.aetherteam.aether.item.miscellaneous.bucket.SkyrootBucketItem;
-import io.wispforest.accessories.api.AccessoriesAPI;
-import io.wispforest.accessories.api.AccessoriesCapability;
-import io.wispforest.accessories.api.Accessory;
-import io.wispforest.accessories.api.EquipAction;
-import io.wispforest.accessories.api.slot.SlotReference;
-import io.wispforest.accessories.api.slot.SlotTypeReference;
+import com.aetherteam.aether.accessories.api.AccessoriesAPI;
+import com.aetherteam.aether.accessories.api.AccessoriesCapability;
+import com.aetherteam.aether.accessories.api.core.Accessory;
+import com.aetherteam.aether.accessories.api.equip.EquipAction;
+import com.aetherteam.aether.accessories.api.slot.SlotReference;
+import com.aetherteam.aether.accessories.api.slot.SlotTypeReference;
 import it.unimi.dsi.fastutil.Pair;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -19,6 +19,7 @@ import net.minecraft.core.Position;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.core.dispenser.DispenseItemBehavior;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.LivingEntity;
@@ -40,8 +41,11 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 
 import java.util.List;
+import java.util.function.Predicate;
 
 public class AetherDispenseBehaviors {
+    private static final Predicate<Entity> ACCESSORY_TARGET_SELECTOR = EntitySelector.NO_SPECTATORS.and(Entity::isAlive);
+
     /**
      * Behavior for allowing dispensers to equip accessories to players.
      */
@@ -53,7 +57,7 @@ public class AetherDispenseBehaviors {
     };
 
     /**
-     * Based on {@link net.minecraft.world.item.ArmorItem#dispenseArmor(BlockSource, ItemStack)} and {@link io.wispforest.accessories.impl.AccessoriesEventHandler#attemptEquipFromUse(Player, InteractionHand)}.<br><br>
+     * Based on {@link com.aetherteam.aether.item.base.ArmorItem#dispenseArmor(BlockSource, ItemStack)} and {@link com.aetherteam.aether.accessories.impl.AccessoriesEventHandler#attemptEquipFromUse(Player, InteractionHand)}.<br><br>
      * Handles checking if an accessory shot from a dispenser can be equipped, and handles that equipping behavior if it can.
      *
      * @param blockSource The {@link BlockSource} for the dispenser.
@@ -62,34 +66,40 @@ public class AetherDispenseBehaviors {
      */
     public static boolean dispenseAccessory(BlockSource blockSource, ItemStack stack) {
         BlockPos pos = blockSource.pos().relative(blockSource.state().getValue(DispenserBlock.FACING));
-        List<LivingEntity> list = blockSource.level().getEntitiesOfClass(LivingEntity.class, new AABB(pos), EntitySelector.NO_SPECTATORS.and(new EntitySelector.MobCanWearArmorEntitySelector(stack)));
+        List<LivingEntity> list = blockSource.level().getEntitiesOfClass(LivingEntity.class, new AABB(pos), ACCESSORY_TARGET_SELECTOR::test);
         if (list.isEmpty()) {
             return false;
-        } else {
-            LivingEntity livingEntity = list.getFirst();
-            ItemStack itemStack = stack.split(1);
-            AccessoriesCapability capability = AccessoriesCapability.get(livingEntity);
-            if (capability != null) {
-                Accessory accessory = AccessoriesAPI.getOrDefaultAccessory(itemStack);
-                Pair<SlotReference, EquipAction> equipReference = capability.canEquipAccessory(itemStack, true);
-                if (equipReference != null) {
-                    SlotTypeReference slotTypeReference = new SlotTypeReference(equipReference.first().slotName());
-                    if (accessory.canEquip(itemStack, equipReference.first())) {
-                        accessory.onEquipFromUse(itemStack, equipReference.left());
-                        equipReference.second().equipStack(itemStack.copy());
-                        if (livingEntity instanceof ArmorStand armorStand) {
-                            if (equipReference.first().slotName().equals(GlovesItem.getStaticIdentifier().slotName())) {
-                                armorStand.setShowArms(true);
-                            }
-                        } else if (livingEntity instanceof Mob mob && EntityHooks.canMobSpawnWithAccessories(mob)) {
-                            mob.getData(AetherDataAttachments.MOB_ACCESSORY).setGuaranteedDrop(slotTypeReference);
-                            mob.setPersistenceRequired();
-                        }
-                    }
-                }
-            }
         }
-        return true;
+
+        ItemStack candidateStack = stack.copyWithCount(1);
+        Accessory accessory = AccessoriesAPI.getOrDefaultAccessory(candidateStack);
+        for (LivingEntity livingEntity : list) {
+            AccessoriesCapability capability = AccessoriesCapability.get(livingEntity);
+            if (capability == null) {
+                continue;
+            }
+
+            Pair<SlotReference, EquipAction> equipReference = capability.canEquipAccessory(candidateStack, true);
+            if (equipReference == null || !accessory.canEquip(candidateStack, equipReference.first())) {
+                continue;
+            }
+
+            ItemStack itemStack = stack.split(1);
+            SlotTypeReference slotTypeReference = SlotTypeReference.of(equipReference.first().slotName());
+            accessory.onEquipFromUse(itemStack, equipReference.left());
+            equipReference.second().equipStack(itemStack.copy());
+            if (livingEntity instanceof ArmorStand armorStand) {
+                if (equipReference.first().slotName().equals(GlovesItem.getStaticIdentifier().slotName())) {
+                    armorStand.setShowArms(true);
+                }
+            } else if (livingEntity instanceof Mob mob && EntityHooks.canMobSpawnWithAccessories(mob)) {
+                mob.getData(AetherDataAttachments.MOB_ACCESSORY).setGuaranteedDrop(slotTypeReference);
+                mob.setPersistenceRequired();
+            }
+            return true;
+        }
+
+        return false;
     }
 
     /**
@@ -132,7 +142,7 @@ public class AetherDispenseBehaviors {
             DispensibleContainerItem dispensibleContainerItem = (DispensibleContainerItem) stack.getItem();
             BlockPos blockpos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
             Level level = source.level();
-            if (dispensibleContainerItem.emptyContents(null, level, blockpos, null, stack)) {
+            if (dispensibleContainerItem.emptyContents(null, level, blockpos, null)) {
                 dispensibleContainerItem.checkExtraContent(null, level, stack, blockpos);
                 return new ItemStack(AetherItems.SKYROOT_BUCKET.get());
             } else {
@@ -167,4 +177,10 @@ public class AetherDispenseBehaviors {
             }
         }
     };
+
+    public static void registerDispenserBehaviors() {
+        DispenserBlock.registerBehavior(AetherItems.HAMMER_OF_KINGBDOGZ.get(), DISPENSE_KINGBDOGZ_HAMMER_BEHAVIOR);
+        DispenserBlock.registerBehavior(AetherItems.SKYROOT_WATER_BUCKET.get(), SKYROOT_BUCKET_DISPENSE_BEHAVIOR);
+        DispenserBlock.registerBehavior(AetherItems.SKYROOT_BUCKET.get(), SKYROOT_BUCKET_PICKUP_BEHAVIOR);
+    }
 }

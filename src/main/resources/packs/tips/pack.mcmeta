@@ -1,0 +1,9 @@
+{
+  "pack": {
+    "description": {
+      "translate": "pack.aether.tips.description"
+    },
+    "min_format": 84,
+    "max_format": 101
+  }
+}

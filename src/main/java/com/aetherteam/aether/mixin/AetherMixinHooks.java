@@ -1,29 +1,23 @@
 package com.aetherteam.aether.mixin;
 
 import com.aetherteam.aether.client.AetherClient;
+import com.aetherteam.aether.accessories.Accessories;
+import com.aetherteam.aether.accessories.api.AccessoriesCapability;
+import com.aetherteam.aether.accessories.api.AccessoriesContainer;
 import com.aetherteam.aether.item.accessories.cape.CapeItem;
 import com.aetherteam.aether.item.accessories.gloves.GlovesItem;
 import com.aetherteam.aether.item.accessories.pendant.PendantItem;
-import com.aetherteam.aether.mixin.mixins.common.accessor.MinecraftServerAccessor;
-import com.mojang.datafixers.util.Pair;
-import io.wispforest.accessories.Accessories;
-import io.wispforest.accessories.api.AccessoriesCapability;
-import io.wispforest.accessories.api.AccessoriesContainer;
-import io.wispforest.accessories.api.slot.SlotTypeReference;
-import io.wispforest.accessories.impl.ExpandedSimpleContainer;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
-import net.minecraft.resources.ResourceLocation;
+import com.aetherteam.aether.accessories.api.slot.SlotTypeReference;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 
-import java.nio.file.Path;
 import java.util.Map;
 import java.util.function.Predicate;
-import java.util.stream.StreamSupport;
 
 public class AetherMixinHooks {
     /**
@@ -34,38 +28,24 @@ public class AetherMixinHooks {
      * @see com.aetherteam.aether.mixin.mixins.client.PlayerSkinMixin
      */
     public static ItemStack isCapeVisible(LivingEntity livingEntity) {
-        AccessoriesCapability accessories = AccessoriesCapability.get(livingEntity);
-        if (accessories != null) {
-            AccessoriesContainer accessoriesContainer = accessories.getContainer(CapeItem.getStaticIdentifier());
+        ItemStack stack = getVisibleAccessory(livingEntity, CapeItem.getStaticIdentifier(), 0);
+        return stack.getItem() instanceof CapeItem ? stack : ItemStack.EMPTY;
+    }
 
-            if (accessoriesContainer != null) {
-                ExpandedSimpleContainer simpleAccessoriesContainer = accessoriesContainer.getAccessories();
-                ExpandedSimpleContainer simpleCosmeticsContainer = accessoriesContainer.getCosmeticAccessories();
-
-                Pair<Integer, ItemStack> stack = StreamSupport.stream(simpleAccessoriesContainer.spliterator(), true).findFirst().orElse(null);
-                Pair<Integer, ItemStack> cosmeticStack = StreamSupport.stream(simpleCosmeticsContainer.spliterator(), true).findFirst().orElse(null);
-                if (cosmeticStack != null && !cosmeticStack.getSecond().isEmpty() && Accessories.config().clientOptions.showCosmeticAccessories()) {
-                    stack = cosmeticStack;
-                }
-                if (stack != null) {
-                    if (accessoriesContainer.shouldRender(stack.getFirst())) {
-                        return stack.getSecond();
-                    }
-                }
-            }
-        }
-        return ItemStack.EMPTY;
+    public static ItemStack getVisibleWingsAccessory(LivingEntity livingEntity) {
+        ItemStack stack = getVisibleAccessory(livingEntity, CapeItem.getStaticIdentifier(), 0);
+        return stack.is(Items.ELYTRA) ? stack : ItemStack.EMPTY;
     }
 
     /**
      * Gets the cape texture from a {@link CapeItem}.
      *
      * @param stack The {@link ItemStack}.
-     * @return The {@link ResourceLocation} texture from the cape.
+     * @return The {@link Identifier} texture from the cape.
      */
-    public static ResourceLocation getCapeTexture(ItemStack stack) {
+    public static Identifier getCapeTexture(ItemStack stack) {
         if (stack.getItem() instanceof CapeItem capeItem) {
-            for (Map.Entry<Predicate<ItemStack>, ResourceLocation> entry : AetherClient.CAPE_SECRETS.entrySet()) {
+            for (Map.Entry<Predicate<ItemStack>, Identifier> entry : AetherClient.CAPE_SECRETS.entrySet()) {
                 if (entry.getKey().test(stack)) {
                     return entry.getValue();
                 }
@@ -75,18 +55,21 @@ public class AetherMixinHooks {
         return null;
     }
 
-    /**
-     * Checks whether the {@link SelectWorldScreen} is open and the level that the lock belongs to is the same one as the level loaded by the world preview.
-     *
-     * @param basePath The {@link Path} for the level directory.
-     * @return Whether the level can be unlocked, as a {@link Boolean}.
-     * @see com.aetherteam.aether.mixin.mixins.common.DirectoryLockMixin
-     */
-    public static boolean canUnlockLevel(Path basePath) {
-        if (Minecraft.getInstance().screen != null && Minecraft.getInstance().screen instanceof SelectWorldScreen && Minecraft.getInstance().getSingleplayerServer() != null) {
-            return basePath.getFileName().toString().equals(((MinecraftServerAccessor) Minecraft.getInstance().getSingleplayerServer()).aether$getStorageSource().getLevelId());
+    public static ItemStack getVisibleAccessory(LivingEntity livingEntity, SlotTypeReference identifier, int slotIndex) {
+        AccessoriesCapability accessories = AccessoriesCapability.get(livingEntity);
+        if (accessories != null) {
+            AccessoriesContainer accessoriesContainer = accessories.getContainer(identifier);
+
+            if (accessoriesContainer != null && accessoriesContainer.shouldRender(slotIndex)) {
+                ItemStack stack = accessoriesContainer.getAccessories().getItem(slotIndex);
+                ItemStack cosmeticStack = accessoriesContainer.getCosmeticAccessories().getItem(slotIndex);
+                if (!cosmeticStack.isEmpty() && Accessories.config().clientOptions.showCosmeticAccessories()) {
+                    stack = cosmeticStack;
+                }
+                return stack;
+            }
         }
-        return false;
+        return ItemStack.EMPTY;
     }
 
     /**
@@ -130,6 +113,9 @@ public class AetherMixinHooks {
      * @return The slot identifier {@link String}.
      */
     public static SlotTypeReference getIdentifierForItem(LivingEntity livingEntity, ItemStack stack) {
+        if (!AccessoriesCapability.supportsAccessories(livingEntity)) {
+            return null;
+        }
         if (stack.getItem() instanceof GlovesItem glovesItem) {
             return glovesItem.getIdentifier();
         } else if (stack.getItem() instanceof PendantItem pendantItem && (livingEntity.getType() == EntityType.PIGLIN || livingEntity.getType() == EntityType.ZOMBIFIED_PIGLIN)) {

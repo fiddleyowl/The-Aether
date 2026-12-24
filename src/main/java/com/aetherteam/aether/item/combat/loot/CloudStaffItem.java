@@ -8,7 +8,7 @@ import com.aetherteam.aether.entity.miscellaneous.CloudMinion;
 import com.aetherteam.aether.item.AetherItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class CloudStaffItem extends Item {
     public CloudStaffItem() {
-        super(new Item.Properties().durability(60).rarity(AetherItems.AETHER_LOOT));
+        super(AetherItems.properties().durability(60).rarity(AetherItems.AETHER_LOOT));
     }
 
     /**
@@ -31,17 +31,17 @@ public class CloudStaffItem extends Item {
      * @param level  The {@link Level} of the user.
      * @param player The {@link Player} using this item.
      * @param hand   The {@link InteractionHand} in which the item is being used.
-     * @return Pass (do nothing) (we handle swing behavior manually in the lambda earlier on). This is an {@link InteractionResultHolder InteractionResultHolder&lt;ItemStack&gt;}.
+     * @return Pass (do nothing) (we handle swing behavior manually in the lambda earlier on).
      */
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack heldItem = player.getItemInHand(hand);
         var data = player.getData(AetherDataAttachments.AETHER_PLAYER);
         if (data.getCloudMinions().isEmpty()) {
             player.swing(hand);
             if (!level.isClientSide()) {
                 if (!player.getAbilities().instabuild) {
-                    heldItem.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+                    heldItem.hurtAndBreak(1, player, hand);
                 }
                 CloudMinion cloudMinionRight = new CloudMinion(level, player, HumanoidArm.RIGHT);
                 CloudMinion cloudMinionLeft = new CloudMinion(level, player, HumanoidArm.LEFT);
@@ -56,7 +56,7 @@ public class CloudStaffItem extends Item {
                 cloudMinion.setLifeSpan(0);
             }
         }
-        return InteractionResultHolder.pass(heldItem);
+        return InteractionResult.PASS;
     }
 
     /**
@@ -67,11 +67,10 @@ public class CloudStaffItem extends Item {
      * @param hand The {@link InteractionHand} being swung.
      * @return Whether the item was successfully swung (we don't change this, so it uses the superclass' behavior), as a {@link Boolean}.
      */
-    @Override
     public boolean onEntitySwing(ItemStack stack, LivingEntity entity, InteractionHand hand) {
         if (entity instanceof Player player) {
             var data = player.getData(AetherDataAttachments.AETHER_PLAYER);
-            if (!player.getCooldowns().isOnCooldown(this) && data.isHitting()) {
+            if (!player.getCooldowns().isOnCooldown(stack) && data.isHitting()) {
                 boolean hasMinions = false;
                 for (int i = 0; i < data.getCloudMinions().size(); i++) {
                     CloudMinion cloudMinion = data.getCloudMinions().get(i);
@@ -81,11 +80,11 @@ public class CloudStaffItem extends Item {
                     }
                 }
                 if (hasMinions && !player.getAbilities().instabuild) {
-                    player.getCooldowns().addCooldown(this, AetherConfig.SERVER.cloud_staff_cooldown.get());
+                    player.getCooldowns().addCooldown(stack, AetherConfig.SERVER.cloud_staff_cooldown.get());
                 }
             }
         }
-        return super.onEntitySwing(stack, entity, hand);
+        return false;
     }
 
     /**
@@ -99,7 +98,7 @@ public class CloudStaffItem extends Item {
     }
 
     @Override
-    public boolean canAttackBlock(BlockState state, Level level, BlockPos pos, Player player) {
-        return !player.isCreative();
+    public boolean canDestroyBlock(ItemStack stack, BlockState state, Level level, BlockPos pos, LivingEntity user) {
+        return !(user instanceof Player player) || !player.isCreative();
     }
 }

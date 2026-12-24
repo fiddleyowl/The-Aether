@@ -1,0 +1,9 @@
+{
+  "pack": {
+    "description": {
+      "translate": "pack.aether.imm_ptl_compat.description"
+    },
+    "min_format": 84,
+    "max_format": 101
+  }
+}

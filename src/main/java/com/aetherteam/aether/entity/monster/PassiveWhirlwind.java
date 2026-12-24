@@ -7,7 +7,7 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeItem;
@@ -29,13 +29,13 @@ public class PassiveWhirlwind extends AbstractWhirlwind {
      *
      * @param level      The {@link ServerLevelAccessor} where the entity is spawned.
      * @param difficulty The {@link DifficultyInstance} of the game.
-     * @param reason     The {@link MobSpawnType} reason.
+     * @param reason     The {@link EntitySpawnReason} reason.
      * @param spawnData  The {@link SpawnGroupData}.
      * @return The {@link SpawnGroupData} to return.
      */
     @Override
     @SuppressWarnings("deprecation")
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData spawnData) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, @Nullable SpawnGroupData spawnData) {
         this.setLifeLeft(this.getRandom().nextInt(512) + 512);
         return spawnData;
     }
@@ -51,7 +51,7 @@ public class PassiveWhirlwind extends AbstractWhirlwind {
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack itemStack = player.getItemInHand(hand);
         if (itemStack.getItem() instanceof DyeItem dyeItem && player.isCreative()) {
-            this.setColorData(dyeItem.getDyeColor().getMapColor().col);
+            this.setColorData(com.aetherteam.aether.util.DyeUtil.colorOf(dyeItem).getMapColor().col);
             return InteractionResult.SUCCESS;
         }
         return super.mobInteract(player, hand);

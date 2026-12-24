@@ -1,15 +1,6 @@
 plugins {
     id 'java-library'
-    id 'eclipse'
-    id 'idea'
-    id 'maven-publish'
     id 'net.neoforged.moddev' version "${moddevgradle_version}"
-    id 'com.matthewprenger.cursegradle' version '[1.4,1.5)'
-    id 'com.modrinth.minotaur' version '[2,3)'
-}
-
-tasks.named('wrapper', Wrapper).configure {
-    distributionType = Wrapper.DistributionType.BIN
 }
 
 version = "${minecraft_version}-${mod_version}-neoforge"
@@ -19,49 +10,41 @@ base {
     archivesName = mod_id
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
+// Keep source archives opt-in, without duplicating the bundled game assets.
+tasks.register('sourceJar', Jar) {
+    from sourceSets.main.allJava
+    archiveClassifier = 'sources'
+    destinationDirectory = layout.buildDirectory.dir('sources')
+}
+
+// Optional for players. Load both in development so plugin discovery and recipe sync get exercised.
+ext.withJade = providers.gradleProperty('withJade').getOrElse('true').toBoolean()
+ext.withJei = providers.gradleProperty('withJei').getOrElse('true').toBoolean()
+
+def multiplayerPort = providers.gradleProperty('multiplayerPort').orNull
 neoForge {
     version = project.neo_version
-
     runs {
-        configureEach {
-            systemProperty 'forge.logging.markers', 'REGISTRIES'
-            systemProperty 'owo.forceDisableDebug', 'true'
-            logLevel = org.slf4j.event.Level.INFO
-        }
-
-        client {
-            client()
-            systemProperty 'forge.enabledGameTestNamespaces', mod_id
-        }
-
+        configureEach { logLevel = org.slf4j.event.Level.INFO }
+        client { client() }
         clientAuth {
             client()
-            systemProperty 'forge.enabledGameTestNamespaces', mod_id
             devLogin = true
         }
-
         server {
             server()
-            systemProperty 'forge.enabledGameTestNamespaces', mod_id
             programArgument '--nogui'
         }
-
         gameTestServer {
-            type = "gameTestServer"
+            type = 'gameTestServer'
             systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
         }
-
-        data {
-            data()
-            programArguments.addAll '--mod', mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath(), '--existing', file('src/generated/resources/').getAbsolutePath(), '--existing-mod', 'nitrogen_internals', '--existing-mod', 'cumulus_menus'
-        }
     }
-
-    mods {
-        "${mod_id}" {
-            sourceSet(sourceSets.main)
+    if (multiplayerPort == null) {
+        mods {
+            "${mod_id}" { sourceSet sourceSets.main }
         }
     }
 }
@@ -71,184 +54,89 @@ sourceSets.main.resources {
 }
 
 processResources {
-    exclude '.cache/'
+    exclude '.cache/', 'packs/classic_base/**', 'packs/accessories/**', 'packs/accessories_override/**'
+    ['classic_125', 'classic_b173'].each { name ->
+        from('src/main/resources/packs/classic_base') {
+            into "packs/$name"
+            duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+        }
+    }
+}
+
+sourceSets.main.java {
+    exclude 'com/aetherteam/aether/integration/rei/**'
 }
 
 configurations {
-    runtimeClasspath.extendsFrom localRuntime
+    integrationMods {
+        canBeConsumed = false
+    }
+    runtimeOnly.extendsFrom integrationMods
 }
 
 dependencies {
-    implementation "com.aetherteam.nitrogen:nitrogen_internals:${project.nitrogen_version}"
-    implementation "com.aetherteam.cumulus:cumulus_menus:${project.cumulus_version}"
-    implementation "io.wispforest:accessories-neoforge:${project.accessories_dev_version}+${project.minecraft_version}"
-    implementation("gg.essential:partner-mod-integration-1.21.1-neoforge:${project.essential_partner_integration_version}")
-
-    jarJar("com.aetherteam.nitrogen:nitrogen_internals:${project.nitrogen_version}") {
-        version {
-            strictly "[${project.nitrogen_version},)"
-            prefer "${project.nitrogen_version}"
-        }
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    compileOnly "maven.modrinth:jade:${jade_version}"
+    if (withJei) {
+        // Use the standalone JEI jar. Recent versions already embed MezzConfig.
+        integrationMods("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}") { transitive = false }
     }
-
-    jarJar("com.aetherteam.cumulus:cumulus_menus:${project.cumulus_version}") {
-        version {
-            strictly "[${project.cumulus_version},)"
-            prefer "${project.cumulus_version}"
-        }
+    if (withJade) {
+        integrationMods "maven.modrinth:jade:${jade_version}"
     }
+}
 
-    jarJar("io.wispforest:accessories-neoforge:${project.accessories_prod_version}+${project.minecraft_version}") {
-        version {
-            strictly "[${project.accessories_prod_version}+${project.minecraft_version},)"
-            prefer "${project.accessories_prod_version}+${project.minecraft_version}"
-        }
-    }
-
-    jarJar("gg.essential:partner-mod-integration-1.21.1-neoforge:${project.essential_partner_integration_version}") {
-        version {
-            strictly "[${project.essential_partner_integration_version},)"
-            prefer "${project.essential_partner_integration_version}"
-        }
-    }
-
-    runtimeOnly "io.github.flemmli97:debugutils:1.21-${project.debugutils_version}-neoforge"
-
-    compileOnly "mezz.jei:jei-${project.minecraft_version}-common-api:${project.jei_version}"
-    compileOnly "mezz.jei:jei-${project.minecraft_version}-neoforge:${project.jei_version}"
-
-    compileOnly "curse.maven:jade-324717:${project.jade_version}"
-    compileOnly "curse.maven:lootr-361276:${project.lootr_version}"
-
-//    implementation fileTree(dir: 'libs', include: '*.jar')
-
-    compileOnly "me.shedaniel:RoughlyEnoughItems-neoforge:${project.rei_version}"
-    compileOnly "me.shedaniel.cloth:cloth-config-neoforge:${cloth_config_version}"
-    compileOnly "dev.architectury:architectury-neoforge:${architectury_version}"
-
-    implementation("org.sinytra.forgified-fabric-api:fabric-api-base:0.4.42+d1308dedd1"){ exclude group: "fabric-api" }
+// Stage separate jars locally. No third-party mods are embedded in The Aether.
+tasks.register('prepareModSet', Sync) {
+    group = 'build'
+    from tasks.named('jar')
+    from configurations.integrationMods
+    into layout.buildDirectory.dir('mod-set')
 }
 
 repositories {
-    maven { url = "https://jitpack.io" }
-    maven { url = "https://maven.blamejared.com" }
-    maven { url = "https://maven.theillusivec4.top/" }
-    maven { url = "https://cursemaven.com" }
-    maven { url = "https://dvs1.progwml6.com/files/maven/" }
-    maven { url = "https://gitlab.com/api/v4/projects/21830712/packages/maven" }
-    maven { url = "https://maven.wispforest.io" }
-    maven { url = "https://maven.wispforest.io/releases" }
-    maven { url = "https://maven.shedaniel.me/" }
-    maven { url = "https://maven.fabricmc.net" }
-    maven { url = "https://maven.su5ed.dev/releases" }
-    maven { url = "https://maven.architectury.dev/" }
-    maven { url = "https://repo.essential.gg/public" }
-    maven { url = "https://packages.aether-mod.net/Nitrogen" }
-    maven { url = "https://packages.aether-mod.net/Cumulus" }
-    mavenLocal()
+    maven {
+        url = 'https://maven.blamejared.com'
+        content { includeGroup 'mezz.jei' }
+    }
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+    mavenCentral()
 }
 
-var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
-    var replaceProperties = [
-        mod_id                 : mod_id,
-        mod_name               : mod_name,
-        mod_version            : mod_version,
-        mod_license            : mod_license,
-        mod_url                : mod_url,
-        mod_update             : mod_update,
-        mod_tracker            : mod_tracker,
-        mod_credits            : mod_credits,
-        mod_authors            : mod_authors,
-        mod_description        : mod_description,
-        minecraft_version      : minecraft_version,
-        minecraft_version_range: minecraft_version_range,
-        neo_version            : neo_version,
-        neo_version_range      : neo_version_range,
-        loader_version_range   : loader_version_range
-    ]
-    inputs.properties replaceProperties
-    expand replaceProperties
-    from "src/main/templates"
-    into "build/generated/sources/modMetadata"
+def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    def metadata = ['mod_id', 'mod_name', 'mod_version', 'mod_license', 'mod_url', 'mod_tracker',
+                      'mod_credits', 'mod_authors', 'mod_description', 'minecraft_version_range']
+            .collectEntries { [(it): project.property(it)] }
+    metadata.neo_version_range = "[${project.neo_version},26.1.3)"
+    inputs.properties metadata
+    expand metadata
+    from 'src/main/templates'
+    into layout.buildDirectory.dir('generated/sources/modMetadata')
 }
 sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
-    options.compilerArgs << "-Xmaxerrs" << "9000"
-}
-
-tasks.register('sourceJar', Jar) {
-    dependsOn 'classes'
-    from sourceSets.main.allSource
-    archiveClassifier = 'sources'
-}
-
-compileJava {
-    options.incremental = false
-}
-
-publishing {
-    publications {
-        mavenJava(MavenPublication) {
-            artifactId project.archivesBaseName
-            artifact project.tasks.jar
-            artifact project.sourceJar
-        }
-    }
-    repositories {
-        maven {
-            name = "GitHubPackages"
-            url = "https://maven.pkg.github.com/The-Aether-Team/The-Aether"
-            credentials {
-                username = System.getenv("GITHUB_ACTOR")
-                password = System.getenv("GITHUB_TOKEN")
-            }
-        }
+// The offline migration utility is independent of Minecraft and must not be installed as a mod.
+sourceSets {
+    migration {
+        java.srcDir 'tools/aether-migration'
     }
 }
 
-curseforge {
-    project {
-        apiKey = System.getenv("CURSEFORGE_TOKEN")
-        id = "${curseforge_id}"
-        releaseType = "${version_type}"
-        changelog = file("$rootDir/docs/CHANGELOG.md")
-        changelogType = "markdown"
-        addGameVersion("${minecraft_version}")
-        addGameVersion("NeoForge")
-        mainArtifact(tasks.jar) {
-            displayName = "${project.mod_name} - ${version}"
-            relations {
-                requiredDependency "owo-lib"
-                embeddedLibrary "accessories"
-                embeddedLibrary "cumulus"
-            }
-        }
-    }
+def migrationJar = tasks.register('migrationJar', Jar) {
+    archiveBaseName = 'aether-migration'
+    archiveVersion = minecraft_version
+    destinationDirectory = layout.buildDirectory.dir('tools')
+    from sourceSets.migration.output
+    from 'docs/aether-ii-items.tsv'
+    manifest.attributes('Main-Class': 'AetherMigration')
 }
+tasks.named('assemble') { dependsOn migrationJar }
 
-modrinth {
-    token = System.getenv("MODRINTH_TOKEN")
-    projectId = "${modrinth_id}"
-    versionNumber = "${version}"
-    versionType = "${version_type}"
-    versionName = "${mod_name} - ${version}"
-    changelog = new File("$rootDir/docs/CHANGELOG.md").text
-    uploadFile = tasks.jar
-    gameVersions = ["${minecraft_version}"]
-    loaders = ["neoforge"]
-    dependencies {
-        required.project "owo-lib"
-        embedded.version "accessories", "${project.accessories_prod_version}+${project.minecraft_version}"
-        embedded.version "cumulus", "${project.cumulus_version}"
-    }
-}
-
-idea {
-    module {
-        downloadSources = true
-        downloadJavadoc = true
-    }
+if (multiplayerPort != null || providers.gradleProperty('aetherSmoke').isPresent()) {
+    apply from: 'gradle/regression.gradle'
 }

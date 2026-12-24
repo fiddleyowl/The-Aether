@@ -6,7 +6,6 @@ import com.aetherteam.aether.attachment.AetherDataAttachments;
 import com.aetherteam.aether.attachment.AetherPlayerAttachment;
 import com.aetherteam.aether.attachment.LightningTrackerAttachment;
 import com.aetherteam.aether.block.AetherBlocks;
-import com.aetherteam.aether.data.generators.loot.AetherStrippingLoot;
 import com.aetherteam.aether.entity.projectile.PoisonNeedle;
 import com.aetherteam.aether.entity.projectile.dart.EnchantedDart;
 import com.aetherteam.aether.entity.projectile.dart.GoldenDart;
@@ -18,11 +17,11 @@ import com.aetherteam.aether.item.tools.abilities.ZaniteTool;
 import com.aetherteam.aether.loot.AetherLoot;
 import com.aetherteam.aether.loot.AetherLootContexts;
 import com.aetherteam.aether.network.packet.clientbound.ToolDebuffPacket;
-import com.aetherteam.nitrogen.attachment.INBTSynchable;
+import com.aetherteam.aether.internal.attachment.INBTSynchable;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.util.concurrent.AtomicDouble;
-import io.wispforest.accessories.api.AccessoriesAPI;
-import io.wispforest.accessories.api.slot.SlotEntryReference;
+import com.aetherteam.aether.accessories.api.AccessoriesAPI;
+import com.aetherteam.aether.accessories.api.slot.SlotEntryReference;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -31,9 +30,9 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.item.ArmorItem;
+import com.aetherteam.aether.item.base.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
@@ -46,16 +45,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.ItemAbilities;
-import net.neoforged.neoforge.common.ItemAbility;
-import net.neoforged.neoforge.event.entity.EntityStruckByLightningEvent;
-import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.neoforge.event.entity.living.LivingEvent;
-import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.level.BlockEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
+import com.aetherteam.aether.network.PacketDistributor;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import javax.annotation.Nullable;
@@ -73,9 +63,7 @@ public class AbilityHooks {
         public static void damageGloves(Player player) {
             SlotEntryReference slotResult = EquipmentUtil.getGloves(player);
             if (slotResult != null) {
-                if (player.level() instanceof ServerLevel serverLevel) {
-                    slotResult.stack().hurtAndBreak(1, serverLevel, player, (item) -> AccessoriesAPI.breakStack(slotResult.reference()));
-                }
+                damageAccessoryItem(slotResult, player, 1);
             }
         }
 
@@ -89,9 +77,7 @@ public class AbilityHooks {
             for (SlotEntryReference slotResult : slotResults) {
                 if (slotResult != null) {
                     if (state.getDestroySpeed(level, pos) > 0 && entity.getRandom().nextInt(6) == 0) {
-                        if (entity.level() instanceof ServerLevel serverLevel) {
-                            slotResult.stack().hurtAndBreak(1, serverLevel, entity, (item) -> AccessoriesAPI.breakStack(slotResult.reference()));
-                        }
+                        damageAccessoryItem(slotResult, entity, 1);
                     }
                 }
             }
@@ -106,10 +92,25 @@ public class AbilityHooks {
             SlotEntryReference slotResult = EquipmentUtil.getZanitePendant(entity);
             if (slotResult != null) {
                 if (state.getDestroySpeed(level, pos) > 0 && entity.getRandom().nextInt(6) == 0) {
-                    if (entity.level() instanceof ServerLevel serverLevel) {
-                        slotResult.stack().hurtAndBreak(1, serverLevel, entity, (item) -> AccessoriesAPI.breakStack(slotResult.reference()));
-                    }
+                    damageAccessoryItem(slotResult, entity, 1);
                 }
+            }
+        }
+
+        private static void damageAccessoryItem(SlotEntryReference slotResult, LivingEntity entity, int amount) {
+            if (entity.level().isClientSide() || amount <= 0) {
+                return;
+            }
+
+            if (entity.level() instanceof ServerLevel serverLevel && entity instanceof ServerPlayer serverPlayer) {
+                slotResult.stack().hurtAndBreak(amount, serverLevel, serverPlayer, (item) -> AccessoriesAPI.breakStack(slotResult.reference()));
+                return;
+            }
+
+            ItemStack stack = slotResult.stack();
+            stack.hurtAndBreak(amount, entity, EquipmentSlot.MAINHAND);
+            if (stack.isEmpty()) {
+                slotResult.reference().setStack(ItemStack.EMPTY);
             }
         }
 
@@ -151,13 +152,13 @@ public class AbilityHooks {
             if (target instanceof Player player) {
                 var data = player.getData(AetherDataAttachments.AETHER_PLAYER);
                 return lookingEntity != null
-                        && !lookingEntity.getType().is(AetherTags.Entities.IGNORE_INVISIBILITY)
+                        && !lookingEntity.getType().builtInRegistryHolder().is(AetherTags.Entities.IGNORE_INVISIBILITY)
                         && data.isWearingInvisibilityCloak()
                         && data.isInvisibilityEnabled()
                         && !data.attackedWithInvisibility();
             } else {
                 return lookingEntity != null
-                        && !lookingEntity.getType().is(AetherTags.Entities.IGNORE_INVISIBILITY)
+                        && !lookingEntity.getType().builtInRegistryHolder().is(AetherTags.Entities.IGNORE_INVISIBILITY)
                         && EquipmentUtil.hasInvisibilityCloak(target);
             }
         }
@@ -170,7 +171,7 @@ public class AbilityHooks {
         public static boolean recentlyAttackedWithInvisibility(LivingEntity target, Entity lookingEntity) {
             if (target instanceof Player player) {
                 var data = player.getData(AetherDataAttachments.AETHER_PLAYER);
-                return !lookingEntity.getType().is(AetherTags.Entities.IGNORE_INVISIBILITY)
+                return !lookingEntity.getType().builtInRegistryHolder().is(AetherTags.Entities.IGNORE_INVISIBILITY)
                         && data.isWearingInvisibilityCloak()
                         && data.isInvisibilityEnabled()
                         && data.attackedWithInvisibility();
@@ -181,8 +182,6 @@ public class AbilityHooks {
 
         /**
          * Sets that the player recently attacked.
-         *
-         * @see com.aetherteam.aether.event.listeners.abilities.AccessoryAbilityListener#onEntityHurt(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent)
          */
         public static void setAttack(DamageSource source) {
             if (source.getEntity() instanceof Player player) {
@@ -192,8 +191,6 @@ public class AbilityHooks {
 
         /**
          * Prevents magma block damage when wearing ice accessories.
-         *
-         * @see com.aetherteam.aether.event.listeners.abilities.AccessoryAbilityListener#onEntityHurt(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent)
          */
         public static boolean preventMagmaDamage(LivingEntity entity, DamageSource source) {
             return source == entity.level().damageSources().hotFloor() && EquipmentUtil.hasFreezingAccessory(entity);
@@ -214,8 +211,14 @@ public class AbilityHooks {
     }
 
     public static class ToolHooks {
+        public enum ToolAction {
+            AXE_STRIP,
+            SHOVEL_FLATTEN,
+            HOE_TILL
+        }
+
         /**
-         * Blocks able to be stripped with {@link ItemAbilities#AXE_STRIP}, and the equivalent result block.
+         * Blocks able to be stripped, and the equivalent result block.
          */
         public static final Map<Block, Block> STRIPPABLES = (new ImmutableMap.Builder<Block, Block>())
                 .put(AetherBlocks.SKYROOT_LOG.get(), AetherBlocks.STRIPPED_SKYROOT_LOG.get())
@@ -225,7 +228,7 @@ public class AbilityHooks {
                 .build();
 
         /**
-         * Blocks able to be flattened with {@link ItemAbilities#SHOVEL_FLATTEN}, and the equivalent result block.
+         * Blocks able to be flattened, and the equivalent result block.
          */
         public static final Map<Block, Block> FLATTENABLES = (new ImmutableMap.Builder<Block, Block>())
                 .put(AetherBlocks.AETHER_GRASS_BLOCK.get(), AetherBlocks.AETHER_DIRT_PATH.get())
@@ -234,7 +237,7 @@ public class AbilityHooks {
                 .build();
 
         /**
-         * Blocks able to be tilled with {@link ItemAbilities#HOE_TILL}, and the equivalent result block.
+         * Blocks able to be tilled, and the equivalent result block.
          */
         public static final Map<Block, Block> TILLABLES = (new ImmutableMap.Builder<Block, Block>())
                 .put(AetherBlocks.AETHER_DIRT.get(), AetherBlocks.AETHER_FARMLAND.get())
@@ -246,26 +249,26 @@ public class AbilityHooks {
         public static boolean debuffTools;
 
         /**
-         * Handles modifying blocks when a {@link ItemAbility} is performed on them.
+         * Handles modifying blocks when a tool action is performed on them.
          *
          * @param accessor The {@link LevelAccessor} of the level.
          * @param pos      The {@link Block} within the level.
          * @param old      The old {@link BlockState} of the block an action is being performed on.
-         * @param action   The {@link ItemAbility} being performed on the block.
+         * @param action   The tool action being performed on the block.
          * @return The new {@link BlockState} of the block.
          * @see com.aetherteam.aether.event.listeners.abilities.ToolAbilityListener#setupToolModifications(BlockEvent.BlockToolModificationEvent)
          */
-        public static BlockState setupItemAbilities(LevelAccessor accessor, BlockPos pos, BlockState old, ItemAbility action) {
+        public static BlockState setupItemAbilities(LevelAccessor accessor, BlockPos pos, BlockState old, ToolAction action) {
             Block oldBlock = old.getBlock();
-            if (action == ItemAbilities.AXE_STRIP) {
+            if (action == ToolAction.AXE_STRIP) {
                 if (STRIPPABLES.containsKey(oldBlock)) {
                     return STRIPPABLES.get(oldBlock).withPropertiesOf(old);
                 }
-            } else if (action == ItemAbilities.SHOVEL_FLATTEN) {
+            } else if (action == ToolAction.SHOVEL_FLATTEN) {
                 if (FLATTENABLES.containsKey(oldBlock)) {
                     return FLATTENABLES.get(oldBlock).withPropertiesOf(old);
                 }
-            } else if (action == ItemAbilities.HOE_TILL) {
+            } else if (action == ToolAction.HOE_TILL) {
                 if (accessor.getBlockState(pos.above()).isAir()) {
                     if (TILLABLES.containsKey(oldBlock)) {
                         return TILLABLES.get(oldBlock).withPropertiesOf(old);
@@ -338,8 +341,7 @@ public class AbilityHooks {
         }
 
         /**
-         * Method used to reset the debuffTools state to false on player logout
-         * @see com.aetherteam.aether.client.AetherClient#eventSetup(net.neoforged.bus.api.IEventBus)
+         * Method used to reset the debuffTools state to false on player logout.
          */
         public static void resetDebuffToolsState() {
             debuffTools = false;
@@ -352,12 +354,12 @@ public class AbilityHooks {
          * @param accessor The {@link LevelAccessor} of the level.
          * @param state    The {@link BlockState} an action is being performed on.
          * @param stack    The {@link ItemStack} performing an action.
-         * @param action   The {@link ItemAbility} being performed.
+         * @param action   The tool action being performed.
          * @param context  The {@link UseOnContext} of this interaction.
          * @see com.aetherteam.aether.event.listeners.abilities.ToolAbilityListener#doGoldenOakStripping(BlockEvent.BlockToolModificationEvent)
          */
-        public static void stripGoldenOak(LevelAccessor accessor, BlockState state, ItemStack stack, ItemAbility action, UseOnContext context) {
-            if (action == ItemAbilities.AXE_STRIP) {
+        public static void stripGoldenOak(LevelAccessor accessor, BlockState state, ItemStack stack, ToolAction action, UseOnContext context) {
+            if (action == ToolAction.AXE_STRIP) {
                 if (accessor instanceof Level level) {
                     if (state.is(AetherTags.Blocks.GOLDEN_OAK_LOGS) && stack.is(AetherTags.Items.GOLDEN_AMBER_HARVESTERS)) {
                         if (level.getServer() != null && level instanceof ServerLevel serverLevel) {
@@ -457,10 +459,10 @@ public class AbilityHooks {
                 double pow = Math.max(Math.pow(damage, damage > 1.0 ? 0.6 : 1.6), 1.0);
                 if (source instanceof LivingEntity livingEntity) {
                     ItemStack stack = livingEntity.getMainHandItem();
-                    if ((target.getType().getDescriptionId().startsWith("entity.aether") || target.getType().is(AetherTags.Entities.TREATED_AS_AETHER_ENTITY)) && !target.getType().is(AetherTags.Entities.TREATED_AS_VANILLA_ENTITY)) { // Checks if the target is an Aether entity.
+                    if ((target.getType().getDescriptionId().startsWith("entity.aether") || target.getType().builtInRegistryHolder().is(AetherTags.Entities.TREATED_AS_AETHER_ENTITY)) && !target.getType().builtInRegistryHolder().is(AetherTags.Entities.TREATED_AS_VANILLA_ENTITY)) { // Checks if the target is an Aether entity.
                         if (!stack.isEmpty()) {
                             AtomicDouble value = new AtomicDouble(); // Used for checking if the attack damage from the item is greater than the attacker's default (fist).
-                            stack.forEachModifier(EquipmentSlotGroup.MAINHAND, (attribute, modifier) -> {
+                            stack.forEachModifier(EquipmentSlotGroup.MAINHAND, (attribute, modifier, display) -> {
                                 if (attribute.is(Attributes.ATTACK_DAMAGE)) {
                                     value.set(value.get() + modifier.amount());
                                 }
@@ -471,8 +473,8 @@ public class AbilityHooks {
                         }
                     }
                 } else if (source instanceof Projectile) { // Used for reducing projectile weapon effectiveness.
-                    if ((target.getType().getDescriptionId().startsWith("entity.aether") || target.getType().is(AetherTags.Entities.TREATED_AS_AETHER_ENTITY)) && !target.getType().is(AetherTags.Entities.TREATED_AS_VANILLA_ENTITY)) { // Checks if the target is an Aether entity.
-                        if ((!source.getType().getDescriptionId().startsWith("entity.aether") && !source.getType().is(AetherTags.Entities.TREATED_AS_AETHER_ENTITY)) // Checks if the projectile is non-Aether.
+                    if ((target.getType().getDescriptionId().startsWith("entity.aether") || target.getType().builtInRegistryHolder().is(AetherTags.Entities.TREATED_AS_AETHER_ENTITY)) && !target.getType().builtInRegistryHolder().is(AetherTags.Entities.TREATED_AS_VANILLA_ENTITY)) { // Checks if the target is an Aether entity.
+                        if ((!source.getType().getDescriptionId().startsWith("entity.aether") && !source.getType().builtInRegistryHolder().is(AetherTags.Entities.TREATED_AS_AETHER_ENTITY)) // Checks if the projectile is non-Aether.
                                 && (!(source instanceof AbstractArrow abstractArrow) || !abstractArrow.hasData(AetherDataAttachments.PHOENIX_ARROW) || !abstractArrow.getData(AetherDataAttachments.PHOENIX_ARROW).isPhoenixArrow())) { // Special check against Phoenix Arrows.
                             damage = (float) pow;
                         }
@@ -493,11 +495,15 @@ public class AbilityHooks {
          */
         public static float reduceArmorEffectiveness(LivingEntity target, @Nullable Entity source, float damage) {
             if (source != null) {
-                if ((source.getType().getDescriptionId().startsWith("entity.aether") || source.getType().is(AetherTags.Entities.TREATED_AS_AETHER_ENTITY) && !source.getType().is(AetherTags.Entities.TREATED_AS_VANILLA_ENTITY))) { // Checks if the attacker is an Aether entity.
-                    for (ItemStack stack : target.getArmorSlots()) {
-                        if (stack.getItem() instanceof ArmorItem armorItem && !stack.getItem().getDescriptionId().startsWith("item.aether.") && !stack.is(AetherTags.Items.TREATED_AS_AETHER_ITEM)) { // Checks if the armor is non-Aether.
+                if ((source.getType().getDescriptionId().startsWith("entity.aether") || source.getType().builtInRegistryHolder().is(AetherTags.Entities.TREATED_AS_AETHER_ENTITY) && !source.getType().builtInRegistryHolder().is(AetherTags.Entities.TREATED_AS_VANILLA_ENTITY))) { // Checks if the attacker is an Aether entity.
+                    for (EquipmentSlot equipmentSlot : EquipmentSlot.VALUES) {
+                        if (!equipmentSlot.isArmor()) {
+                            continue;
+                        }
+                        ItemStack stack = target.getItemBySlot(equipmentSlot);
+                        if (stack.getItem() instanceof ArmorItem && !stack.getItem().getDescriptionId().startsWith("item.aether.") && !stack.is(AetherTags.Items.TREATED_AS_AETHER_ITEM)) { // Checks if the armor is non-Aether.
                             AtomicDouble value = new AtomicDouble();
-                            stack.forEachModifier(armorItem.getEquipmentSlot(), (attribute, modifier) -> { // Checks if the armor has an armor modifier attribute.
+                            stack.forEachModifier(equipmentSlot, (attribute, modifier) -> { // Checks if the armor has an armor modifier attribute.
                                 if (attribute.is(Attributes.ARMOR)) {
                                     value.set(value.get() + (modifier.amount() / 15));
                                 }

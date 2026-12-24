@@ -1,8 +1,6 @@
 package com.aetherteam.aether.entity;
 
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 
@@ -14,7 +12,6 @@ public interface NpcDialogue {
     /**
      * This method shouldn't be used on the server.
      */
-    @OnlyIn(Dist.CLIENT)
     void openDialogueScreen();
 
     /**

@@ -2,6 +2,9 @@ package com.aetherteam.aether.integration.jei;
 
 import com.aetherteam.aether.Aether;
 import com.aetherteam.aether.block.AetherBlocks;
+import com.aetherteam.aether.client.gui.screen.inventory.AltarScreen;
+import com.aetherteam.aether.client.gui.screen.inventory.FreezerScreen;
+import com.aetherteam.aether.client.gui.screen.inventory.IncubatorScreen;
 import com.aetherteam.aether.integration.jei.categories.ban.BlockBanRecipeCategory;
 import com.aetherteam.aether.integration.jei.categories.ban.ItemBanRecipeCategory;
 import com.aetherteam.aether.integration.jei.categories.block.*;
@@ -11,102 +14,137 @@ import com.aetherteam.aether.integration.jei.categories.item.AltarRepairRecipeCa
 import com.aetherteam.aether.integration.jei.categories.item.EnchantingRecipeCategory;
 import com.aetherteam.aether.integration.jei.categories.item.FreezingRecipeCategory;
 import com.aetherteam.aether.integration.jei.categories.item.IncubationRecipeCategory;
+import com.aetherteam.aether.inventory.menu.AetherMenuTypes;
+import com.aetherteam.aether.inventory.menu.AltarMenu;
+import com.aetherteam.aether.inventory.menu.FreezerMenu;
+import com.aetherteam.aether.inventory.menu.IncubatorMenu;
 import com.aetherteam.aether.item.AetherItems;
 import com.aetherteam.aether.recipe.AetherRecipeTypes;
-import com.aetherteam.aether.recipe.recipes.item.AbstractAetherCookingRecipe;
 import com.aetherteam.aether.recipe.recipes.item.AltarRepairRecipe;
 import com.aetherteam.aether.recipe.recipes.item.EnchantingRecipe;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
-import mezz.jei.api.registration.IRecipeCatalystRegistration;
-import mezz.jei.api.registration.IRecipeCategoryRegistration;
-import mezz.jei.api.registration.IRecipeRegistration;
-import net.minecraft.client.Minecraft;
-import net.minecraft.resources.ResourceLocation;
+import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.registration.*;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.RecipeMap;
 import net.minecraft.world.level.block.Blocks;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 @JeiPlugin
 public class AetherJEIPlugin implements IModPlugin {
+    private static final List<String> AETHER_SEARCH_ALIASES = List.of("aether", "the aether", "天境");
+
     @Override
-    public ResourceLocation getPluginUid() {
-        return ResourceLocation.fromNamespaceAndPath(Aether.MODID, "jei");
+    public Identifier getPluginUid() {
+        return Identifier.fromNamespaceAndPath(Aether.MODID, "jei");
+    }
+
+    @Override
+    public void registerIngredientAliases(IIngredientAliasRegistration registration) {
+        List<ItemStack> items = BuiltInRegistries.ITEM.stream()
+                .filter(item -> Aether.MODID.equals(BuiltInRegistries.ITEM.getKey(item).getNamespace()))
+                .map(ItemStack::new)
+                .toList();
+        registration.addAliases(VanillaTypes.ITEM_STACK, items, AETHER_SEARCH_ALIASES);
+    }
+
+    @Override
+    public void registerModInfo(IModInfoRegistration registration) {
+        registration.addModAliases(Aether.MODID, AETHER_SEARCH_ALIASES);
     }
 
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
-        // Item
-        registration.addRecipeCategories(new EnchantingRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
-        registration.addRecipeCategories(new AltarRepairRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
-        registration.addRecipeCategories(new FreezingRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
-        registration.addRecipeCategories(new IncubationRecipeCategory((registration.getJeiHelpers().getGuiHelper())));
+        var gui = registration.getJeiHelpers().getGuiHelper();
+        var fluids = registration.getJeiHelpers().getPlatformFluidHelper();
+        registration.addRecipeCategories(
+                new EnchantingRecipeCategory(gui),
+                new AltarRepairRecipeCategory(gui),
+                new FreezingRecipeCategory(gui),
+                new IncubationRecipeCategory(gui),
+                new AetherFuelCategory(gui),
+                new AmbrosiumRecipeCategory(gui, fluids),
+                new SwetBallRecipeCategory(gui, fluids),
+                new IcestoneFreezableRecipeCategory(gui, fluids),
+                new AccessoryFreezableRecipeCategory(gui, fluids),
+                new PlacementConversionRecipeCategory(gui, fluids),
+                new ItemBanRecipeCategory(gui, fluids),
+                new BlockBanRecipeCategory(gui, fluids));
+    }
 
-        // Fuel
-        registration.addRecipeCategories(new AetherFuelCategory(registration.getJeiHelpers().getGuiHelper()));
-
-        // Block
-        registration.addRecipeCategories(new AmbrosiumRecipeCategory(registration.getJeiHelpers().getGuiHelper(), registration.getJeiHelpers().getPlatformFluidHelper()));
-        registration.addRecipeCategories(new SwetBallRecipeCategory(registration.getJeiHelpers().getGuiHelper(), registration.getJeiHelpers().getPlatformFluidHelper()));
-        registration.addRecipeCategories(new IcestoneFreezableRecipeCategory(registration.getJeiHelpers().getGuiHelper(), registration.getJeiHelpers().getPlatformFluidHelper()));
-        registration.addRecipeCategories(new AccessoryFreezableRecipeCategory(registration.getJeiHelpers().getGuiHelper(), registration.getJeiHelpers().getPlatformFluidHelper()));
-        registration.addRecipeCategories(new PlacementConversionRecipeCategory(registration.getJeiHelpers().getGuiHelper(), registration.getJeiHelpers().getPlatformFluidHelper()));
-        registration.addRecipeCategories(new ItemBanRecipeCategory(registration.getJeiHelpers().getGuiHelper(), registration.getJeiHelpers().getPlatformFluidHelper()));
-        registration.addRecipeCategories(new BlockBanRecipeCategory(registration.getJeiHelpers().getGuiHelper(), registration.getJeiHelpers().getPlatformFluidHelper()));
+    @Override
+    public void registerExtraIngredients(IExtraIngredientRegistration registration) {
+        registration.addExtraItemStacks(List.of(
+                AetherItems.GOLDEN_FEATHER.toStack(),
+                AetherItems.MUSIC_DISC_CHINCHILLA.toStack(),
+                AetherItems.MUSIC_DISC_HIGH.toStack(),
+                AetherItems.MUSIC_DISC_KLEPTO.toStack(),
+                AetherItems.VALKYRIE_QUEEN_SPAWN_EGG.toStack(),
+                AetherItems.SLIDER_SPAWN_EGG.toStack(),
+                AetherItems.SUN_SPIRIT_SPAWN_EGG.toStack()));
     }
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
-        RecipeManager rm = Objects.requireNonNull(Minecraft.getInstance().level).getRecipeManager();
-
-        // Item
-        List<? extends RecipeHolder<? extends AbstractAetherCookingRecipe>> unfilteredRecipes = rm.getAllRecipesFor(AetherRecipeTypes.ENCHANTING.get());
-        List<EnchantingRecipe> enchantingRecipes = new ArrayList<>();
-        List<AltarRepairRecipe> repairRecipes = new ArrayList<>();
-        unfilteredRecipes.stream().filter(recipe -> recipe.value() instanceof EnchantingRecipe).forEach(recipe -> enchantingRecipes.add((EnchantingRecipe) recipe.value()));
-        unfilteredRecipes.stream().filter(recipe -> recipe.value() instanceof AltarRepairRecipe).forEach(recipe -> repairRecipes.add((AltarRepairRecipe) recipe.value()));
-        registration.addRecipes(EnchantingRecipeCategory.RECIPE_TYPE, enchantingRecipes);
-        registration.addRecipes(AltarRepairRecipeCategory.RECIPE_TYPE, repairRecipes);
-        registration.addRecipes(FreezingRecipeCategory.RECIPE_TYPE, rm.getAllRecipesFor(AetherRecipeTypes.FREEZING.get()).stream().map(RecipeHolder::value).toList());
-        registration.addRecipes(IncubationRecipeCategory.RECIPE_TYPE, rm.getAllRecipesFor(AetherRecipeTypes.INCUBATION.get()).stream().map(RecipeHolder::value).toList());
-
-        // Fuel
+        RecipeMap recipes = AetherJeiRecipeCollector.Client.recipes();
+        // The altar uses one Minecraft recipe type for two different JEI layouts.
+        var altar = recipes.byType(AetherRecipeTypes.ENCHANTING.get());
+        registration.addRecipes(EnchantingRecipeCategory.RECIPE_TYPE, altar.stream().map(RecipeHolder::value)
+                .filter(EnchantingRecipe.class::isInstance).map(EnchantingRecipe.class::cast).toList());
+        registration.addRecipes(AltarRepairRecipeCategory.RECIPE_TYPE, altar.stream().map(RecipeHolder::value)
+                .filter(AltarRepairRecipe.class::isInstance).map(AltarRepairRecipe.class::cast).toList());
+        registration.addRecipes(FreezingRecipeCategory.RECIPE_TYPE, recipes.byType(AetherRecipeTypes.FREEZING.get()).stream().map(RecipeHolder::value).toList());
+        registration.addRecipes(IncubationRecipeCategory.RECIPE_TYPE, recipes.byType(AetherRecipeTypes.INCUBATION.get()).stream().map(RecipeHolder::value).toList());
         registration.addRecipes(AetherFuelCategory.RECIPE_TYPE, AetherFuelRecipeMaker.getFuelRecipes());
-
-        // Block
-        registration.addRecipes(AmbrosiumRecipeCategory.RECIPE_TYPE, rm.getAllRecipesFor(AetherRecipeTypes.AMBROSIUM_ENCHANTING.get()).stream().map(RecipeHolder::value).toList());
-        registration.addRecipes(SwetBallRecipeCategory.RECIPE_TYPE, rm.getAllRecipesFor(AetherRecipeTypes.SWET_BALL_CONVERSION.get()).stream().map(RecipeHolder::value).toList());
-        registration.addRecipes(IcestoneFreezableRecipeCategory.RECIPE_TYPE, rm.getAllRecipesFor(AetherRecipeTypes.ICESTONE_FREEZABLE.get()).stream().map(RecipeHolder::value).toList());
-        registration.addRecipes(AccessoryFreezableRecipeCategory.RECIPE_TYPE, rm.getAllRecipesFor(AetherRecipeTypes.ACCESSORY_FREEZABLE.get()).stream().map(RecipeHolder::value).toList());
-        registration.addRecipes(PlacementConversionRecipeCategory.RECIPE_TYPE, rm.getAllRecipesFor(AetherRecipeTypes.PLACEMENT_CONVERSION.get()).stream().map(RecipeHolder::value).toList());
-        registration.addRecipes(ItemBanRecipeCategory.RECIPE_TYPE, rm.getAllRecipesFor(AetherRecipeTypes.ITEM_PLACEMENT_BAN.get()).stream().map(RecipeHolder::value).toList());
-        registration.addRecipes(BlockBanRecipeCategory.RECIPE_TYPE, rm.getAllRecipesFor(AetherRecipeTypes.BLOCK_PLACEMENT_BAN.get()).stream().map(RecipeHolder::value).toList());
+        registration.addRecipes(AmbrosiumRecipeCategory.RECIPE_TYPE, recipes.byType(AetherRecipeTypes.AMBROSIUM_ENCHANTING.get()).stream().map(RecipeHolder::value).toList());
+        registration.addRecipes(SwetBallRecipeCategory.RECIPE_TYPE, recipes.byType(AetherRecipeTypes.SWET_BALL_CONVERSION.get()).stream().map(RecipeHolder::value).toList());
+        registration.addRecipes(IcestoneFreezableRecipeCategory.RECIPE_TYPE, recipes.byType(AetherRecipeTypes.ICESTONE_FREEZABLE.get()).stream().map(RecipeHolder::value).toList());
+        registration.addRecipes(AccessoryFreezableRecipeCategory.RECIPE_TYPE, recipes.byType(AetherRecipeTypes.ACCESSORY_FREEZABLE.get()).stream().map(RecipeHolder::value).toList());
+        registration.addRecipes(PlacementConversionRecipeCategory.RECIPE_TYPE, recipes.byType(AetherRecipeTypes.PLACEMENT_CONVERSION.get()).stream().map(RecipeHolder::value).toList());
+        registration.addRecipes(ItemBanRecipeCategory.RECIPE_TYPE, recipes.byType(AetherRecipeTypes.ITEM_PLACEMENT_BAN.get()).stream().map(RecipeHolder::value).toList());
+        registration.addRecipes(BlockBanRecipeCategory.RECIPE_TYPE, recipes.byType(AetherRecipeTypes.BLOCK_PLACEMENT_BAN.get()).stream().map(RecipeHolder::value).toList());
     }
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-        // Item
-        registration.addRecipeCatalyst(new ItemStack(AetherBlocks.ALTAR.get()), EnchantingRecipeCategory.RECIPE_TYPE, AltarRepairRecipeCategory.RECIPE_TYPE, AetherFuelCategory.RECIPE_TYPE);
-        registration.addRecipeCatalyst(new ItemStack(AetherBlocks.FREEZER.get()), FreezingRecipeCategory.RECIPE_TYPE, AetherFuelCategory.RECIPE_TYPE);
-        registration.addRecipeCatalyst(new ItemStack(AetherBlocks.INCUBATOR.get()), IncubationRecipeCategory.RECIPE_TYPE, AetherFuelCategory.RECIPE_TYPE);
+        registration.addCraftingStation(EnchantingRecipeCategory.RECIPE_TYPE, AetherBlocks.ALTAR);
+        registration.addCraftingStation(AltarRepairRecipeCategory.RECIPE_TYPE, AetherBlocks.ALTAR);
+        registration.addCraftingStation(FreezingRecipeCategory.RECIPE_TYPE, AetherBlocks.FREEZER);
+        registration.addCraftingStation(IncubationRecipeCategory.RECIPE_TYPE, AetherBlocks.INCUBATOR);
+        registration.addCraftingStation(AetherFuelCategory.RECIPE_TYPE, AetherBlocks.ALTAR, AetherBlocks.FREEZER, AetherBlocks.INCUBATOR);
+        registration.addCraftingStation(AmbrosiumRecipeCategory.RECIPE_TYPE, AetherItems.AMBROSIUM_SHARD);
+        registration.addCraftingStation(SwetBallRecipeCategory.RECIPE_TYPE, AetherItems.SWET_BALL);
+        registration.addCraftingStation(IcestoneFreezableRecipeCategory.RECIPE_TYPE,
+                AetherBlocks.ICESTONE, AetherBlocks.ICESTONE_SLAB, AetherBlocks.ICESTONE_STAIRS, AetherBlocks.ICESTONE_WALL);
+        registration.addCraftingStation(AccessoryFreezableRecipeCategory.RECIPE_TYPE, AetherItems.ICE_RING, AetherItems.ICE_PENDANT);
+        // The creative portal item is hidden from recipe viewers. Keep placement rules
+        // discoverable through the glowstone used to build a portal in survival.
+        registration.addCraftingStation(PlacementConversionRecipeCategory.RECIPE_TYPE, Blocks.GLOWSTONE);
+        registration.addCraftingStation(ItemBanRecipeCategory.RECIPE_TYPE, Items.FLINT_AND_STEEL);
+        registration.addCraftingStation(BlockBanRecipeCategory.RECIPE_TYPE, Blocks.TORCH);
+    }
 
-        // Block
-        registration.addRecipeCatalyst(new ItemStack(AetherItems.AMBROSIUM_SHARD.get()), AmbrosiumRecipeCategory.RECIPE_TYPE);
-        registration.addRecipeCatalyst(new ItemStack(AetherItems.SWET_BALL.get()), SwetBallRecipeCategory.RECIPE_TYPE);
-        registration.addRecipeCatalyst(new ItemStack(AetherBlocks.ICESTONE.get()), IcestoneFreezableRecipeCategory.RECIPE_TYPE);
-        registration.addRecipeCatalyst(new ItemStack(AetherBlocks.ICESTONE_SLAB.get()), IcestoneFreezableRecipeCategory.RECIPE_TYPE);
-        registration.addRecipeCatalyst(new ItemStack(AetherBlocks.ICESTONE_STAIRS.get()), IcestoneFreezableRecipeCategory.RECIPE_TYPE);
-        registration.addRecipeCatalyst(new ItemStack(AetherBlocks.ICESTONE_WALL.get()), IcestoneFreezableRecipeCategory.RECIPE_TYPE);
-        registration.addRecipeCatalyst(new ItemStack(AetherItems.ICE_RING.get()), AccessoryFreezableRecipeCategory.RECIPE_TYPE);
-        registration.addRecipeCatalyst(new ItemStack(AetherItems.ICE_PENDANT.get()), AccessoryFreezableRecipeCategory.RECIPE_TYPE);
-        registration.addRecipeCatalyst(new ItemStack(AetherItems.AETHER_PORTAL_FRAME.get()), PlacementConversionRecipeCategory.RECIPE_TYPE);
-        registration.addRecipeCatalyst(new ItemStack(Items.FLINT_AND_STEEL), ItemBanRecipeCategory.RECIPE_TYPE);
-        registration.addRecipeCatalyst(new ItemStack(Blocks.TORCH), BlockBanRecipeCategory.RECIPE_TYPE);
+    @Override
+    public void registerGuiHandlers(IGuiHandlerRegistration registration) {
+        registration.addRecipeClickArea(AltarScreen.class, 79, 34, 24, 16,
+                EnchantingRecipeCategory.RECIPE_TYPE, AltarRepairRecipeCategory.RECIPE_TYPE, AetherFuelCategory.RECIPE_TYPE);
+        registration.addRecipeClickArea(FreezerScreen.class, 79, 34, 24, 16,
+                FreezingRecipeCategory.RECIPE_TYPE, AetherFuelCategory.RECIPE_TYPE);
+        registration.addRecipeClickArea(IncubatorScreen.class, 103, 16, 10, 54,
+                IncubationRecipeCategory.RECIPE_TYPE, AetherFuelCategory.RECIPE_TYPE);
+    }
+
+    @Override
+    public void registerRecipeTransferHandlers(IRecipeTransferRegistration registration) {
+        registration.addRecipeTransferHandler(AltarMenu.class, AetherMenuTypes.ALTAR.get(), EnchantingRecipeCategory.RECIPE_TYPE, 0, 1, 3, 36);
+        registration.addRecipeTransferHandler(AltarMenu.class, AetherMenuTypes.ALTAR.get(), AltarRepairRecipeCategory.RECIPE_TYPE, 0, 1, 3, 36);
+        registration.addRecipeTransferHandler(FreezerMenu.class, AetherMenuTypes.FREEZER.get(), FreezingRecipeCategory.RECIPE_TYPE, 0, 1, 3, 36);
+        registration.addRecipeTransferHandler(IncubatorMenu.class, AetherMenuTypes.INCUBATOR.get(), IncubationRecipeCategory.RECIPE_TYPE, 0, 1, 2, 36);
     }
 }

@@ -1,15 +1,16 @@
 package com.aetherteam.aether.item.tools.gravitite;
 
+import com.aetherteam.aether.item.AetherItems;
 import com.aetherteam.aether.item.combat.AetherItemTiers;
 import com.aetherteam.aether.item.tools.abilities.GravititeTool;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.PickaxeItem;
+import com.aetherteam.aether.item.base.PickaxeItem;
 import net.minecraft.world.item.context.UseOnContext;
 
 public class GravititePickaxeItem extends PickaxeItem implements GravititeTool {
     public GravititePickaxeItem() {
-        super(AetherItemTiers.GRAVITITE,  new Item.Properties().attributes(PickaxeItem.createAttributes(AetherItemTiers.GRAVITITE, 1.0F, -2.8F)));
+        super(AetherItemTiers.GRAVITITE, PickaxeItem.createAttributes(AetherItemTiers.GRAVITITE, 1.0F, -2.8F), AetherItems.properties());
     }
 
     /**
@@ -23,7 +24,7 @@ public class GravititePickaxeItem extends PickaxeItem implements GravititeTool {
         if (!this.floatBlock(context)) {
             return super.useOn(context);
         } else {
-            return InteractionResult.sidedSuccess(context.getLevel().isClientSide());
+            return context.getLevel().isClientSide() ? InteractionResult.SUCCESS : InteractionResult.SUCCESS_SERVER;
         }
     }
 }

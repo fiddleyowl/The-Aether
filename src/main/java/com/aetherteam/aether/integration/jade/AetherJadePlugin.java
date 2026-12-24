@@ -5,80 +5,72 @@ import com.aetherteam.aether.block.AetherBlocks;
 import com.aetherteam.aether.block.dungeon.DoorwayBlock;
 import com.aetherteam.aether.block.dungeon.TrappedBlock;
 import com.aetherteam.aether.block.dungeon.TreasureDoorwayBlock;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.phys.HitResult;
-import net.neoforged.fml.ModList;
-import noobanidus.mods.lootr.neoforge.init.ModBlocks;
-import org.jetbrains.annotations.Nullable;
-import snownee.jade.addon.vanilla.VanillaPlugin;
-import snownee.jade.api.*;
+import snownee.jade.api.Accessor;
+import snownee.jade.api.BlockAccessor;
+import snownee.jade.api.IWailaClientRegistration;
+import snownee.jade.api.IWailaPlugin;
+import snownee.jade.api.WailaPlugin;
 
 @WailaPlugin
-public class AetherJadePlugin implements IWailaPlugin {
+public final class AetherJadePlugin implements IWailaPlugin {
+    private static final Identifier LOOTR_CHEST = Identifier.fromNamespaceAndPath("lootr", "lootr_chest");
+
     @Override
     public void registerClient(IWailaClientRegistration registration) {
-        registration.addRayTraceCallback(this::registerAetherOverrides);
+        registration.addRayTraceCallback((hit, accessor, original) -> disguise(registration, accessor));
     }
 
-    @Nullable
-    public Accessor<?> registerAetherOverrides(HitResult hitResult, @Nullable Accessor<?> accessor, @Nullable Accessor<?> originalAccessor) {
-        if (accessor instanceof BlockAccessor target) {
-            Player player = accessor.getPlayer();
-            if (player.isCreative() || player.isSpectator()) {
-                return accessor;
+    private static Accessor<?> disguise(IWailaClientRegistration client, Accessor<?> accessor) {
+        if (!(accessor instanceof BlockAccessor target) || target.getPlayer().isCreative() || target.getPlayer().isSpectator()) {
+            return accessor;
+        }
+
+        Block block = target.getBlock();
+        if (block instanceof TrappedBlock trap) {
+            return facadeBuilder(client, target).blockState(trap.getFacadeBlock()).build();
+        }
+        if (block instanceof DoorwayBlock || block instanceof TreasureDoorwayBlock) {
+            Identifier id = BuiltInRegistries.BLOCK.getKey(block);
+            String prefix = block instanceof DoorwayBlock ? "boss_doorway_" : "treasure_doorway_";
+            if (id.getNamespace().equals(Aether.MODID) && id.getPath().startsWith(prefix)) {
+                Identifier locked = id.withPath("locked_" + id.getPath().substring(prefix.length()));
+                Block facade = BuiltInRegistries.BLOCK.getOptional(locked).orElse(block);
+                return facadeBuilder(client, target).blockState(facade.defaultBlockState()).build();
             }
-            IWailaClientRegistration client = VanillaPlugin.CLIENT_REGISTRATION;
-            if (target.getBlock() instanceof TrappedBlock trapped) { // Trapped dungeon blocks show up as their normal dungeon blocks
-                return client.blockAccessor().from(target).blockState(trapped.getFacadeBlock()).build();
-            } else if (target.getBlock() instanceof DoorwayBlock door) { // Both doorways show up as locked dungeon blocks, since you won't see them if a dungeon is completed anyway
-                ResourceLocation doorLocation = BuiltInRegistries.BLOCK.getKey(door);
-                Block doorBlock = this.getLockedDungeonBlock(doorLocation.getPath());
-                if (doorBlock != null) {
-                    return client.blockAccessor().from(target).blockState(doorBlock.defaultBlockState()).build();
-                }
-            } else if (target.getBlock() instanceof TreasureDoorwayBlock door) {
-                ResourceLocation doorLocation = BuiltInRegistries.BLOCK.getKey(door);
-                Block doorBlock = this.getLockedDungeonBlock(doorLocation.getPath());
-                if (doorBlock != null) {
-                    return client.blockAccessor().from(target).blockState(doorBlock.defaultBlockState()).build();
-                }
-            } else if (target.getBlock() == AetherBlocks.CHEST_MIMIC.get()) { // Mimics show up as normal chests. There's not a single way to tell the difference between these and normal chests from the tooltip.
-				if (ModList.get().isLoaded("lootr")) { // Disguise as Lootr Loot Chest
-					return client.blockAccessor().from(target).serverData(this.createFakeChestData(target)).blockState(ModBlocks.CHEST.get().defaultBlockState()).build();
-				} else {
-                    return client.blockAccessor().from(target).serverData(this.createFakeChestData(target)).blockState(Blocks.CHEST.defaultBlockState()).build();
-				}
-            }
+        }
+        if (block == AetherBlocks.CHEST_MIMIC.get()) {
+            Block chest = BuiltInRegistries.BLOCK.getOptional(LOOTR_CHEST).orElse(Blocks.CHEST);
+            return facadeBuilder(client, target)
+                    .blockState(chest.withPropertiesOf(target.getBlockState()))
+                    .blockEntity(() -> null)
+                    .serverData(chestData(target))
+                    .build();
         }
         return accessor;
     }
 
-    /**
-     * Adds the "inventory not generated" text to the mimic's tooltip
-     */
-    private CompoundTag createFakeChestData(BlockAccessor target) {
-        CompoundTag tag = new CompoundTag();
-        if (!target.getServerData().isEmpty()) {
-            tag.putBoolean("Loot", true);
-        }
-        return tag;
+    private static BlockAccessor.Builder facadeBuilder(IWailaClientRegistration client, BlockAccessor target) {
+        // Jade gives a server-supplied item precedence over the picked block, even after changing its state.
+        return client.blockAccessor().from(target).serversideRep(ItemStack.EMPTY);
     }
 
-    /**
-     * Converts doorway blocks to their appropriate locked blocks
-     */
-    @Nullable
-    private Block getLockedDungeonBlock(String name) {
-        if (name.startsWith("boss_doorway_")) {
-            return BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(Aether.MODID, "locked_" + name.substring(13)));
-        } else if (name.startsWith("treasure_doorway_")) {
-            return BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(Aether.MODID, "locked_" + name.substring(17)));
+    private static CompoundTag chestData(BlockAccessor target) {
+        CompoundTag data = new CompoundTag();
+        if (target.isServerConnected()) {
+            // Jade checks the position after ray-trace callbacks, before displaying the unopened chest hint.
+            BlockPos pos = target.getPosition();
+            data.putInt("x", pos.getX());
+            data.putInt("y", pos.getY());
+            data.putInt("z", pos.getZ());
+            data.putBoolean("Loot", true);
         }
-        return null;
+        return data;
     }
 }

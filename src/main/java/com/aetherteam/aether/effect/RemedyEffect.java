@@ -2,7 +2,9 @@ package com.aetherteam.aether.effect;
 
 import com.aetherteam.aether.attachment.AetherDataAttachments;
 import com.aetherteam.aether.attachment.AetherPlayerAttachment;
-import com.aetherteam.nitrogen.attachment.INBTSynchable;
+import com.aetherteam.aether.internal.attachment.INBTSynchable;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -22,17 +24,16 @@ public class RemedyEffect extends MobEffect {
      * @param amplifier    The {@link Integer} amplifier for the effect.
      */
     @Override
-    public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
+    public boolean applyEffectTick(ServerLevel serverLevel, LivingEntity livingEntity, int amplifier) {
         if (livingEntity instanceof Player player) {
-            if (player.level().isClientSide()) {
-                var data = player.getData(AetherDataAttachments.AETHER_PLAYER);
-                if (data.getRemedyStartDuration() <= 0) {
-                    data.setSynched(player.getId(), INBTSynchable.Direction.SERVER, "setRemedyStartDuration", this.effectDuration);
-                }
+            var data = player.getData(AetherDataAttachments.AETHER_PLAYER);
+            if (data.getRemedyStartDuration() <= 0) {
+                data.setSynched(player.getId(), INBTSynchable.Direction.CLIENT, "setRemedyStartDuration", this.effectDuration);
             }
         }
-        if (livingEntity.hasEffect(AetherEffects.INEBRIATION)) {
-            livingEntity.removeEffect(AetherEffects.INEBRIATION);
+        var inebriation = BuiltInRegistries.MOB_EFFECT.wrapAsHolder(AetherEffects.INEBRIATION.get());
+        if (livingEntity.hasEffect(inebriation)) {
+            livingEntity.removeEffect(inebriation);
         }
         return true;
     }

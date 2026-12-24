@@ -1,6 +1,6 @@
 package com.aetherteam.aether.recipe.builder;
 
-import com.aetherteam.nitrogen.recipe.BlockStateIngredient;
+import com.aetherteam.aether.internal.recipe.BlockStateIngredient;
 import com.mojang.datafixers.util.Either;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.data.recipes.RecipeBuilder;
@@ -35,7 +35,6 @@ public abstract class PlacementBanBuilder implements RecipeBuilder {
         return this.biome;
     }
 
-    @Override
     public Item getResult() {
         return Items.AIR;
     }
@@ -43,5 +42,10 @@ public abstract class PlacementBanBuilder implements RecipeBuilder {
     @Override
     public RecipeBuilder unlockedBy(String name, Criterion<?> criterion) {
         return this;
+    }
+
+    @Override
+    public ResourceKey<net.minecraft.world.item.crafting.Recipe<?>> defaultId() {
+        return RecipeBuilder.getDefaultRecipeId(this.getResult().getDefaultInstance());
     }
 }

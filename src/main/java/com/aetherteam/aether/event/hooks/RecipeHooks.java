@@ -10,12 +10,10 @@ import com.aetherteam.aether.event.FreezeEvent;
 import com.aetherteam.aether.event.PlacementBanEvent;
 import com.aetherteam.aether.event.PlacementConvertEvent;
 import com.aetherteam.aether.recipe.AetherRecipeTypes;
-import com.aetherteam.aether.recipe.recipes.ban.BlockBanRecipe;
-import com.aetherteam.aether.recipe.recipes.ban.ItemBanRecipe;
-import com.aetherteam.aether.recipe.recipes.block.PlacementConversionRecipe;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -25,7 +23,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.BedBlock;
@@ -35,8 +33,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.level.BlockEvent;
 
 import java.util.Map;
 
@@ -56,7 +52,7 @@ public class RecipeHooks {
      */
     public static boolean checkInteractionBanned(Player player, Level level, BlockPos pos, Direction face, ItemStack stack, BlockState state, boolean spawnParticles) {
         if (isItemPlacementBanned(level, pos, face, stack, spawnParticles)) {
-            player.displayClientMessage(Component.translatable("aether.banned_item", stack.getItem().getName(stack)), true);
+            com.aetherteam.aether.util.MessageUtil.sendPlayerMessage(player, Component.translatable("aether.banned_item", stack.getItem().getName(stack)), true);
             return true;
         }
         if (level.getBiome(pos).is(AetherTags.Biomes.ULTRACOLD) && AetherConfig.SERVER.enable_bed_explosions.get()) { // Explodes beds in the Aether if the config for it is enabled.
@@ -91,9 +87,11 @@ public class RecipeHooks {
      * @return Whether the interaction is banned, as a {@link Boolean}.
      */
     public static boolean isItemPlacementBanned(Level level, BlockPos pos, Direction face, ItemStack stack, boolean spawnParticles) {
-        for (RecipeHolder<ItemBanRecipe> recipe : level.getRecipeManager().getAllRecipesFor(AetherRecipeTypes.ITEM_PLACEMENT_BAN.get())) {
-            if (recipe.value().banItem(level, pos, face, stack, spawnParticles)) {
-                return true;
+        if (level.recipeAccess() instanceof RecipeManager recipeManager) {
+            for (var recipe : recipeManager.recipeMap().byType(AetherRecipeTypes.ITEM_PLACEMENT_BAN.get())) {
+                if (recipe.value().banItem(level, pos, face, stack, spawnParticles)) {
+                    return true;
+                }
             }
         }
         return false;
@@ -129,8 +127,8 @@ public class RecipeHooks {
      * @return Whether the placement is banned, as a {@link Boolean}.
      */
     private static boolean isBlockPlacementBanned(Level level, BlockPos pos, BlockState state) {
-        if (!level.isClientSide()) {
-            for (RecipeHolder<BlockBanRecipe> recipe : level.getRecipeManager().getAllRecipesFor(AetherRecipeTypes.BLOCK_PLACEMENT_BAN.get())) {
+        if (!level.isClientSide() && level.recipeAccess() instanceof RecipeManager recipeManager) {
+            for (var recipe : recipeManager.recipeMap().byType(AetherRecipeTypes.BLOCK_PLACEMENT_BAN.get())) {
                 if (recipe.value().banBlock(level, pos, state)) {
                     return true;
                 }
@@ -147,8 +145,8 @@ public class RecipeHooks {
      * @param state The placed {@link BlockState}.
      */
     private static void isBlockPlacementConvertable(Level level, BlockPos pos, BlockState state) {
-        if (!level.isClientSide()) {
-            for (RecipeHolder<PlacementConversionRecipe> recipe : level.getRecipeManager().getAllRecipesFor(AetherRecipeTypes.PLACEMENT_CONVERSION.get())) {
+        if (!level.isClientSide() && level.recipeAccess() instanceof RecipeManager recipeManager) {
+            for (var recipe : recipeManager.recipeMap().byType(AetherRecipeTypes.PLACEMENT_CONVERSION.get())) {
                 if (recipe.value().convert(level, pos, state)) {
                     return;
                 }
@@ -189,7 +187,7 @@ public class RecipeHooks {
             BlockState oldBlockState = level.getBlockState(pos);
             FreezingBlock.cacheRecipes(level);
             if (FreezingBlock.matchesCache(oldBlockState.getBlock(), oldBlockState) != null) {
-                level.gameEvent(AetherGameEvents.ICESTONE_FREEZABLE_UPDATE, pos, GameEvent.Context.of(oldBlockState));
+                level.gameEvent(BuiltInRegistries.GAME_EVENT.wrapAsHolder(AetherGameEvents.ICESTONE_FREEZABLE_UPDATE.get()), pos, GameEvent.Context.of(oldBlockState));
             }
         }
     }

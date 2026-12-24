@@ -1,35 +1,35 @@
 package com.aetherteam.aether.world.processor;
 
-import com.aetherteam.nitrogen.entity.BossRoomTracker;
+import com.aetherteam.aether.internal.entity.BossMob;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 
-import java.util.ArrayList;
-
-/**
- * This processor will give every boss mob in the template the bounding box of the room to use for its dungeon tracker.
- */
+/** Bind each boss to its rotated room before the template entity is loaded. */
 public class BossRoomProcessor extends StructureProcessor {
     public static final BossRoomProcessor INSTANCE = new BossRoomProcessor();
 
     public static final MapCodec<BossRoomProcessor> CODEC = MapCodec.unit(BossRoomProcessor.INSTANCE);
 
     @Override
-    public StructureTemplate.StructureEntityInfo processEntity(LevelReader level, BlockPos seedPos, StructureTemplate.StructureEntityInfo rawEntityInfo, StructureTemplate.StructureEntityInfo entityInfo, StructurePlaceSettings placementSettings, StructureTemplate template) {
-        BoundingBox boundingBox = template.getBoundingBox(placementSettings, seedPos);
-        BossRoomTracker<?> tracker = new BossRoomTracker<>(null,
-                entityInfo.pos,
-                new AABB(boundingBox.minX(), boundingBox.minY(), boundingBox.minZ(), boundingBox.maxX() + 1, boundingBox.maxY() + 1, boundingBox.maxZ() + 1),
-                new ArrayList<>());
-        entityInfo.nbt.put("Dungeon", tracker.addAdditionalSaveData());
-        return super.processEntity(level, seedPos, rawEntityInfo, entityInfo, placementSettings, template);
+    public StructureTemplate.StructureEntityInfo processEntity(LevelReader level, BlockPos origin,
+            StructureTemplate.StructureEntityInfo raw, StructureTemplate.StructureEntityInfo entity,
+            StructurePlaceSettings settings, StructureTemplate template) {
+        // The input tag is shared with the cached template, including during parallel chunk generation.
+        CompoundTag tag = entity.nbt.copy();
+        // The original gold template stores 50 HP. Use the registered max health for a
+        // freshly generated Sun Spirit, without touching saved entities or ongoing fights.
+        if ("aether:sun_spirit".equals(tag.getStringOr("id", ""))) tag.remove("Health");
+        CompoundTag data = tag.getCompoundOrEmpty("BossData");
+        BossMob.writeRoom(data, entity.pos, AABB.of(template.getBoundingBox(settings, origin)));
+        tag.put("BossData", data);
+        return new StructureTemplate.StructureEntityInfo(entity.pos, entity.blockPos, tag);
     }
 
     @Override

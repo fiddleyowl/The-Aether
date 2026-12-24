@@ -3,10 +3,11 @@ package com.aetherteam.aether.item.combat.abilities.armor;
 import com.aetherteam.aether.attachment.AetherDataAttachments;
 import com.aetherteam.aether.item.AetherItems;
 import com.aetherteam.aether.item.EquipmentUtil;
-import io.wispforest.accessories.api.AccessoriesCapability;
-import io.wispforest.accessories.api.AccessoriesContainer;
-import io.wispforest.accessories.api.slot.SlotEntryReference;
+import com.aetherteam.aether.accessories.api.AccessoriesCapability;
+import com.aetherteam.aether.accessories.api.AccessoriesContainer;
+import com.aetherteam.aether.accessories.api.slot.SlotEntryReference;
 import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,8 +21,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 public interface PhoenixArmor {
     /**
@@ -101,7 +100,7 @@ public interface PhoenixArmor {
      */
     private static float boostWithDepthStrider(LivingEntity entity, float start, float increment) {
         float defaultBoost = start;
-        float depthStriderModifier = Math.min(EnchantmentHelper.getEnchantmentLevel(entity.level().holderOrThrow(Enchantments.DEPTH_STRIDER), entity), 3.0F);
+        float depthStriderModifier = Math.min(EnchantmentHelper.getEnchantmentLevel(entity.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.DEPTH_STRIDER), entity), 3.0F);
         if (depthStriderModifier > 0.0F) {
             defaultBoost += depthStriderModifier * increment;
         }
@@ -119,7 +118,7 @@ public interface PhoenixArmor {
     static void damageArmor(LivingEntity entity) {
         if (entity instanceof Player player) {
             var data = player.getData(AetherDataAttachments.AETHER_PLAYER);
-            if (EquipmentUtil.hasAnyPhoenixArmor(entity) && entity.isInWaterRainOrBubble()) {
+            if (EquipmentUtil.hasAnyPhoenixArmor(entity) && entity.isInWaterOrRain()) {
                 if (entity.level().getGameTime() % 15 == 0) {
                     data.setObsidianConversionTime(data.getObsidianConversionTime() + 1);
                     entity.level().levelEvent(1501, entity.blockPosition(), 0);
@@ -159,7 +158,7 @@ public interface PhoenixArmor {
      * @param slot          The {@link EquipmentSlot} of the armor item.
      */
     private static void breakPhoenixArmor(LivingEntity entity, ItemStack equippedStack, ItemStack outcomeStack, EquipmentSlot slot) {
-        outcomeStack = new ItemStack(outcomeStack.getItemHolder(), 1, equippedStack.getComponentsPatch());
+        outcomeStack = new ItemStack(outcomeStack.typeHolder(), 1, equippedStack.getComponentsPatch());
         entity.setItemSlot(slot, outcomeStack);
         if (entity instanceof ServerPlayer serverPlayer) {
             CriteriaTriggers.INVENTORY_CHANGED.trigger(serverPlayer, serverPlayer.getInventory(), outcomeStack);
@@ -174,7 +173,7 @@ public interface PhoenixArmor {
      * @param outcomeStack The replacement {@link ItemStack}.
      */
     private static void breakPhoenixGloves(LivingEntity entity, SlotEntryReference slotResult, ItemStack outcomeStack) {
-        outcomeStack = new ItemStack(outcomeStack.getItemHolder(), 1, slotResult.stack().getComponentsPatch());
+        outcomeStack = new ItemStack(outcomeStack.typeHolder(), 1, slotResult.stack().getComponentsPatch());
         AccessoriesCapability accessories = AccessoriesCapability.get(entity);
         if (accessories != null) {
             AccessoriesContainer accessoriesContainer = accessories.getContainer(slotResult.reference().type());

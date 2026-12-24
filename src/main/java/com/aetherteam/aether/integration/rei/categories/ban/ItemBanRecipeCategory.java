@@ -2,7 +2,7 @@ package com.aetherteam.aether.integration.rei.categories.ban;
 
 import com.aetherteam.aether.integration.rei.AetherREIServerPlugin;
 import com.aetherteam.aether.recipe.recipes.ban.ItemBanRecipe;
-import com.aetherteam.nitrogen.integration.rei.REIClientUtils;
+import com.aetherteam.aether.internal.integration.rei.REIClientUtils;
 import me.shedaniel.math.Point;
 import me.shedaniel.math.Rectangle;
 import me.shedaniel.rei.api.client.gui.widgets.Widget;

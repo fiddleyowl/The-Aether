@@ -2,13 +2,13 @@ package com.aetherteam.aether.item.combat.abilities.armor;
 
 import com.aetherteam.aether.attachment.AetherDataAttachments;
 import com.aetherteam.aether.item.EquipmentUtil;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 public interface NeptuneArmor {
     /**
@@ -19,7 +19,7 @@ public interface NeptuneArmor {
      */
     static void boostWaterSwimming(LivingEntity entity) {
         if (EquipmentUtil.hasFullNeptuneSet(entity)) {
-            if (entity.isInWaterOrBubble()) {
+            if (entity.isInWater()) {
                 if (entity instanceof Player player) {
                     var data = player.getData(AetherDataAttachments.AETHER_PLAYER);
                     float defaultBoost = boostWithDepthStrider(player);
@@ -38,7 +38,7 @@ public interface NeptuneArmor {
                 }
             }
         }
-        if (!EquipmentUtil.hasFullNeptuneSet(entity) || !entity.isInWaterOrBubble()) {
+        if (!EquipmentUtil.hasFullNeptuneSet(entity) || !entity.isInWater()) {
             if (entity instanceof Player player) {
                 player.getData(AetherDataAttachments.AETHER_PLAYER).setNeptuneSubmergeLength(0.0);
             }
@@ -53,7 +53,7 @@ public interface NeptuneArmor {
      */
     private static float boostWithDepthStrider(LivingEntity entity) {
         float defaultBoost = 0.4F;
-        float depthStriderModifier = Math.min(EnchantmentHelper.getEnchantmentLevel(entity.level().holderOrThrow(Enchantments.INFINITY), entity), 3.0F);
+        float depthStriderModifier = Math.min(EnchantmentHelper.getEnchantmentLevel(entity.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.DEPTH_STRIDER), entity), 3.0F);
         if (depthStriderModifier > 0.0F) {
             defaultBoost += depthStriderModifier * 0.4F;
         }
