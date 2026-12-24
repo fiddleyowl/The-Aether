@@ -22,7 +22,6 @@ import com.aetherteam.aether.network.packet.clientbound.PortalInteractPacket;
 import com.aetherteam.aether.network.packet.clientbound.PortalTravelSoundPacket;
 import com.aetherteam.aether.network.packet.clientbound.QueenDialoguePacket;
 import com.aetherteam.aether.network.packet.clientbound.RegisterMoaSkinsPacket;
-import com.aetherteam.aether.network.packet.clientbound.RemountAerbunnyPacket;
 import com.aetherteam.aether.network.packet.clientbound.SetInvisibilityPacket;
 import com.aetherteam.aether.network.packet.clientbound.ToolDebuffPacket;
 import com.aetherteam.aether.network.packet.clientbound.ZephyrSnowballHitPacket;
@@ -82,7 +81,6 @@ public final class AetherNetworkingClient {
         event.register(PortalTravelSoundPacket.TYPE, handler(PortalTravelSoundPacket::execute));
         event.register(QueenDialoguePacket.TYPE, handler(QueenDialoguePacket::execute));
         event.register(RegisterMoaSkinsPacket.TYPE, handler(RegisterMoaSkinsPacket::execute));
-        event.register(RemountAerbunnyPacket.TYPE, handler(RemountAerbunnyPacket::execute));
         event.register(SetInvisibilityPacket.TYPE, handler(SetInvisibilityPacket::execute));
         event.register(ToolDebuffPacket.TYPE, handler(ToolDebuffPacket::execute));
         event.register(ZephyrSnowballHitPacket.TYPE, handler(ZephyrSnowballHitPacket::execute));

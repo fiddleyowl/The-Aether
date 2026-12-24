@@ -4,7 +4,9 @@
 
 ## 安装
 
-把 `build/libs/aether-26.1.2-1.5.10-port.6-neoforge.jar` 放入 `mods`，移出旧版天境 I。本版自带饰品栏，无需另装 Accessories、owo-lib、Nitrogen、Cumulus 或 Fabric API。其他模组用到的依赖请保留。用萤石搭门框，在框内放水。
+把 `build/libs/aether-26.1.2-1.5.10-port.7-neoforge.jar` 放入 `mods`，移出旧版天境 I。本版自带饰品栏，无需另装 Accessories、owo-lib、Nitrogen、Cumulus 或 Fabric API。其他模组用到的依赖请保留。用萤石搭门框，在框内放水。
+
+port.7 改用原版乘客同步来处理天跃兔。联机时请同步更新服务端和所有客户端。蹲下右键成年天跃兔后，由服务端确认它是否骑在玩家头上。佩戴护手或反击之盾时，物品栏人物预览也会遵循原版的描边设置，避免移动鼠标时在预览框外画出白块。
 
 从 port.1 至 port.3 升级时，先核对 NeoForge 版本，再替换旧的天境 I jar。移植版只提供内置饰品栏，已移除会导致全部饰品槽消失的旧 Accessories 菜单开关。仍可在客户端配置中隐藏饰品按钮。旧的天境 II 存档需另走迁移流程。
 
@@ -66,6 +68,10 @@ python3 tools/aether-migration/test_migration.py -v --fixture build/aether-migra
 | Jade | 四种模式下检查 20 种目标及两种图标来源，再检查仅客户端安装时的拟态箱提示，共 164 组 |
 | JEI | 284 种物品、12 个分类、174 条配方与 7 条燃料记录。验证中英文搜索、布局、数据包重载、工作站、转移预检与配方网络编解码。转移预检不实际发送移动物品的网络包 |
 | 物品迁移 | 17 组离线测试和 821 堆迁移样本解码。另用天境 II alpha.4.2 建档、转换、换装 I、读档、保存并重载，核对 4 堆物品 |
+
+### 天跃兔与物品栏专项检查
+
+运行 `python3 tools/run_multiplayer.py --client-checks` 可启动独立测试服和两个生存客户端。检查蹲下右键、佩戴者断线重连、服务端解除骑乘和冷却期间再次右键。测试会装备护手、吊坠和盾牌，用物品栏快捷键打开界面，并在 `build/multiplayer/<端口>/screenshots/` 保存四个鼠标位置的截图。检查画面左上角是否有随人物转动的白块，人物预览中的饰品应仍然可见。
 
 ### 双人专服实战
 

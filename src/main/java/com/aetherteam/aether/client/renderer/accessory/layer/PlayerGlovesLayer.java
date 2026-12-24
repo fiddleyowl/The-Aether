@@ -48,15 +48,15 @@ public class PlayerGlovesLayer extends RenderLayer<AvatarRenderState, PlayerMode
         int overlay = LivingEntityRenderer.getOverlayCoords(renderState, 0.0F);
         int color = DyedItemColor.getOrDefault(stack, -1);
 
-        collector.order(0).submitModel(model, renderState, poseStack, RenderTypes.armorCutoutNoCull(glovesItem.getGlovesTexture()), packedLight, overlay, color, null, -1, null);
+        collector.order(0).submitModel(model, renderState, poseStack, RenderTypes.armorCutoutNoCull(glovesItem.getGlovesTexture()), packedLight, overlay, color, null, renderState.outlineColor, null);
 
         TextureAtlasSprite trimSprite = AetherClientMixinHooks.getHumanoidArmorTrimSprite(stack, glovesItem);
         if (trimSprite != null) {
-            collector.order(1).submitModel(trimModel, renderState, poseStack, AetherClientMixinHooks.getArmorTrimRenderType(stack), packedLight, overlay, -1, trimSprite, -1, null);
+            collector.order(1).submitModel(trimModel, renderState, poseStack, AetherClientMixinHooks.getArmorTrimRenderType(stack), packedLight, overlay, -1, trimSprite, renderState.outlineColor, null);
         }
 
         if (stack.hasFoil()) {
-            collector.order(trimSprite != null ? 2 : 1).submitModel(model, renderState, poseStack, RenderTypes.armorEntityGlint(), packedLight, overlay, -1, null, -1, null);
+            collector.order(trimSprite != null ? 2 : 1).submitModel(model, renderState, poseStack, RenderTypes.armorEntityGlint(), packedLight, overlay, -1, null, renderState.outlineColor, null);
         }
     }
 }

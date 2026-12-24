@@ -15,7 +15,6 @@ import com.aetherteam.aether.item.EquipmentUtil;
 import com.aetherteam.aether.item.miscellaneous.ParachuteItem;
 import com.aetherteam.aether.network.packet.AetherPlayerSyncPacket;
 import com.aetherteam.aether.network.packet.clientbound.CloudMinionPacket;
-import com.aetherteam.aether.network.packet.clientbound.RemountAerbunnyPacket;
 import com.aetherteam.aether.perk.CustomizationsOptions;
 import com.aetherteam.aether.perk.data.ClientDeveloperGlowPerkData;
 import com.aetherteam.aether.perk.data.ClientHaloPerkData;
@@ -440,7 +439,7 @@ public class AetherPlayerAttachment implements INBTSynchable {
      * Checks whether the capability should stop tracking a mounted Aerbunny.
      */
     private void checkToRemoveAerbunny(Player player) {
-        if (this.getMountedAerbunny() != null && (!this.getMountedAerbunny().isAlive() || !player.isAlive())) {
+        if (this.mountedAerbunny != null && (this.mountedAerbunny.getVehicle() != player || !this.mountedAerbunny.isAlive() || !player.isAlive())) {
             this.setMountedAerbunny(null);
         }
     }
@@ -452,10 +451,10 @@ public class AetherPlayerAttachment implements INBTSynchable {
         if (this.getMountedAerbunny() != null) {
             Aerbunny aerbunny = this.getMountedAerbunny();
             TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, aerbunny.registryAccess());
-            aerbunny.saveAsPassenger(output);
-            CompoundTag nbt = output.buildResult();
-            this.setMountedAerbunnyTag(Optional.of(nbt));
+            if (!aerbunny.saveAsPassenger(output)) return;
             aerbunny.stopRiding();
+            if (aerbunny.isPassenger()) return;
+            this.setMountedAerbunnyTag(Optional.of(output.buildResult()));
             aerbunny.setRemoved(Entity.RemovalReason.UNLOADED_WITH_PLAYER);
         }
     }
@@ -464,18 +463,13 @@ public class AetherPlayerAttachment implements INBTSynchable {
      * Remounts an Aerbunny to the player if there exists stored NBT when joining the world.
      */
     public void remountAerbunny(Player player) {
-            if (this.getMountedAerbunnyTag().isPresent()) {
-                if (!player.level().isClientSide()) {
-                    Aerbunny aerbunny = new Aerbunny(AetherEntityTypes.AERBUNNY.get(), player.level());
-                    aerbunny.load(TagValueInput.create(ProblemReporter.DISCARDING, player.registryAccess(), this.getMountedAerbunnyTag().get()));
-                    player.level().addFreshEntity(aerbunny);
-                    aerbunny.startRiding(player);
-                    this.setMountedAerbunny(aerbunny);
-                if (player instanceof ServerPlayer serverPlayer) {
-                    PacketDistributor.sendToPlayer(serverPlayer, new RemountAerbunnyPacket(player.getId(), aerbunny.getId()));
-                }
-            }
+        if (player.level().isClientSide() || this.mountedAerbunnyTag.isEmpty()) return;
+        Aerbunny aerbunny = new Aerbunny(AetherEntityTypes.AERBUNNY.get(), player.level());
+        aerbunny.load(TagValueInput.create(ProblemReporter.DISCARDING, player.registryAccess(), this.mountedAerbunnyTag.get()));
+        aerbunny.setPos(player.position());
+        if (player.level().addFreshEntity(aerbunny)) {
             this.setMountedAerbunnyTag(Optional.empty());
+            aerbunny.startRiding(player);
         }
     }
 

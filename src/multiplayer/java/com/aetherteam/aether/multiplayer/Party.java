@@ -8,6 +8,9 @@ import com.aetherteam.aether.block.portal.AetherPortalForcer;
 import com.aetherteam.aether.blockentity.TreasureChestBlockEntity;
 import com.aetherteam.aether.data.resources.registries.AetherDimensions;
 import com.aetherteam.aether.entity.AetherBossMob;
+import com.aetherteam.aether.entity.AetherEntityTypes;
+import com.aetherteam.aether.entity.passive.Aerbunny;
+import com.aetherteam.aether.inventory.AetherAccessorySlots;
 import com.aetherteam.aether.entity.monster.dungeon.boss.Slider;
 import com.aetherteam.aether.entity.monster.dungeon.boss.SunSpirit;
 import com.aetherteam.aether.entity.monster.dungeon.boss.ValkyrieQueen;
@@ -43,6 +46,7 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.event.entity.EntityMountEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
@@ -64,6 +68,10 @@ import java.util.UUID;
 public final class Party {
     static final Path ROOT = Path.of(System.getProperty("aether.mp.root"));
     static final String ALICE = "AetherAlice", BOB = "AetherBob";
+    static final boolean CLIENT_CHECKS = Boolean.parseBoolean(System.getenv("AETHER_MP_CLIENT_CHECKS"));
+    private static Aerbunny bunny;
+    private static boolean crouchingAtMount;
+    private static int bunnyWait;
     static final List<String> GRADES = List.of("bronze", "silver", "gold");
     private enum Phase { JOIN, EQUIP, ASCEND, LOCATE, TRACK, FIGHT, PICKUP, OPEN, RETURN, LEAVE, REJOIN, FINISH }
     private static Phase phase = Phase.JOIN;
@@ -148,6 +156,9 @@ public final class Party {
         ServerPlayer a = server.getPlayerList().getPlayerByName(ALICE);
         ServerPlayer b = server.getPlayerList().getPlayerByName(BOB);
         if (a == null || b == null) {
+            if (CLIENT_CHECKS && a == null && b != null && signaled("leave") && !signaled("reconnect")) {
+                signal("reconnect", "");
+            }
             if (phase == Phase.LEAVE && a != null) {
                 signal("reconnect", "");
                 next(Phase.REJOIN);
@@ -158,6 +169,10 @@ public final class Party {
         }
         var players = List.of(a, b);
         var overworld = server.overworld();
+        if (CLIENT_CHECKS) {
+            if (players.stream().allMatch(p -> p.connection.hasClientLoaded())) testAerbunny(server, a, b);
+            return;
+        }
         var level = Objects.requireNonNull(server.getLevel(AetherDimensions.AETHER_LEVEL));
         for (ServerPlayer player : players) {
             if (!player.isAlive() || player.gameMode() != GameType.SURVIVAL || player.getAbilities().invulnerable) {
@@ -315,6 +330,65 @@ public final class Party {
                 signal("complete", "");
                 server.halt(false);
             }
+        }
+    }
+
+    @SubscribeEvent
+    static void mount(EntityMountEvent event) {
+        if (CLIENT_CHECKS && event.isMounting() && event.getEntityMounting() == bunny
+                && event.getEntityBeingMounted() instanceof ServerPlayer owner) {
+            crouchingAtMount = owner.isShiftKeyDown();
+        }
+    }
+
+    private static void testAerbunny(MinecraftServer server, ServerPlayer alice, ServerPlayer bob) {
+        if (bunny == null) {
+            var level = server.overworld();
+            var pos = alice.blockPosition().above(15);
+            for (var block : BlockPos.betweenClosed(pos.offset(-4, -1, -4), pos.offset(4, -1, 4))) {
+                level.setBlockAndUpdate(block, Blocks.STONE.defaultBlockState());
+            }
+            move(alice, pos);
+            move(bob, pos.east(2));
+            var worn = Objects.requireNonNull(AccessoriesCapability.get(alice));
+            worn.getContainer(AetherAccessorySlots.getGlovesSlotType()).getAccessories().setItem(0, AetherItems.IRON_GLOVES.toStack());
+            worn.getContainer(AetherAccessorySlots.getShieldSlotType()).getAccessories().setItem(0, AetherItems.SHIELD_OF_REPULSION.toStack());
+            worn.getContainer(AetherAccessorySlots.getPendantSlotType()).getAccessories().setItem(0, AetherItems.IRON_PENDANT.toStack());
+            bunny = new Aerbunny(AetherEntityTypes.AERBUNNY.get(), level);
+            bunny.setNoAi(true);
+            bunny.setPos(pos.getX() + 0.5, pos.getY(), pos.getZ() + 2.25);
+            if (!level.addFreshEntity(bunny)) throw new AssertionError("Aerbunny spawn failed");
+            signal("bunny", bunny.getUUID().toString());
+        } else if (signaled("clicked") && !signaled("mounted")) {
+            if (++bunnyWait < 12) return;
+            if (!crouchingAtMount) throw new AssertionError("Server did not receive a crouching interaction");
+            Aether.LOGGER.info("[Party] Crouching, server vehicle={}", bunny.getVehicle());
+            signal("mounted", "");
+        } else if (both("-mounted") && !signaled("leave")) {
+            if (bunny.getVehicle() != alice || !alice.hasPassenger(bunny)
+                    || alice.getData(AetherDataAttachments.AETHER_PLAYER).getMountedAerbunny() != bunny) {
+                throw new AssertionError("Missing passenger on server");
+            }
+            signal("leave", "");
+        } else if (signaled("reconnect") && !signaled("restored")) {
+            if (!(server.overworld().getEntity(bunny.getUUID()) instanceof Aerbunny restored)
+                    || restored == bunny || restored.getVehicle() != alice
+                    || alice.getData(AetherDataAttachments.AETHER_PLAYER).getMountedAerbunny() != restored) {
+                throw new AssertionError("Aerbunny did not survive owner reconnect");
+            }
+            bunny = restored;
+            signal("restored", "");
+        } else if (both("-restored") && !signaled("released")) {
+            bunny.stopRiding();
+            signal("released", "");
+        } else if (both("-released")) {
+            if (bunny.isPassenger() || alice.hasPassenger(bunny)
+                    || alice.getData(AetherDataAttachments.AETHER_PLAYER).getMountedAerbunny() != null) {
+                throw new AssertionError("Stale passenger on server");
+            }
+            Aether.LOGGER.info("AETHER_MP_PASS Aerbunny mount and dismount verified");
+            signal("complete", "");
+            server.halt(false);
         }
     }
 

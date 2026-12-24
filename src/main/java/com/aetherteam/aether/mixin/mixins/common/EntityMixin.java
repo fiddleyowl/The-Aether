@@ -2,9 +2,11 @@ package com.aetherteam.aether.mixin.mixins.common;
 
 import com.aetherteam.aether.AetherConfig;
 import com.aetherteam.aether.attachment.AetherDataAttachments;
+import com.aetherteam.aether.entity.passive.Aerbunny;
 import com.aetherteam.aether.event.hooks.EntityHooks;
 import com.aetherteam.aether.item.combat.abilities.armor.PhoenixArmor;
 import com.aetherteam.aether.world.LevelUtil;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -96,6 +98,14 @@ public class EntityMixin {
         if (EntityHooks.lightningHitKeys(entity) || EntityHooks.thunderCrystalHitItems(entity, lightningBolt)) {
             ci.cancel();
         }
+    }
+
+    // Vanilla excludes non-serializable vehicles on the server. We save this passenger
+    // separately on the player's attachment, so only this pair can bypass that check.
+    @ModifyExpressionValue(method = "startRiding(Lnet/minecraft/world/entity/Entity;ZZ)Z",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/EntityType;canSerialize()Z"))
+    private boolean aether$allowAerbunnyOnPlayer(boolean serializable, Entity vehicle) {
+        return serializable || (Object) this instanceof Aerbunny && vehicle instanceof ServerPlayer;
     }
 
     @Inject(method = "startRiding(Lnet/minecraft/world/entity/Entity;ZZ)Z", at = @At("RETURN"))

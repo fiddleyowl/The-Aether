@@ -55,7 +55,7 @@ guiScale:2
     return run
 
 
-def verify(run, first, rate):
+def verify(run, first, rate, client_checks):
     logs = {role: (run / f"{role}.log").read_text(errors="replace") for role in ROLES}
     jar = None
     for role, log in logs.items():
@@ -63,6 +63,15 @@ def verify(run, first, rate):
         if not match or (jar and jar != Path(match[1])) or "AETHER_MP_PASS" not in log:
             raise RuntimeError(f"Missing pass or wrong distribution jar in {role}.log")
         jar = Path(match[1])
+    if client_checks:
+        for image in range(4):
+            if not (run / "screenshots" / f"inventory-{image}.png").is_file():
+                raise RuntimeError(f"Missing inventory capture {image}")
+        for role, log in logs.items():
+            if "Aerbunny mount and dismount verified" not in log:
+                raise RuntimeError(f"Missing Aerbunny verification in {role}.log")
+        print("AETHER_MP_PASS", run, flush=True)
+        return
     ids = re.findall(r"\[Party\] Fighting (\S+) uuid=([0-9a-f-]+)", logs["Server"])
     if [name for name, _ in ids] != ["bronze", "silver", "gold"][first:]:
         raise RuntimeError("Missing fights")
@@ -92,9 +101,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--from-boss", choices=["bronze", "silver", "gold"], default="bronze")
     parser.add_argument("--rate", choices=[20, 40, 60], type=int, default=20)
+    parser.add_argument("--client-checks", action="store_true", help="Test Aerbunny sync and capture inventory screens instead of boss fights")
     args = parser.parse_args()
     first = ["bronze", "silver", "gold"].index(args.from_boss)
     env = dict(os.environ, AETHER_MP_FIRST=str(first), AETHER_MP_RATE=str(args.rate))
+    env["AETHER_MP_CLIENT_CHECKS"] = str(args.client_checks).lower()
     run = prepare()
     processes = {}
 
@@ -126,7 +137,7 @@ def main():
         for role, process in processes.items():
             if process.wait(timeout=60):
                 raise RuntimeError(f"{role} failed")
-        verify(run, first, args.rate)
+        verify(run, first, args.rate, args.client_checks)
     finally:
         for process in processes.values():
             if process.poll() is None:

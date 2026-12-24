@@ -1,11 +1,16 @@
 package com.aetherteam.aether.multiplayer;
 
 import com.aetherteam.aether.Aether;
+import com.aetherteam.aether.attachment.AetherDataAttachments;
 import com.aetherteam.aether.blockentity.TreasureChestBlockEntity;
 import com.aetherteam.aether.client.event.hooks.GuiHooks;
 import com.aetherteam.aether.data.resources.registries.AetherDimensions;
 import com.aetherteam.aether.entity.AetherBossMob;
+import com.aetherteam.aether.entity.passive.Aerbunny;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -19,6 +24,7 @@ import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -39,6 +45,7 @@ public final class PartyClient {
     private static String name;
     private static UUID target;
     private static BlockPos chestPos;
+    private static int checksTick, mountWait, restoreWait, releaseWait;
 
     @SubscribeEvent
     static void tick(ClientTickEvent.Post event) {
@@ -77,6 +84,10 @@ public final class PartyClient {
         name = p.getPlainTextName();
         if (p.gameMode() != GameType.SURVIVAL || !p.isAlive()) throw new AssertionError("Not alive in survival: " + p);
         var partner = level.players().stream().filter(other -> other != p).findFirst().orElse(null);
+        if (CLIENT_CHECKS) {
+            if (partner != null && signaled("bunny")) clientChecks(mc);
+            return;
+        }
         if (!equipped) {
             if (p.getMainHandItem().is(ring(p)) && tick % 10 == 0) mc.gameMode.useItem(p, InteractionHand.MAIN_HAND);
             if (wearing(p) && partner != null && wearing(partner)) {
@@ -113,6 +124,67 @@ public final class PartyClient {
                 verified = true;
                 ack("verified");
             }
+        }
+    }
+
+    private static void clientChecks(Minecraft mc) throws IOException {
+        var owner = mc.level.players().stream().filter(p -> p.getPlainTextName().equals(ALICE)).findFirst().orElseThrow();
+        if (target == null) target = UUID.fromString(Files.readString(ROOT.resolve("bunny")));
+        if (!(mc.level.getEntity(target) instanceof Aerbunny rabbit)) return;
+        if (owner == mc.player) {
+            checksTick++;
+            if (checksTick == 15) KeyMapping.click(mc.options.keyInventory.getKey());
+            if (checksTick >= 16 && checksTick <= 55) {
+                int image = (checksTick - 16) / 10;
+                // Drive only this test client's GUI cursor, never the system pointer.
+                try {
+                    var mouse = mc.mouseHandler;
+                    var x = mouse.getClass().getDeclaredField("xpos");
+                    var y = mouse.getClass().getDeclaredField("ypos");
+                    x.setAccessible(true);
+                    y.setAccessible(true);
+                    x.setDouble(mouse, mc.getWindow().getScreenWidth() * new double[]{0.1, 0.45, 0.82, 0.53}[image]);
+                    y.setDouble(mouse, mc.getWindow().getScreenHeight() * new double[]{0.15, 0.59, 0.78, 0.26}[image]);
+                } catch (ReflectiveOperationException e) {
+                    throw new AssertionError(e);
+                }
+                if (checksTick % 10 == 4) {
+                    if (!(mc.screen instanceof InventoryScreen)) throw new AssertionError("Inventory closed");
+                    Screenshot.grab(ROOT.toFile(), "inventory-" + image + ".png", mc.getMainRenderTarget(), 1, ignored -> {});
+                }
+            }
+            if (checksTick == 56) mc.player.closeContainer();
+            if (checksTick >= 60) mc.options.keyShift.setDown(!signaled("mounted"));
+            if (checksTick == 70) {
+                if (!owner.isShiftKeyDown()) throw new AssertionError("Client did not crouch");
+                mc.gameMode.interact(mc.player, rabbit, new EntityHitResult(rabbit), InteractionHand.MAIN_HAND);
+                signal("clicked", "");
+            }
+            if (!left && signaled("leave")) {
+                left = true;
+                mc.disconnectFromWorld(ClientLevel.DEFAULT_QUIT_MESSAGE);
+                return;
+            }
+        }
+        var tracked = owner.getData(AetherDataAttachments.AETHER_PLAYER).getMountedAerbunny();
+        boolean restored = signaled("restored");
+        if (restored && ++restoreWait == 12 || !restored && signaled("mounted") && ++mountWait == 12) {
+            Aether.LOGGER.info("[Party] {} sees Aerbunny riding {}", name, rabbit.getVehicle());
+            if (rabbit.getVehicle() != owner || !owner.hasPassenger(rabbit) || tracked != rabbit) {
+                throw new AssertionError("Missing Aerbunny on " + name);
+            }
+            ack(restored ? "restored" : "mounted");
+        }
+        if (signaled("released") && !verified && ++releaseWait >= 10) {
+            if (rabbit.isPassenger() || owner.hasPassenger(rabbit) || tracked != null) throw new AssertionError("Stale Aerbunny on " + name);
+            if (releaseWait == 10 && owner == mc.player) {
+                // The boarding cooldown must reject this without leaving a local passenger.
+                mc.gameMode.interact(mc.player, rabbit, new EntityHitResult(rabbit), InteractionHand.MAIN_HAND);
+            }
+            if (releaseWait < 20) return;
+            verified = true;
+            Aether.LOGGER.info("[Party] Aerbunny mount and dismount verified");
+            ack("released");
         }
     }
 

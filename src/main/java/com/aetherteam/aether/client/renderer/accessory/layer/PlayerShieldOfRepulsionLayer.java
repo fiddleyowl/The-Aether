@@ -42,10 +42,10 @@ public class PlayerShieldOfRepulsionLayer extends RenderLayer<AvatarRenderState,
             : (slim ? shieldItem.getShieldOfRepulsionSlimInactiveTexture() : shieldItem.getShieldOfRepulsionInactiveTexture());
         int overlay = LivingEntityRenderer.getOverlayCoords(renderState, 0.0F);
 
-        collector.order(1).submitModel(model, renderState, poseStack, RenderTypes.entityTranslucent(texture), packedLight, overlay, -1, null, -1, null);
+        collector.order(1).submitModel(model, renderState, poseStack, RenderTypes.entityTranslucent(texture), packedLight, overlay, -1, null, renderState.outlineColor, null);
 
         if (stack.hasFoil()) {
-            collector.order(2).submitModel(model, renderState, poseStack, RenderTypes.entityGlint(), packedLight, overlay, -1, null, -1, null);
+            collector.order(2).submitModel(model, renderState, poseStack, RenderTypes.entityGlint(), packedLight, overlay, -1, null, renderState.outlineColor, null);
         }
     }
 }

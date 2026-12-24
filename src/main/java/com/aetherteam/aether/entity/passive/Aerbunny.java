@@ -2,7 +2,6 @@ package com.aetherteam.aether.entity.passive;
 
 import com.aetherteam.aether.AetherTags;
 import com.aetherteam.aether.attachment.AetherDataAttachments;
-import com.aetherteam.aether.attachment.AetherPlayerAttachment;
 import com.aetherteam.aether.client.AetherSoundEvents;
 import com.aetherteam.aether.entity.AetherEntityTypes;
 import com.aetherteam.aether.entity.EntityUtil;
@@ -12,6 +11,7 @@ import com.aetherteam.aether.network.packet.serverbound.AerbunnyPuffPacket;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.protocol.game.ClientboundSetPassengersPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -168,14 +168,15 @@ public class Aerbunny extends AetherAnimal {
      */
     private void handlePlayerInput() {
         if (this.getVehicle() instanceof Player player) {
-            if (player.isSpectator()) {
-                this.stopRiding();
+            if (player.isSpectator() || player.isFallFlying()) {
+                if (!this.level().isClientSide()) this.stopRiding();
+                return;
             }
 
             EntityUtil.copyRotations(this, player);
 
             player.resetFallDistance();
-            if (!player.onGround() && !player.isFallFlying()) {
+            if (!player.onGround()) {
                 AttributeInstance playerGravity = player.getAttribute(Attributes.GRAVITY);
                 if (playerGravity != null) {
                     if (!player.getAbilities().flying && !player.isInLiquid() && playerGravity.getValue() > 0.02) {  // Entity isn't allowed to fall too slowly from gravity.
@@ -183,7 +184,7 @@ public class Aerbunny extends AetherAnimal {
                     }
                 }
 
-                if (this.level().isClientSide()) {
+                if (this.level().isClientSide() && player.isLocalPlayer()) {
                     var data = player.getData(AetherDataAttachments.AETHER_PLAYER);
                     if (player.getDeltaMovement().y() <= 0.0) {
                         if (this.lastPos == null) { // Tracks the last position when the player starts falling.
@@ -198,8 +199,6 @@ public class Aerbunny extends AetherAnimal {
                         }
                     }
                 }
-            } else if (player.isFallFlying()) { // Dismount when wearing Elytra.
-                this.stopRiding();
             }
             if (player instanceof ServerPlayer serverPlayer) { // Prevents the player from being kicked for flying.
                 ServerGamePacketListenerImplAccessor serverGamePacketListenerImplAccessor = (ServerGamePacketListenerImplAccessor) serverPlayer.connection;
@@ -214,7 +213,7 @@ public class Aerbunny extends AetherAnimal {
     @Override
     public void baseTick() {
         super.baseTick();
-        if (this.isAlive() && this.isPassenger() && this.getVehicle() != null && this.getVehicle().isEyeInFluid(FluidTags.WATER)
+        if (!this.level().isClientSide() && this.isAlive() && this.isPassenger() && this.getVehicle() != null && this.getVehicle().isEyeInFluid(FluidTags.WATER)
                 && !this.level().getBlockState(BlockPos.containing(this.getVehicle().getX(), this.getVehicle().getEyeY(), this.getVehicle().getZ())).is(Blocks.BUBBLE_COLUMN)) {
             this.stopRiding();
         }
@@ -247,29 +246,48 @@ public class Aerbunny extends AetherAnimal {
      */
     private InteractionResult ridePlayer(Player player) {
         if (!this.isBaby()) {
+            // The server may reject the mount (for example during the boarding cooldown).
+            if (this.level().isClientSide()) return InteractionResult.SUCCESS;
             if (this.isPassenger()) { // Dismount segment.
                 this.stopRiding();
+                if (this.isPassenger()) return InteractionResult.FAIL;
                 this.setFastFalling(true); // Aerbunny will fall fast when dismounted.
                 Vec3 playerMovement = player.getDeltaMovement();
                 this.setDeltaMovement(playerMovement.x() * 5, playerMovement.y() * 0.5 + 0.5, playerMovement.z() * 5);
             } else if (this.startRiding(player)) { // Mount segment.
-                player.getData(AetherDataAttachments.AETHER_PLAYER).setMountedAerbunny(this);
-                this.level().playSound(player, this, AetherSoundEvents.ENTITY_AERBUNNY_LIFT.get(), SoundSource.NEUTRAL, 1.0F, (this.getRandom().nextFloat() - this.getRandom().nextFloat()) * 0.2F + 1.0F);
+                this.level().playSound(null, this, AetherSoundEvents.ENTITY_AERBUNNY_LIFT.get(), SoundSource.NEUTRAL, 1.0F, (this.getRandom().nextFloat() - this.getRandom().nextFloat()) * 0.2F + 1.0F);
             }
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
     }
 
-    /**
-     * Stop tracking mounted Aerbunny with {@link AetherPlayerAttachment}.
-     */
     @Override
-    public void stopRiding() {
-        if (this.getVehicle() instanceof Player player) {
-            player.getData(AetherDataAttachments.AETHER_PLAYER).setMountedAerbunny(null);
+    public boolean startRiding(Entity vehicle, boolean force, boolean sendEventAndTriggers) {
+        if (!super.startRiding(vehicle, force, sendEventAndTriggers)) return false;
+        if (vehicle instanceof Player player) {
+            player.getData(AetherDataAttachments.AETHER_PLAYER).setMountedAerbunny(this);
+            syncPassengersToOwner(player);
         }
-        super.stopRiding();
+        return true;
+    }
+
+    @Override
+    public void removeVehicle() {
+        Entity vehicle = this.getVehicle();
+        super.removeVehicle();
+        if (vehicle instanceof Player player && this.getVehicle() != vehicle) {
+            var data = player.getData(AetherDataAttachments.AETHER_PLAYER);
+            if (data.getMountedAerbunny() == this) data.setMountedAerbunny(null);
+            syncPassengersToOwner(player);
+        }
+    }
+
+    private static void syncPassengersToOwner(Player player) {
+        // ServerEntity broadcasts to tracking players, which excludes the vehicle player.
+        if (player instanceof ServerPlayer owner && !owner.hasDisconnected()) {
+            owner.connection.send(new ClientboundSetPassengersPacket(owner));
+        }
     }
 
     /**
