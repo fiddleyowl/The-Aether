@@ -81,6 +81,7 @@ public final class AetherClient {
 
         IEventBus gameBus = NeoForge.EVENT_BUS;
         gameBus.addListener(AetherClient::configureScreen);
+        gameBus.addListener(AetherClient::positionAccessoryButton);
         gameBus.addListener(AetherClient::renderScreenOverlay);
         gameBus.addListener(AetherClient::renderBossBar);
         gameBus.addListener(AetherClient::clientTick);
@@ -197,13 +198,16 @@ public final class AetherClient {
         }
     }
 
-    private static void renderScreenOverlay(ScreenEvent.Render.Post event) {
-        Screen screen = event.getScreen();
-        for (var widget : screen.children()) {
+    private static void positionAccessoryButton(ScreenEvent.Render.Background event) {
+        for (var widget : event.getScreen().children()) {
             if (widget instanceof AccessoryButton accessoryButton) {
                 accessoryButton.updateButtonState();
             }
         }
+    }
+
+    private static void renderScreenOverlay(ScreenEvent.Render.Post event) {
+        Screen screen = event.getScreen();
         if (!tipsModLoaded) {
             GuiHooks.drawTrivia(screen, event.getGuiGraphics());
         }

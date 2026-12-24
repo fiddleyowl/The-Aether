@@ -1,0 +1,10 @@
+{
+  "sources": [
+    { "type": "minecraft:single", "resource": "aether:slot/cape" },
+    { "type": "minecraft:single", "resource": "aether:slot/gloves" },
+    { "type": "minecraft:single", "resource": "aether:slot/misc" },
+    { "type": "minecraft:single", "resource": "aether:slot/pendant" },
+    { "type": "minecraft:single", "resource": "aether:slot/ring" },
+    { "type": "minecraft:single", "resource": "aether:slot/shield" }
+  ]
+}

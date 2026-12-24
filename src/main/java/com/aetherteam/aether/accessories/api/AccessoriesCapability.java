@@ -322,8 +322,8 @@ public class AccessoriesCapability {
         if (definition != null) {
             slotType = definition.type();
         } else {
-            String normalized = slotName.replace(':', '.');
-            slotType = new SlotType(slotName, Math.max(1, fallbackSize), "slot." + normalized);
+            String normalized = slotName.replace(':', '.').replace('/', '.');
+            slotType = new SlotType(slotName, Math.max(1, fallbackSize), "accessories.slot." + normalized);
         }
 
         AccessoriesContainer created = new AccessoriesContainer(this, slotType);

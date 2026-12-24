@@ -6,6 +6,7 @@ import com.aetherteam.aether.accessories.api.AccessoriesContainer;
 import com.aetherteam.aether.accessories.api.slot.SlotReference;
 import com.aetherteam.aether.accessories.api.slot.SlotType;
 import com.aetherteam.aether.accessories.impl.AccessoryRuntime;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -15,6 +16,7 @@ public class AccessoriesBasedSlot extends Slot {
     private final AccessoriesContainer container;
     private final SlotType slotType;
     private final int slotIndex;
+    private final Identifier emptyIcon;
 
     public AccessoriesBasedSlot(LivingEntity owner, AccessoriesContainer container, int slotIndex, int x, int y) {
         super(container.getAccessories(), slotIndex, x, y);
@@ -22,6 +24,14 @@ public class AccessoriesBasedSlot extends Slot {
         this.container = container;
         this.slotType = container.slotType();
         this.slotIndex = slotIndex;
+        Identifier id = Identifier.parse(this.slotType.name());
+        String path = id.getPath().replaceFirst("_slot$", "");
+        this.emptyIcon = id.withPath("slot/" + (path.equals("accessory") ? "misc" : path));
+    }
+
+    @Override
+    public Identifier getNoItemIcon() {
+        return this.emptyIcon;
     }
 
     public SlotType slotType() {

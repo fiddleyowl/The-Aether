@@ -121,6 +121,7 @@ public final class AetherSmoke {
             ticks = 0;
             PacketDistributor.sendToServer(new OpenAccessoriesPacket(ItemStack.EMPTY));
         } else if (menuRequested && !checking && mc.player != null && ++ticks >= 20 && mc.player.containerMenu instanceof AetherAccessoriesMenu) {
+            AccessorySmoke.verifyScreen(mc);
             mc.player.closeContainer();
             Aether.LOGGER.info("Accessory menu synchronized");
 

@@ -6,7 +6,6 @@ import com.aetherteam.aether.client.AetherKeys;
 import com.aetherteam.aether.client.gui.screen.perks.AetherCustomizationsScreen;
 import com.aetherteam.aether.client.gui.screen.perks.MoaSkinsScreen;
 import com.aetherteam.aether.inventory.menu.AetherAccessoriesMenu;
-import com.aetherteam.aether.mixin.mixins.client.accessor.ScreenAccessor;
 import com.aetherteam.aether.network.PacketDistributor;
 import com.aetherteam.aether.network.packet.serverbound.ClearItemPacket;
 import com.aetherteam.aether.perk.PerkUtil;
@@ -17,14 +16,11 @@ import com.aetherteam.aether.accessories.client.gui.AccessoriesScreen;
 import com.aetherteam.aether.accessories.client.gui.ToggleButton;
 import com.aetherteam.aether.accessories.networking.AccessoriesNetworking;
 import com.aetherteam.aether.accessories.networking.server.NukeAccessories;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.navigation.ScreenPosition;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
@@ -44,8 +40,8 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 import javax.annotation.Nullable;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * [CODE COPY] - {@link InventoryScreen}.<br><br>
@@ -60,7 +56,7 @@ public class AetherAccessoriesScreen extends AbstractRecipeBookScreen<AetherAcce
     private static final Identifier ACCESSORIES_INVENTORY_CREATIVE = Identifier.fromNamespaceAndPath(Aether.MODID, "textures/gui/inventory/accessories_creative.png");
 
     private static final SimpleContainer DESTROY_ITEM_CONTAINER = new SimpleContainer(1);
-    private final Map<AccessoriesBasedSlot, ToggleButton> cosmeticButtons = new LinkedHashMap<>();
+    private final List<ToggleButton> cosmeticButtons = new ArrayList<>();
     private final RecipeBookComponent<?> recipeBookComponent;
     private boolean widthTooNarrow;
     private boolean isRenderButtonHovered;
@@ -74,7 +70,7 @@ public class AetherAccessoriesScreen extends AbstractRecipeBookScreen<AetherAcce
 
 
     public AetherAccessoriesScreen(AetherAccessoriesMenu accessoriesMenu, Inventory playerInventory, Component title) {
-        this(accessoriesMenu, new CraftingRecipeBookComponent(playerInventory.player.inventoryMenu), playerInventory, title);
+        this(accessoriesMenu, new CraftingRecipeBookComponent(accessoriesMenu), playerInventory, title);
     }
 
     public AetherAccessoriesScreen(AetherAccessoriesMenu accessoriesMenu, RecipeBookComponent<?> recipeBookComponent, Inventory playerInventory, Component title) {
@@ -86,18 +82,12 @@ public class AetherAccessoriesScreen extends AbstractRecipeBookScreen<AetherAcce
     public void init() {
         super.init();
         this.widthTooNarrow = this.width < 379;
-        this.getRecipeBookComponent().init(this.width, this.height, this.minecraft, this.widthTooNarrow);
-        this.updateScreenPosition();
-        this.addWidget(this.getRecipeBookComponent());
-        this.setInitialFocus(this.getRecipeBookComponent());
-
-        if (this.minecraft.player != null && this.getRecipeBookComponent().isVisible()) {
-            this.getRecipeBookComponent().toggleVisibility();
-            this.updateScreenPosition();
+        this.cosmeticButtons.clear();
+        for (var slot : this.menu.slots) {
+            if (slot instanceof AccessoriesBasedSlot accessory) {
+                this.cosmeticButtons.add(this.addWidget(new ToggleButton(accessory)));
+            }
         }
-
-        this.updateRenderButtons();
-
 
         // Create perk-related buttons.
         User user = UserData.Client.getClientUser();
@@ -126,21 +116,6 @@ public class AetherAccessoriesScreen extends AbstractRecipeBookScreen<AetherAcce
     }
 
     /**
-     * [CODE COPY] - {@link RecipeBookComponent#updateScreenPosition(int, int)}.
-     */
-    private void updateScreenPosition() {
-        int i;
-        if (this.getRecipeBookComponent().isVisible() && !this.widthTooNarrow) {
-            int offset = 200 - this.creativeXOffset();
-            i = 177 + (this.width - this.backgroundWidth() - offset) / 2;
-        } else {
-            i = (this.width - this.backgroundWidth()) / 2;
-        }
-        this.leftPos = i;
-        this.updateRenderButtons();
-    }
-
-    /**
      * Creates the button for the {@link MoaSkinsScreen}.
      *
      * @return The {@link ImageButton}.
@@ -166,71 +141,34 @@ public class AetherAccessoriesScreen extends AbstractRecipeBookScreen<AetherAcce
         return customizationButton;
     }
 
-    private void updateRenderButtons() {
-        ScreenAccessor screenAccessor = (ScreenAccessor) this;
-        screenAccessor.aether$getNarratables().removeIf(widget -> widget instanceof ToggleButton);
-        this.children().removeIf(widget -> widget instanceof ToggleButton);
-        this.cosmeticButtons.clear();
-        for (Slot slot : this.menu.slots) {
-            if (slot instanceof AccessoriesBasedSlot accessoriesSlot) {
-                ToggleButton slotButton = ToggleButton.ofSlot(slot.x + this.leftPos + 13, slot.y + this.topPos - 2, 0, accessoriesSlot);
-
-                slotButton.visible = accessoriesSlot.isActive();
-                slotButton.active = accessoriesSlot.isActive();
-
-                this.cosmeticButtons.put(accessoriesSlot, this.addWidget(slotButton));
-            }
-        }
-    }
-
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         this.updatePerkButtonPositions();
-        if (this.getRecipeBookComponent().isVisible() && this.widthTooNarrow) {
-            this.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
-            this.getRecipeBookComponent().extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
-        } else {
-            this.getRecipeBookComponent().extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
-            super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
-            this.getRecipeBookComponent().extractGhostRecipe(guiGraphics, this.isBiggerResultSlot());
+        boolean covered = this.widthTooNarrow && this.recipeBookComponent.isVisible();
+        this.isRenderButtonHovered = false;
+        for (var button : this.cosmeticButtons) {
+            button.updateState(this.leftPos, this.topPos, covered);
+            if (button.isMouseOver(mouseX, mouseY)) this.isRenderButtonHovered = true;
+        }
 
-            for (var cosmeticButton : this.cosmeticButtons.values()) {
-                cosmeticButton.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
-            }
-
-            boolean isButtonHovered = false;
-            for (GuiEventListener widget : this.children()) {
-                if (widget instanceof ToggleButton renderButton) {
-                    if (renderButton.isHovered()) {
-                        isButtonHovered = true;
-                    }
-                }
-            }
-            this.isRenderButtonHovered = isButtonHovered;
-            LocalPlayer clientPlayer = Minecraft.getInstance().player;
-            if (!this.isRenderButtonHovered && clientPlayer != null && clientPlayer.inventoryMenu.getCarried().isEmpty() && this.hoveredSlot != null) {
-                Slot slot = this.hoveredSlot;
-                if (slot instanceof AccessoriesBasedSlot accessorySlot && !slot.hasItem()) {
-                    guiGraphics.setTooltipForNextFrame(this.font, Component.translatable(accessorySlot.slotType().translation()), mouseX, mouseY);
-                }
-            }
-
-            if (this.minecraft.player != null) {
-                if (this.minecraft.player.isCreative() && this.destroyItemSlot == null) {
-                    this.destroyItemSlot = new Slot(DESTROY_ITEM_CONTAINER, 0, 172, 142);
-                    this.getMenu().slots.add(this.destroyItemSlot);
-                } else if (!this.minecraft.player.isCreative() && this.destroyItemSlot != null) {
-                    this.getMenu().slots.remove(this.destroyItemSlot);
-                    this.destroyItemSlot = null;
-                }
-            }
-
-            if (this.destroyItemSlot != null && this.isHovering(this.destroyItemSlot.x, this.destroyItemSlot.y, 16, 16, mouseX, mouseY)) {
-                guiGraphics.setTooltipForNextFrame(this.font, Component.translatable("inventory.binSlot"), mouseX, mouseY);
+        if (this.minecraft.player != null) {
+            if (this.minecraft.player.isCreative() && this.destroyItemSlot == null) {
+                this.destroyItemSlot = new Slot(DESTROY_ITEM_CONTAINER, 0, 172, 142);
+                this.menu.slots.add(this.destroyItemSlot);
+            } else if (!this.minecraft.player.isCreative() && this.destroyItemSlot != null) {
+                this.menu.slots.remove(this.destroyItemSlot);
+                this.destroyItemSlot = null;
             }
         }
-        this.extractTooltip(guiGraphics, mouseX, mouseY);
-        this.getRecipeBookComponent().extractTooltip(guiGraphics, mouseX, mouseY, this.hoveredSlot);
+
+        // The recipe book screen already renders the book, ghost recipes and tooltips.
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+        if (!covered) {
+            graphics.nextStratum();
+            for (var button : this.cosmeticButtons) {
+                button.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+            }
+        }
     }
 
     @Override
@@ -243,9 +181,6 @@ public class AetherAccessoriesScreen extends AbstractRecipeBookScreen<AetherAcce
         }
     }
 
-    /**
-     * @return The {@link Integer} y-offset for the GUI.
-     */
     private int creativeXOffset() {
         return this.minecraft.player != null && this.minecraft.player.isCreative() ? 18 : 0;
     }
@@ -255,15 +190,14 @@ public class AetherAccessoriesScreen extends AbstractRecipeBookScreen<AetherAcce
     }
 
     @Override
-    protected void extractTooltip(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        Minecraft minecraft = this.minecraft;
-        LocalPlayer clientPlayer = minecraft.player;
-        if (clientPlayer != null && clientPlayer.inventoryMenu.getCarried().isEmpty()) {
-            if (!this.isRenderButtonHovered) {
-                if (this.hoveredSlot != null && this.hoveredSlot.hasItem()) {
-                    guiGraphics.setTooltipForNextFrame(this.font, this.hoveredSlot.getItem(), mouseX, mouseY);
-                }
-            }
+    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+        if (this.isRenderButtonHovered || (this.widthTooNarrow && this.recipeBookComponent.isVisible())) return;
+        if (this.hoveredSlot instanceof AccessoriesBasedSlot slot && !slot.hasItem() && this.menu.getCarried().isEmpty()) {
+            graphics.setTooltipForNextFrame(this.font, Component.translatable(slot.slotType().translation()), mouseX, mouseY);
+        } else if (this.destroyItemSlot != null && this.hoveredSlot == this.destroyItemSlot) {
+            graphics.setTooltipForNextFrame(this.font, Component.translatable("inventory.binSlot"), mouseX, mouseY);
+        } else {
+            super.extractTooltip(graphics, mouseX, mouseY);
         }
     }
 
@@ -276,37 +210,18 @@ public class AetherAccessoriesScreen extends AbstractRecipeBookScreen<AetherAcce
 
     @Override
     public boolean keyPressed(KeyEvent event) {
-        if (this.getRecipeBookComponent().isVisible() && this.widthTooNarrow) {
-            this.getRecipeBookComponent().toggleVisibility();
-            this.updateScreenPosition();
+        if (super.keyPressed(event)) return true;
+        if (AetherKeys.OPEN_ACCESSORY_INVENTORY.matches(event)) {
+            LocalPlayer player = this.minecraft.player;
+            if (player != null) player.closeContainer();
             return true;
-        } else if (AetherKeys.OPEN_ACCESSORY_INVENTORY.matches(event)) {
-            LocalPlayer playerEntity = this.minecraft.player;
-            if (playerEntity != null) {
-                playerEntity.closeContainer();
-            }
-            return true;
-        } else {
-            return super.keyPressed(event);
         }
+        return false;
     }
 
     @Override
     protected boolean isHovering(int rectX, int rectY, int rectWidth, int rectHeight, double pointX, double pointY) {
-        if (this.isRenderButtonHovered) {
-            return false;
-        }
-        return (!this.widthTooNarrow || !this.getRecipeBookComponent().isVisible()) && super.isHovering(rectX, rectY, rectWidth, rectHeight, pointX, pointY);
-    }
-
-    @Override
-    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (this.getRecipeBookComponent().mouseClicked(event, doubleClick)) {
-            this.setFocused(this.getRecipeBookComponent());
-            return true;
-        } else {
-            return (!this.widthTooNarrow || !this.getRecipeBookComponent().isVisible()) && super.mouseClicked(event, doubleClick);
-        }
+        return !this.isRenderButtonHovered && super.isHovering(rectX, rectY, rectWidth, rectHeight, pointX, pointY);
     }
 
     /**
