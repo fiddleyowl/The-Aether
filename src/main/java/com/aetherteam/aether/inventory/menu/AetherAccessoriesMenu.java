@@ -1,18 +1,21 @@
 package com.aetherteam.aether.inventory.menu;
 
-import com.aetherteam.aether.inventory.AetherAccessorySlots;
-import com.aetherteam.aether.mixin.mixins.common.accessor.AbstractContainerMenuAccessor;
 import com.aetherteam.aether.accessories.api.menu.AccessoriesSlotGenerator;
+import com.aetherteam.aether.inventory.AetherAccessorySlots;
+import com.aetherteam.aether.mixin.mixins.common.accessor.CraftingMenuAccessor;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.List;
 import java.util.Map;
 
-public class AetherAccessoriesMenu extends InventoryMenu {
+public class AetherAccessoriesMenu extends AbstractCraftingMenu {
     private static final Map<EquipmentSlot, Identifier> TEXTURE_EMPTY_SLOTS = Map.of(
         EquipmentSlot.FEET,
         InventoryMenu.EMPTY_ARMOR_SLOT_BOOTS,
@@ -33,18 +36,10 @@ public class AetherAccessoriesMenu extends InventoryMenu {
     }
 
     public AetherAccessoriesMenu(int containerId, Inventory playerInventory, boolean hasButton) {
-        super(playerInventory, !playerInventory.player.level().isClientSide(), playerInventory.player);
+        // Constructing a second InventoryMenu makes Trinkets rebuild the player's live slots.
+        super(AetherMenuTypes.ACCESSORIES.get(), containerId, 2, 2);
         this.owner = playerInventory.player;
 
-        this.slots.clear();
-
-        AbstractContainerMenuAccessor abstractContainerMenuAccessor = (AbstractContainerMenuAccessor) this;
-        abstractContainerMenuAccessor.aether$setMenuType(AetherMenuTypes.ACCESSORIES.get());
-        abstractContainerMenuAccessor.aether$setContainerId(containerId);
-        abstractContainerMenuAccessor.aether$getRemoteSlots().clear();
-        abstractContainerMenuAccessor.aether$getLastSlots().clear();
-
-        // Reuse InventoryMenu's grid so recipe placement and closing operate on the visible items.
         this.addResultSlot(this.owner, 154, 28);
         this.addCraftingGridSlots(116, 18);
 
@@ -95,6 +90,52 @@ public class AetherAccessoriesMenu extends InventoryMenu {
                 return InventoryMenu.EMPTY_ARMOR_SLOT_SHIELD;
             }
         });
+    }
+
+    @Override
+    public void slotsChanged(Container container) {
+        if (this.owner.level() instanceof ServerLevel level) {
+            CraftingMenuAccessor.callSlotChangedCraftingGrid(this, level, this.owner, this.craftSlots, this.resultSlots, null);
+        }
+    }
+
+    @Override
+    public void removed(Player player) {
+        super.removed(player);
+        this.resultSlots.clearContent();
+        if (!player.level().isClientSide()) {
+            this.clearContainer(player, this.craftSlots);
+        }
+    }
+
+    @Override
+    public boolean stillValid(Player player) {
+        return player == this.owner;
+    }
+
+    @Override
+    public boolean canTakeItemForPickAll(ItemStack carried, Slot target) {
+        return target.container != this.resultSlots && super.canTakeItemForPickAll(carried, target);
+    }
+
+    @Override
+    public Slot getResultSlot() {
+        return this.slots.get(0);
+    }
+
+    @Override
+    public List<Slot> getInputGridSlots() {
+        return this.slots.subList(1, 5);
+    }
+
+    @Override
+    public RecipeBookType getRecipeBookType() {
+        return RecipeBookType.CRAFTING;
+    }
+
+    @Override
+    protected Player owner() {
+        return this.owner;
     }
 
     @Override

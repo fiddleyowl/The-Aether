@@ -31,7 +31,6 @@
     "common.compat.twilight.ZombieWandItemMixin",
     "common.ShovelItemMixin",
     "common.ServerPlayerMixin",
-    "common.accessor.AbstractContainerMenuAccessor",
     "common.accessor.AbstractFurnaceBlockEntityAccessor",
     "common.accessor.BaseSpawnerAccessor",
     "common.accessor.BeeAccessor",

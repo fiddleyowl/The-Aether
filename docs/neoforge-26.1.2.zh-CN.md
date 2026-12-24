@@ -4,7 +4,9 @@
 
 ## 安装
 
-把 `build/libs/aether-26.1.2-1.5.10-port.11-neoforge.jar` 放入 `mods`，移出旧版天境 I。本版自带饰品栏，无需另装 Accessories、owo-lib、Nitrogen、Cumulus 或 Fabric API。其他模组用到的依赖请保留。用萤石搭门框，在框内放水。
+把 `build/libs/aether-26.1.2-1.5.10-port.12-neoforge.jar` 放入 `mods`，移出旧版天境 I。本版自带饰品栏，无需另装 Accessories、owo-lib、Nitrogen、Cumulus 或 Fabric API。其他模组用到的依赖请保留。用萤石搭门框，在框内放水。
+
+port.12 修复打开天境饰品栏后，Trinkets Updated 的悬浮槽变透明、无法点击的问题。更新时请同时替换客户端和服务端的天境 jar。无需重建存档或更换饰品模组。
 
 port.11 补回云朵按钮的提示、八个饰品槽的名称和空槽图标。生存和创造物品栏里，如果其他按钮占用了云朵的位置，云朵会优先让到右下角。饰品右上角的小开关只控制外观，隐藏后仍然装备。展开配方书时开关会随槽位移动。
 
@@ -36,7 +38,9 @@ port.7 改用原版乘客同步来处理天跃兔。联机时请同步更新服�
 
 补充译文来自 ChuijkYahus 等贡献者的[未合并译稿](https://github.com/ChuijkYahus/Minecraft-Mod-Language-Package/blob/5f711f3d476834331beb484da311a6500cf280a9/projects/assets/aether/1.21/aether/lang/zh_cn.json)，仅选取键名和英文原文均匹配的缺项，统一术语并校对措辞。这些条目沿用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)，详见 [jar 内的署名和条目清单](../src/main/resources/META-INF/NOTICE-zh_CN.txt)。
 
-## Curios 和 Artifacts
+## Trinkets Updated、Curios 和 Artifacts
+
+安装 Trinkets Updated 4.0.1+26.1 和 Artifacts 15.1.3 并使用默认布局时，将鼠标从胸甲格移到右侧，可看到项链槽。检查兼容性时，先点云朵打开天境饰品栏，再点云朵返回，验证能在右侧放入和取回十字项链。关掉饰品界面后再按 E 也应正常。
 
 按 E 后，云朵打开天境饰品栏，Curios 的按钮打开它自己的饰品栏。Artifacts 的生命水晶（`artifacts:crystal_heart`）默认戴在 Curios 腰带槽，天境的八个槽都不接收它。卸下时请将水晶移回背包。
 
@@ -90,7 +94,7 @@ python3 tools/aether-migration/test_migration.py -v --fixture build/aether-migra
 | 环境与装备 | 检查史维特遇水溶解和显示比例、凤凰套在熔岩中的垂直移动、树木生成时的天壤保护 |
 | 设备 | 神能炉检查燃料、堵塞输出、附神、命名物品修复和桶转换。冷冻器检查空桶回收、存取与传输回滚。孵化器通过自动化和菜单各孵一只恐鸟，中途保存并恢复 |
 | 材质与模型 | 检查默认物品和方块状态的渲染面、界面图标、宝箱和地牢标记、披风与鞘翅、盔甲和纹饰、拉弓和改名模型、恐鸟皮肤及鞍 |
-| 饰品与存档 | 验证八个空槽的图标和翻译、外观开关、双戒指快捷装备、跨维度同步和存档重载，读回两端传送门、三个已开宝箱及击败太阳神后的昼夜状态 |
+| 饰品与存档 | 验证八个空槽的图标和翻译、外观开关、2×2 合成和关闭时返还材料、双戒指快捷装备、跨维度同步和存档重载，读回两端传送门、三个已开宝箱及击败太阳神后的昼夜状态 |
 | Jade | 四种模式下检查 20 种目标及两种图标来源，再检查仅客户端安装时的拟态箱提示，共 164 组 |
 | JEI | 284 种物品、12 个分类、174 条配方与 7 条燃料记录。验证中英文搜索、布局、数据包重载、工作站、转移预检与配方网络编解码。转移预检不实际发送移动物品的网络包 |
 | 物品迁移 | 17 组离线测试和 821 堆迁移样本解码。另用天境 II alpha.4.2 建档、转换、换装 I、读档、保存并重载，核对 4 堆物品 |

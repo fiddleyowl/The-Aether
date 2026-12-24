@@ -18,6 +18,7 @@ import net.minecraft.data.AtlasIds;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -78,12 +79,36 @@ final class AccessorySmoke {
         }
         ((AccessoriesBasedSlot) rings.getLast()).toggleRender();
         verify(player);
+        verifyCrafting(player, menu);
         var ops = player.registryAccess().createSerializationContext(NbtOps.INSTANCE);
         var attachment = player.getData(AetherDataAttachments.ACCESSORY_INVENTORY);
         var saved = AccessoryInventoryAttachment.CODEC.encodeStart(ops, attachment).getOrThrow();
         player.setData(AetherDataAttachments.ACCESSORY_INVENTORY, AccessoryInventoryAttachment.CODEC.parse(ops, saved).getOrThrow());
         verify(player);
         Aether.LOGGER.info("Verified accessory quick move, two ring slots, visibility and attachment reload");
+    }
+
+    private static void verifyCrafting(ServerPlayer player, AetherAccessoriesMenu menu) {
+        // Trinkets hooks InventoryMenu construction and invalidates the original player's slots.
+        if (InventoryMenu.class.isInstance(menu) || menu.getGridWidth() != 2 || menu.getGridHeight() != 2
+                || menu.getInputGridSlots().size() != 4 || menu.getResultSlot() != menu.getSlot(0)) {
+            throw new AssertionError("Expected an independent 2x2 accessory crafting menu");
+        }
+        var inventory = player.getInventory();
+        var inputs = menu.getInputGridSlots();
+        int planks = inventory.countItem(Items.OAK_PLANKS);
+        int logs = inventory.countItem(Items.OAK_LOG);
+        inputs.getFirst().set(new ItemStack(Items.OAK_LOG));
+        if (!menu.getResultSlot().getItem().is(Items.OAK_PLANKS) || menu.quickMoveStack(player, 0).getCount() != 4
+                || inventory.countItem(Items.OAK_PLANKS) != planks + 4 || inputs.getFirst().hasItem()) {
+            throw new AssertionError("Accessory crafting result or ingredient consumption failed");
+        }
+        inputs.getLast().set(new ItemStack(Items.OAK_LOG));
+        menu.removed(player);
+        if (inputs.getLast().hasItem() || menu.getResultSlot().hasItem() || inventory.countItem(Items.OAK_LOG) != logs + 1) {
+            throw new AssertionError("Closing the accessory menu did not return the remaining ingredient");
+        }
+        Aether.LOGGER.info("Verified independent accessory crafting, quick move and ingredient return");
     }
 
     static void verify(Player player) {
