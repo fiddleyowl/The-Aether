@@ -4,7 +4,9 @@
 
 ## 安装
 
-把 `build/libs/aether-26.1.2-1.5.10-port.8-neoforge.jar` 放入 `mods`，移出旧版天境 I。本版自带饰品栏，无需另装 Accessories、owo-lib、Nitrogen、Cumulus 或 Fabric API。其他模组用到的依赖请保留。用萤石搭门框，在框内放水。
+把 `build/libs/aether-26.1.2-1.5.10-port.9-neoforge.jar` 放入 `mods`，移出旧版天境 I。本版自带饰品栏，无需另装 Accessories、owo-lib、Nitrogen、Cumulus 或 Fabric API。其他模组用到的依赖请保留。用萤石搭门框，在框内放水。
+
+port.9 修复天境进度页的紫黑棋盘格，恢复雕纹石背景。联机时请同时更新服务端和客户端，进度背景由服务端下发。已有进度无需重置。
 
 port.8 修复史维特抓住玩家后被击杀会分裂的问题。天蓝和金黄史维特均为 12 点生命值，死亡后不应生成子体。普通史莱姆和岩浆怪的分裂规则不变。旧存档中已生成的个体会保留。联机时服务端和客户端都要更新。
 

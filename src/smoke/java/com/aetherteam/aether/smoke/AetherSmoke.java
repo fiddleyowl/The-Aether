@@ -166,10 +166,23 @@ public final class AetherSmoke {
             });
         } else if (done && mc.level != null && mc.level.dimension() == Level.OVERWORLD && ++ticks > 100) {
             AccessorySmoke.verify(mc.player);
+            verifyAdvancementBackground(mc);
             reopening = true;
             ticks = 0;
             mc.disconnectFromWorld(ClientLevel.DEFAULT_QUIT_MESSAGE);
         }
+    }
+
+    private static void verifyAdvancementBackground(Minecraft mc) {
+        var advancements = Objects.requireNonNull(mc.getConnection()).getAdvancements();
+        var root = Objects.requireNonNull(advancements.get(Identifier.fromNamespaceAndPath(Aether.MODID, "the_aether")),
+                "Missing Aether advancement tab after entering the dimension");
+        // Resolve the client asset exactly as AdvancementTab does, including the texture prefix and suffix.
+        var texture = root.value().display().orElseThrow().getBackground().orElseThrow().texturePath();
+        if (mc.getResourceManager().getResource(texture).isEmpty()) {
+            throw new AssertionError("Missing Aether advancement background " + texture);
+        }
+        Aether.LOGGER.info("Verified Aether advancement background {}", texture);
     }
 
     private void verifyReopenedWorld(Minecraft mc) {
