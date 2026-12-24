@@ -15,6 +15,7 @@ public class AetherMigration {
 
             Close the world and back it up first. Scan never writes to the world.
             Copy creates a new world without the Aether II dimension or its contents.
+            AE2 item cell contents and partition filters are processed automatically.
               --substitute  Allow approximate item replacements.
               --souvenirs   Archive remaining unmatched stacks as named paper.
             Redirect stdout to a TSV file for the report. Status messages go to stderr.
@@ -33,12 +34,17 @@ public class AetherMigration {
             ".*_(pickaxe|axe|hoe|sword|shovel|boots|leggings|chestplate|helmet|gloves|pendant|parachute)|minecraft:(shield|shears)");
     private static final Pattern ENTITY_LIST = Pattern.compile(".*/(block_entities|Entities|entities|Passengers)\\[\\d+\\]");
     private static final Set<String> STACK_FIELDS = Set.of("id", "count", "components", "Slot");
+    private static final String CELL_INV = "ae2:storage_cell_inv";
+    private static final String CELL_CONFIG = "ae2:storage_cell_config_inv";
+    private static final Set<String> CELL_FIELDS = Set.of("#t", "#", "id", "components");
     private static final String ARCHIVE = "aether_ii_archive";
 
     record Rule(String name, String kind, String target) {}
+    private enum Source { STACK, CELL, FILTER }
     private final Map<String, Rule> rules = new HashMap<>();
     private final boolean substitute, souvenirs;
     private int mapped, archived, blocked, warnings, obsolete;
+    private int cellEntries, mergedEntries, filters;
     private String location;
 
     AetherMigration(boolean substitute, boolean souvenirs) throws IOException {
@@ -140,6 +146,10 @@ public class AetherMigration {
                 }
                 System.err.printf(Locale.ROOT, "Mapped stacks: %d, souvenir stacks: %d, blockers: %d, warnings: %d%n",
                         mapped, archived, blocked, warnings);
+                if (cellEntries != 0 || filters != 0) {
+                    System.err.printf(Locale.ROOT, "AE2 entries included above: %d, merged entries: %d, partition filters updated: %d%n",
+                            cellEntries, mergedEntries, filters);
+                }
                 if (obsolete > 0) {
                     System.err.printf(Locale.ROOT, "Obsolete Aether II records to remove from the copy: %d (attachments, attributes, effects or recipes).%n", obsolete);
                 }
@@ -210,13 +220,13 @@ public class AetherMigration {
         if (name.toString().endsWith(".mca")) {
             Anvil.visit(source, copy, (root, chunk) -> {
                 location = name + chunk;
-                int before = mapped + archived;
+                int before = mapped + archived + filters;
                 walkChunk(root);
                 int previous = obsolete;
                 if (name.getParent().endsWith("entities")) {
                     root.get("Entities").elements().forEach(this::cleanEntity);
                 }
-                return before != mapped + archived || previous != obsolete;
+                return before != mapped + archived + filters || previous != obsolete;
             });
             return;
         }
@@ -229,7 +239,7 @@ public class AetherMigration {
             changed = dimensions.fields().remove(DIMENSION) != null;
             if (changed) report("Dimension", DIMENSION, 0, "Remove from the copy's world generation settings", "");
         } else {
-            int before = mapped + archived;
+            int before = mapped + archived + filters;
             var player = name.equals(Path.of("level.dat")) ? nbt.root().get("Data").get("Player") : nbt.root();
             if (player.get("Dimension").str().startsWith(OLD) || referencesOld(player.get("respawn"))) {
                 stop(DIMENSION, 0, "Player or respawn point is still in Aether II. Return to the Overworld and reset the respawn point.", "");
@@ -244,7 +254,7 @@ public class AetherMigration {
             for (String key : List.of("recipes", "toBeDisplayed")) {
                 removeOldEntries(player.get("recipeBook").get(key), true);
             }
-            changed = before != mapped + archived || previous != obsolete;
+            changed = before != mapped + archived + filters || previous != obsolete;
         }
         if (!changed) return;
         if (copy == null) nbt.validateOutput();
@@ -308,7 +318,7 @@ public class AetherMigration {
             if (retiring) {
                 stop(id, node.get("count").number(1), "Move this item from the Aether II container, mob or accessory slot to a vanilla chest.", path);
             } else {
-                stack(node, id, path);
+                stack(node, id, path, Source.STACK, node.get("count").number(1));
             }
             return;
         }
@@ -333,13 +343,83 @@ public class AetherMigration {
         }
     }
 
-    private void stack(Nbt.Tag stack, String id, String path) {
-        int count = stack.get("count").number(1);
+    private record CellKey(String id, Map<String, Nbt.Tag> components) {
+        static CellKey of(Nbt.Tag entry) {
+            String id = entry.get("id").str();
+            var patch = entry.get("components").fields();
+            // Scaling damage can turn a small value into the target's default of zero.
+            if (DAMAGEABLE.matcher(id).matches() && patch.containsKey("minecraft:damage")
+                    && patch.get("minecraft:damage").equals(Nbt.Tag.integer(0))) {
+                patch = new HashMap<>(patch);
+                patch.remove("minecraft:damage");
+            }
+            return new CellKey(id, patch);
+        }
+    }
+
+    // AE2 26.1 GenericStack stores a single item key with a separate long quantity (#).
+    // Its nullable partition list uses the same format, but the slots must never be compacted.
+    private void migrateCell(String cellId, Nbt.Tag inventory, String path, boolean filter) {
+        if (inventory.type() != 9 || ((Nbt.Sequence) inventory.value()).type() != 10) {
+            stop(cellId, 0, "Unsupported AE2 cell inventory format.", path);
+            return;
+        }
+        Map<CellKey, Nbt.Tag> byKey = new HashMap<>();
+        long total = 0;
+        int index = 0;
+        var iterator = inventory.elements().listIterator();
+        while (iterator.hasNext()) {
+            var entry = iterator.next();
+            String slot = path + "[" + index++ + "]";
+            if (filter && entry.fields().isEmpty()) continue;
+            if (!entry.get("#t").str().equals("ae2:i")) {
+                if (referencesOld(entry)) stop(cellId, 0, "Unsupported AE2 key type referencing Aether II.", slot);
+                continue;
+            }
+            String id = entry.get("id").str();
+            var components = entry.get("components");
+            if (id.isEmpty() || !CELL_FIELDS.containsAll(entry.fields().keySet()) || entry.get("#").type() != 4
+                    || components.type() != 0 && components.type() != 10) {
+                stop(cellId, 0, "Invalid AE2 item key or quantity.", slot);
+                continue;
+            }
+            long amount = (long) entry.get("#").value();
+            if (amount < 0 || !filter && (amount == 0 || amount > Long.MAX_VALUE - total)) {
+                stop(id, amount, "Invalid or overflowing AE2 item quantity.", slot);
+                return;
+            }
+            if (referencesOld(entry)) {
+                // Keep AE2 metadata outside the ItemStack and any souvenir's archived data.
+                var item = Nbt.Tag.compound();
+                item.fields().put("id", entry.get("id"));
+                item.fields().put("count", Nbt.Tag.integer(1));
+                if (components.type() != 0) item.fields().put("components", components);
+                int before = blocked;
+                stack(item, id, slot, filter ? Source.FILTER : Source.CELL, filter ? 0 : amount);
+                if (blocked != before) continue;
+                entry.fields().put("id", item.get("id"));
+                if (item.get("components").type() != 0) entry.fields().put("components", item.get("components"));
+            }
+            if (filter) continue;
+            total += amount;
+            // BasicCellInventory loads keys with put(), so duplicate keys would overwrite one another.
+            // Include existing vanilla items even when they precede the item being migrated.
+            var first = byKey.putIfAbsent(CellKey.of(entry), entry);
+            if (first != null) {
+                long sum = Math.addExact((long) first.get("#").value(), amount);
+                first.fields().put("#", Nbt.Tag.longTag(sum));
+                iterator.remove();
+                mergedEntries++;
+            }
+        }
+    }
+
+    private void stack(Nbt.Tag stack, String id, String path, Source source, long count) {
         boolean old = id.startsWith(OLD);
         var components = stack.get("components");
         if (!old && components.fields().isEmpty()) return;
         Rule rule = rules.getOrDefault(id, new Rule(id, "Unknown", "-"));
-        if (old && (count <= 0 || count > 64 || components.type() != 0 && components.type() != 10
+        if (old && (source == Source.STACK && (count <= 0 || count > 64) || components.type() != 0 && components.type() != 10
                 || stack.get("count").type() != 0 && stack.get("count").type() != 3)) {
             stop(id, count, "Invalid stack count or component format.", path);
             return;
@@ -358,8 +438,7 @@ public class AetherMigration {
             paper.fields().put("minecraft:custom_name", Nbt.Tag.text("Aether II - " + rule.name));
             stack.fields().put("id", Nbt.Tag.text("minecraft:paper"));
             stack.fields().put("components", paper);
-            archived++;
-            report("Souvenir", id, count, "minecraft:paper (item and contents archived)", path);
+            converted(source, true, "Souvenir", id, count, "minecraft:paper (item and contents archived)", path);
             return;
         }
         String target = rule.target;
@@ -370,7 +449,7 @@ public class AetherMigration {
                 default -> "aether:blue_moa_egg";
             };
         }
-        if (old && !validStackSize(id, target, count, components, path)) return;
+        if (old && !validStackSize(id, target, count, source, components, path)) return;
         int before = blocked;
         var removed = Nbt.Tag.compound();
         for (String key : List.copyOf(components.fields().keySet())) {
@@ -381,7 +460,13 @@ public class AetherMigration {
             }
             Nbt.Tag component = components.get(key);
             int previous = blocked;
-            walk(component, path + "/components/" + key, false);
+            String componentPath = path + "/components/" + key;
+            if (key.equals(CELL_INV) || key.equals(CELL_CONFIG)) {
+                if (!referencesOld(component)) continue;
+                migrateCell(id, component, componentPath, key.equals(CELL_CONFIG));
+            } else {
+                walk(component, componentPath, false);
+            }
             if (previous == blocked && referencesOld(component, key)) {
                 stop(id, count, "Remove or separate this component that still references Aether II: " + key, path);
             }
@@ -401,12 +486,23 @@ public class AetherMigration {
             stack.fields().put("id", Nbt.Tag.text(target));
             adjustDamage(id, components);
         }
-        mapped++;
         String note = removed.fields().isEmpty() ? "" : " (archived components: " + removed.fields().keySet() + ")";
-        report(old ? rule.kind : "Components", id, count, (old ? target : id) + note, path);
+        converted(source, false, old ? rule.kind : "Components", id, count, (old ? target : id) + note, path);
     }
 
-    private boolean validStackSize(String id, String target, int count, Nbt.Tag patch, String path) {
+    private void converted(Source source, boolean souvenir, String action, String id, long count, String detail, String path) {
+        if (source == Source.FILTER) {
+            filters++;
+            report("Filter", id, 0, detail, path);
+            return;
+        }
+        if (source == Source.CELL) cellEntries++;
+        if (souvenir) archived++;
+        else mapped++;
+        report(action, id, count, detail, path);
+    }
+
+    private boolean validStackSize(String id, String target, long count, Source source, Nbt.Tag patch, String path) {
         int limit = maxStack(target);
         var override = patch.get("minecraft:max_stack_size");
         boolean removed = patch.fields().containsKey("!minecraft:max_stack_size");
@@ -420,7 +516,7 @@ public class AetherMigration {
             return false;
         }
         limit = Math.min(limit, effective);
-        if (count > limit) {
+        if (source == Source.STACK && count > limit) {
             stop(id, count, "Split into stacks of at most " + limit + " before converting to " + target, path);
             return false;
         }
@@ -480,12 +576,12 @@ public class AetherMigration {
         return false;
     }
 
-    private void stop(String id, int count, String reason, String path) {
+    private void stop(String id, long count, String reason, String path) {
         ++blocked;
         report("Blocked", id, count, reason, path);
     }
 
-    private void report(String kind, String id, int count, String detail, String path) {
+    private void report(String kind, String id, long count, String detail, String path) {
         String name = rules.containsKey(id) ? rules.get(id).name : "";
         System.out.println(String.join("\t", kind, printable(id), printable(name), String.valueOf(count),
                 printable(detail), printable(location + path)));

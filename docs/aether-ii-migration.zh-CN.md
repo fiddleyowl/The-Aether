@@ -19,6 +19,16 @@
 
 **无需预先烧物品。** 先扫描，查报告中实际拥有的物品。无对应或未启用的近似物品可选转为纪念纸，也可先放在原世界的天境 II 维度中，仅从副本舍弃。仍想清理时，按扫描报告的具体位置和 ID 操作。
 
+## AE2 物品存储单元
+
+**可以把单元留在主世界的 ME 驱动器里。** 关服后使用下方相同的 `scan` 和 `copy` 命令，工具会自动处理单元库存和分区过滤器。放在即将移除的天境 II 维度中的驱动器仍须先搬回主世界。迁移后保留 AE2 及其依赖。
+
+- `.../inv/item7/components/ae2:storage_cell_inv[2]` 表示驱动器中 `item7` 单元的第 3 条库存记录。`Count` 是该条目的实际数量，可以超过 64。无需拆堆。迁移后物品 ID 和组件相同的条目会合并数量，同一物品的不同自定义名称单独保留。
+- `Filter` 行表示分区过滤器，报告数量为 0，保留原槽位。过滤条件与库存使用相同的迁移选项。`--souvenirs` 生成的纸保留单元里的总数量，原物品数据存入纸的自定义数据。
+- 先检查 `Blocked` 行。遇到无对应物品时，可用 `--souvenirs` 封存。无法识别的单元格式、仍引用旧物品的非物品类型、无效数量或溢出仍会阻止生成副本。此功能仅处理可识别的 AE2 物品条目，不迁移样板配方或流体。
+
+使用 NeoForge 26.1.2.128 和 [AE2 26.1.16-beta](https://modrinth.com/mod/ae2/version/7Si4j5q4) 测试了 ME 驱动器里的两块 4K 单元。换装天境 I 后读档，核对了 19,736 件库存（含 796 张纪念纸）、同类合并、不同名称、批量取放和分区过滤。格式依据 AE2 的 [GenericStack](https://github.com/AppliedEnergistics/Applied-Energistics-2/blob/4ea851c222e180dbd2ab30f47bf9c329a8813bd8/src/main/java/appeng/api/stacks/GenericStack.java) 及 [BasicCellInventory](https://github.com/AppliedEnergistics/Applied-Energistics-2/blob/4ea851c222e180dbd2ab30f47bf9c329a8813bd8/src/main/java/appeng/me/cells/BasicCellInventory.java)。
+
 ## 操作步骤
 
 1. 在仍装有 II 的环境中，把所有玩家和重生点移回主世界，卸下 II 饰品，取出 II 箱子、木桶、置物架、设备、坐骑、同伴及特殊收纳物内的东西，放进原版箱子。拆掉传送门和想保留的 II 建筑方块。下线玩家也要处理。完全退出游戏或关服。
@@ -40,7 +50,7 @@ java -jar build/tools/aether-migration-26.1.2.jar copy "C:/Minecraft/saves/My Wo
 
 - `--substitute` 允许清单列出的近似替代。去掉它即可拒绝这些替代。
 - `--souvenirs` 将其余无法转换的物品变成等数量的原版纸，新生成的纸使用英文名，如 `Aether II - Arkenium Plate`。每堆原始物品数据放在 `minecraft:custom_data.aether_ii_archive` 下。纸可被合成消耗，**不能使用原功能，也没有自动还原功能**。特殊容器和同伴物品的内容一并封存，请先取出。
-- 不带任何参数时只做同名和对应转换。遇到未匹配的物品、无法安全处理的组件、过大的堆叠或未清空的 II 容器时，回到 II 环境处理报告所列问题。工具不会自动拆堆。每堆最多 64 个，若目标物品的默认上限或保留组件的上限更低，按较低值拆分。旧维度内的物品不会扫描或迁移。
+- 不带任何参数时只做同名和对应转换。遇到未匹配的物品、无法安全处理的组件、过大的堆叠或未清空的 II 容器时，回到 II 环境处理报告所列问题。工具不会自动拆堆。普通物品堆最多 64 个，若目标物品的默认上限或保留组件的上限更低，按较低值拆分。AE2 单元中的库存总数不受这个限制。旧维度内的物品不会扫描或迁移。
 - 若提示 LZ4，使用 Minecraft 本地的 `lz4-java-1.10.1.jar`。Windows Git Bash 下将 `java -jar build/tools/aether-migration-26.1.2.jar` 替换成 `java -cp "build/tools/aether-migration-26.1.2.jar;C:/path/to/lz4-java-1.10.1.jar" AetherMigration`，macOS 和 Linux 使用 `:` 分隔两个 jar 的路径。默认压缩的存档不需要它。
 
 4. 输出路径须为原存档之外尚不存在的目录，父目录要存在。成功时副本已跳过 `dimensions/aether_ii/aether_holy_isles`。若 `data/minecraft/world_gen_settings.dat` 的维度表中存在 `aether_ii:aether_holy_isles`，仅移除这一项。无需手删维度。可以对副本再执行 `scan`，确认没有待转换的物品堆。

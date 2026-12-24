@@ -15,6 +15,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OLD = "aether_ii:"
 DIM = OLD + "aether_holy_isles"
+CELL = "ae2:item_storage_cell_4k"
+CELL_INV = "ae2:storage_cell_inv"
+CELL_CONFIG = "ae2:storage_cell_config_inv"
 fixture = None
 
 
@@ -50,6 +53,12 @@ def stack(item_id, count=1, *, slot=None, components=b""):
     if components:
         fields += compound("components", components)
     return fields
+
+
+def ae_key(item_id, amount, components=b"", key_type="ae2:i"):
+    # AE2 26.1 GenericStack in an ME Drive. The quantity is independent of the item key.
+    data = string("#t", key_type) + tag(4, "#", struct.pack(">q", amount)) + string("id", item_id)
+    return data + (compound("components", components) if components else b"")
 
 
 def dat(path, payload):
@@ -412,6 +421,104 @@ class MigrationTest(unittest.TestCase):
         self.assertIn("NBT nesting exceeds", self.cli("scan", self.world, "--souvenirs", success=False))
         self.assertIn("NBT nesting exceeds", self.cli("copy", self.world, self.new, "--souvenirs", success=False))
         self.assertFalse(self.new.exists())
+
+    def test_ae2_drive_bulk_quantities_and_key_collisions(self):
+        def drive(*keys):
+            cell = stack(CELL, components=contents(CELL_INV, *keys))
+            position = b"".join(tag(3, k, integer(v)) for k, v in zip("xyz", (12, 113, -1413)))
+            return contents("block_entities", string("id", "ae2:drive") + position +
+                            compound("inv", compound("item7", cell)))
+
+        named = string("minecraft:custom_name", "My wool")
+        old = drive(ae_key("minecraft:white_wool", 567), ae_key(OLD + "cloudwool", 347),
+                    ae_key(OLD + "white_cloudwool", 1024), ae_key(OLD + "cloudwool", 109, named),
+                    ae_key(OLD + "holystone", 15123), ae_key(OLD + "skyroot_pickaxe", 126),
+                    ae_key("minecraft:diamond", 101))
+        region(self.world / self.region, [(2, old)])
+        blocked = self.cli("copy", self.world, self.new, success=False)
+        self.assertIn("Blocked\taether_ii:cloudwool\tCloudwool\t347", blocked)
+        self.assertIn("(12,113,-1413)/inv/item7/components/ae2:storage_cell_inv[1]", blocked)
+        self.assertFalse(self.new.exists())
+        preview = self.cli("scan", self.world, "--substitute")
+        report = self.cli("copy", self.world, self.new, "--substitute")
+        self.assertTrue(report.startswith(preview))
+        self.assertIn("merged entries: 2", report)
+        self.assertIn("Holystone\t15123\taether:holystone", report)
+        expected = drive(ae_key("minecraft:white_wool", 1938), ae_key("minecraft:white_wool", 109, named),
+                         ae_key("aether:holystone", 15123), ae_key("aether:skyroot_pickaxe", 126),
+                         ae_key("minecraft:diamond", 101))
+        self.assertEqual(read_chunk(self.new / self.region, 0), compound("", expected))
+        self.assertIn("Mapped stacks: 0, souvenir stacks: 0, blockers: 0", self.cli("scan", self.new))
+
+    def test_ae2_filter_only_keeps_slot_positions(self):
+        config = contents(CELL_CONFIG, b"", ae_key(OLD + "coarse_aether_dirt", 0),
+                          b"", ae_key(OLD + "aether_dirt", 0), b"")
+        dat(self.world / self.player, contents("Inventory", stack(CELL, components=config)))
+        report = self.cli("copy", self.world, self.new, "--substitute")
+        self.assertIn("Filter\taether_ii:coarse_aether_dirt\tCoarse Aether Dirt\t0\t", report)
+        self.assertIn("Mapped stacks: 0, souvenir stacks: 0, blockers: 0", report)
+        self.assertIn("partition filters updated: 2", report)
+        expected = ae_key("aether:aether_dirt", 0)
+        actual = gzip.decompress((self.new / self.player).read_bytes())
+        self.assertIn(contents(CELL_CONFIG, b"", expected, b"", expected, b""), actual)
+
+    def test_ae2_souvenirs_filter_and_contents_match(self):
+        custom = string("minecraft:custom_name", "Old plate")
+        key = OLD + "arkenium_plate"
+        entries = contents(CELL_INV, ae_key(key, 796, custom)) + contents(CELL_CONFIG, b"", ae_key(key, 1, custom))
+        dat(self.world / self.player, contents("EnderItems", stack(CELL, components=entries)))
+        self.assertIn("blockers: 2", self.cli("scan", self.world, "--substitute", success=False))
+        report = self.cli("copy", self.world, self.new, "--souvenirs")
+        self.assertIn("Souvenir\taether_ii:arkenium_plate\tArkenium Plate\t796\t", report)
+        self.assertIn("souvenir stacks: 1", report)
+        paper = (compound("minecraft:custom_data", compound("aether_ii_archive", stack(key, components=custom)))
+                 + string("minecraft:custom_name", "Aether II - Arkenium Plate"))
+        actual = gzip.decompress((self.new / self.player).read_bytes())
+        self.assertIn(contents(CELL_INV, ae_key("minecraft:paper", 796, paper)), actual)
+        self.assertIn(contents(CELL_CONFIG, b"", ae_key("minecraft:paper", 1, paper)), actual)
+        self.assertIn("Mapped stacks: 0, souvenir stacks: 0, blockers: 0", self.cli("scan", self.new))
+
+    def test_ae2_long_quantities_component_identity_and_nested_stacks(self):
+        marker = compound("minecraft:custom_data", tag(11, "data", integer(1) + integer(7)))
+        other = compound("minecraft:custom_data", tag(11, "data", integer(1) + integer(8)))
+        big = 2**32 + 37
+        bundle = contents("minecraft:bundle_contents", stack(OLD + "blueberry", 12))
+        entries = contents(CELL_INV, ae_key(OLD + "beast_pelt", big, marker),
+                           ae_key("minecraft:leather", 10, marker), ae_key("minecraft:leather", 30, other),
+                           ae_key("minecraft:bundle", 4, bundle))
+        dat(self.world / self.player, contents("Inventory", stack(CELL, components=entries)))
+        report = self.cli("copy", self.world, self.new, "--substitute")
+        self.assertIn(f"\t{big}\tminecraft:leather", report)
+        actual = gzip.decompress((self.new / self.player).read_bytes())
+        self.assertIn(contents(CELL_INV, ae_key("minecraft:leather", big + 10, marker),
+                               ae_key("minecraft:leather", 30, other),
+                               ae_key("minecraft:bundle", 4, bundle.replace(text(OLD + "blueberry"),
+                                                                            text("aether:blue_berry")))), actual)
+
+    def test_ae2_damage_scaling_combines_only_identical_shields(self):
+        entries = contents(CELL_INV, ae_key("minecraft:shield", 40),
+                           ae_key(OLD + "gravitite_shield", 50, tag(3, "minecraft:damage", integer(1))),
+                           ae_key(OLD + "arkenium_shield", 20, tag(3, "minecraft:damage", integer(100))))
+        dat(self.world / self.player, contents("Inventory", stack(CELL, components=entries)))
+        self.assertIn("merged entries: 1", self.cli("copy", self.world, self.new, "--substitute"))
+        actual = gzip.decompress((self.new / self.player).read_bytes())
+        self.assertIn(contents(CELL_INV, ae_key("minecraft:shield", 90),
+                               ae_key("minecraft:shield", 20, tag(3, "minecraft:damage", integer(21)))), actual)
+
+    def test_ae2_invalid_keys_and_quantity_overflow_fail_closed(self):
+        key = OLD + "holystone"
+        for entries in (contents(CELL_INV, ae_key(key, 0)), contents(CELL_INV, ae_key(key, -5)),
+                        contents(CELL_INV, ae_key(key, 1, key_type="ae2:f")),
+                        contents(CELL_INV, ae_key(key, 1) + string("future", "unknown")),
+                        contents(CELL_INV, string("id", key) + string("#t", "ae2:i")),
+                        contents(CELL_INV, ae_key(OLD + "beast_pelt", 2**63 - 1), ae_key("minecraft:leather", 1)),
+                        compound(CELL_INV, stack(key))):
+            with self.subTest(entries=entries):
+                dat(self.world / self.player, contents("Inventory", stack(CELL, components=entries)))
+                result = self.cli("copy", self.world, self.new, "--substitute", "--souvenirs", success=False)
+                self.assertIn("Blocked\t", result)
+                self.assertIn(CELL_INV, result)
+                self.assertFalse(self.new.exists())
 
     def test_mapping_targets(self):
         with (ROOT / "docs/aether-ii-items.tsv").open(encoding="ascii") as table:

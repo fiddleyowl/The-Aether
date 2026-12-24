@@ -10,6 +10,16 @@ record Nbt(String name, Tag root) {
         static Tag compound() { return new Tag(10, new LinkedHashMap<String, Tag>()); }
         static Tag text(String value) { return new Tag(8, value); }
         static Tag integer(int value) { return new Tag(3, value); }
+        static Tag longTag(long value) { return new Tag(4, value); }
+
+        // Array payloads are stored as raw bytes. AE2 keys compare their contents, not array identity.
+        @Override public boolean equals(Object other) {
+            return other instanceof Tag tag && type == tag.type && Objects.deepEquals(value, tag.value);
+        }
+
+        @Override public int hashCode() {
+            return 31 * type + (value instanceof byte[] bytes ? Arrays.hashCode(bytes) : Objects.hashCode(value));
+        }
 
         @SuppressWarnings("unchecked")
         Map<String, Tag> fields() {
