@@ -5,7 +5,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.EquipmentClientInfo;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.data.AtlasIds;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.equipment.trim.ArmorTrim;
 
@@ -20,8 +22,8 @@ public final class AetherClientMixinHooks {
         }
         return Minecraft.getInstance()
             .getAtlasManager()
-            .getAtlasOrThrow(Sheets.ARMOR_TRIMS_SHEET)
-            .getSprite(trim.layerAssetId("humanoid", glovesItem.getMaterial().assetId()));
+            .getAtlasOrThrow(AtlasIds.ARMOR_TRIMS)
+            .getSprite(trim.layerAssetId(EquipmentClientInfo.LayerType.HUMANOID.trimAssetPrefix(), glovesItem.getMaterial().assetId()));
     }
 
     public static RenderType getArmorTrimRenderType(ItemStack stack) {

@@ -60,7 +60,7 @@ java -jar build/tools/aether-migration-26.1.2.jar copy "C:/Minecraft/saves/My Wo
 - 若提示 LZ4，使用 Minecraft 本地的 `lz4-java-1.10.1.jar`。Windows Git Bash 下将 `java -jar build/tools/aether-migration-26.1.2.jar` 替换成 `java -cp "build/tools/aether-migration-26.1.2.jar;C:/path/to/lz4-java-1.10.1.jar" AetherMigration`，macOS 和 Linux 使用 `:` 分隔两个 jar 的路径。默认压缩的存档不需要它。
 
 4. 输出路径须为原存档之外尚不存在的目录，父目录要存在。成功时副本已跳过 `dimensions/aether_ii/aether_holy_isles`。若 `data/minecraft/world_gen_settings.dat` 的维度表中存在 `aether_ii:aether_holy_isles`，仅移除这一项。无需手删维度。可以对副本再执行 `scan`，确认没有待转换的物品堆。
-5. 在独立实例中移除 II 和专用附属模组，将 `build/libs/aether-26.1.2-1.5.10-port.9-neoforge.jar` 加入 `mods`，保留其他模组及其依赖。已有兼容版本的 Jade、JEI 可以继续用，见[安装说明](neoforge-26.1.2.zh-CN.md)。**只打开新副本**，检查日志、玩家背包、末影箱、原版箱子、潜影盒及装备。重新搭建传送门，验证能进入新天境并返回。正常保存退出后再打开一次复查。出现缺失数据、崩溃或世界生成错误时，保留原件并放弃有问题的副本。
+5. 在独立实例中移除 II 和专用附属模组，将 `build/libs/aether-26.1.2-1.5.10-port.10-neoforge.jar` 加入 `mods`，保留其他模组及其依赖。已有兼容版本的 Jade、JEI 可以继续用，见[安装说明](neoforge-26.1.2.zh-CN.md)。**只打开新副本**，检查日志、玩家背包、末影箱、原版箱子、潜影盒及装备。重新搭建传送门，验证能进入新天境并返回。正常保存退出后再打开一次复查。出现缺失数据、崩溃或世界生成错误时，保留原件并放弃有问题的副本。
 
 ## 首次开档
 

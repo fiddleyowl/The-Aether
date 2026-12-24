@@ -47,16 +47,15 @@ public class MoaRenderer extends MobRenderer<Moa, MoaRenderState, MoaModel> {
         reusedState.isEntityOnGround = entity.isEntityOnGround();
         reusedState.renderLegs = !entity.isSitting() || (!entity.isEntityOnGround() && entity.isSitting());
         reusedState.sitting = entity.isSitting();
+        reusedState.saddle = entity.isSaddled();
         reusedState.ageInTicks = this.getWingRotation(reusedState, entity, partialTick);
         reusedState.rider = entity.getRider();
         reusedState.lastRider = entity.getLastRider();
         reusedState.moaUUID = entity.getMoaUUID();
         MoaType moaType = entity.getMoaType();
-        if (moaType != null) {
-            reusedState.type = entity.getMoaTypeKey();
-            reusedState.location = moaType.moaTexture();
-            reusedState.saddleLocation = moaType.saddleTexture();
-        }
+        reusedState.type = entity.getMoaTypeKey();
+        reusedState.location = moaType == null ? DEFAULT_TEXTURE : moaType.moaTexture();
+        reusedState.saddleLocation = moaType == null ? null : moaType.saddleTexture();
     }
 
     /**

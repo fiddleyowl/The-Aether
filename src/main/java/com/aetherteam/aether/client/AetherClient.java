@@ -61,6 +61,8 @@ public final class AetherClient {
         tipsModLoaded = ModList.get().isLoaded("tipsmod");
 
         bus.addListener(AetherClient::clientSetup);
+        bus.addListener((RegisterConditionalItemModelPropertyEvent event) ->
+                event.register(Identifier.fromNamespaceAndPath(Aether.MODID, "named"), NamedItemProperty.CODEC));
         bus.addListener(AetherClient::registerMenuScreens);
         bus.addListener(AetherClient::registerRecipeBookSearchCategories);
         bus.addListener((RegisterDimensionTransitionScreenEvent event) -> {

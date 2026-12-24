@@ -112,6 +112,7 @@ public final class AetherSmoke {
         } else if (started && !menuRequested && mc.player != null && ++ticks >= 25) {
             if (ticks == 25) {
                 verifyLanguage(mc);
+                TextureSmoke.verify(mc);
                 MovementSmoke.verifySwetRendering(mc);
             }
             if (ticks == 25 && ModList.get().isLoaded("jade")) JadeSmoke.verify(mc);

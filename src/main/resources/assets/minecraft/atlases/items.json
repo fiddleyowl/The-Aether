@@ -44,7 +44,10 @@
         "diamond_darker": "minecraft:trims/color_palettes/diamond_darker",
         "netherite_darker": "minecraft:trims/color_palettes/netherite_darker",
         "copper_darker": "minecraft:trims/color_palettes/copper_darker",
-        "resin": "minecraft:trims/color_palettes/resin"
+        "resin": "minecraft:trims/color_palettes/resin",
+        "zanite": "aether:trims/color_palettes/zanite",
+        "gravitite": "aether:trims/color_palettes/gravitite",
+        "golden_amber": "aether:trims/color_palettes/golden_amber"
       },
       "textures": [
         "minecraft:trims/items/helmet_trim",

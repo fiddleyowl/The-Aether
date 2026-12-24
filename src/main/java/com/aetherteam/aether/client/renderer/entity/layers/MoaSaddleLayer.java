@@ -1,10 +1,10 @@
 package com.aetherteam.aether.client.renderer.entity.layers;
 
+import com.aetherteam.aether.Aether;
 import com.aetherteam.aether.api.registers.MoaType;
 import com.aetherteam.aether.client.gui.screen.perks.MoaSkinsScreen;
 import com.aetherteam.aether.client.renderer.entity.model.MoaModel;
 import com.aetherteam.aether.client.renderer.entity.state.MoaRenderState;
-import com.aetherteam.aether.entity.passive.Moa;
 import com.aetherteam.aether.perk.data.ClientMoaSkinPerkData;
 import com.aetherteam.aether.perk.types.MoaData;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -19,7 +19,7 @@ import java.util.Map;
 import java.util.UUID;
 
 public class MoaSaddleLayer extends RenderLayer<MoaRenderState, MoaModel> {
-    private static final Identifier DEFAULT_LOCATION = Identifier.withDefaultNamespace("textures/entity/mobs/moa/black_moa_saddle.png");
+    private static final Identifier DEFAULT_LOCATION = Identifier.fromNamespaceAndPath(Aether.MODID, "textures/entity/mobs/moa/moa_saddle.png");
     private final MoaModel saddle;
 
     public MoaSaddleLayer(RenderLayerParent<MoaRenderState, MoaModel> entityRenderer, MoaModel saddleModel) {
@@ -40,7 +40,7 @@ public class MoaSaddleLayer extends RenderLayer<MoaRenderState, MoaModel> {
     @Override
     public void submit(PoseStack poseStack, SubmitNodeCollector collector, int packedLight, MoaRenderState renderState, float netHeadYaw, float headPitch) {
         if (renderState.saddle && !renderState.isInvisible) {
-            Identifier texture = renderState.type != null ? renderState.saddleLocation : DEFAULT_LOCATION;
+            Identifier texture = renderState.saddleLocation != null ? renderState.saddleLocation : DEFAULT_LOCATION;
             Identifier moaSkin = this.getMoaSkinLocation(renderState);
             if (moaSkin != null) {
                 texture = moaSkin;

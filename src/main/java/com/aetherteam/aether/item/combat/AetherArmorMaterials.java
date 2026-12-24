@@ -1,13 +1,14 @@
 package com.aetherteam.aether.item.combat;
 
+import com.aetherteam.aether.Aether;
 import com.aetherteam.aether.AetherTags;
 import com.aetherteam.aether.client.AetherSoundEvents;
 import net.minecraft.core.Holder;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
-import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 
 import java.util.EnumMap;
@@ -22,7 +23,7 @@ public class AetherArmorMaterials {
             0.0F,
             0.0F,
             AetherTags.Items.ZANITE_REPAIRING,
-            EquipmentAssets.createId("zanite")
+            "zanite"
     ));
 
     public static final Holder<ArmorMaterial> GRAVITITE = Holder.direct(create(
@@ -33,7 +34,7 @@ public class AetherArmorMaterials {
             2.0F,
             0.0F,
             AetherTags.Items.GRAVITITE_REPAIRING,
-            EquipmentAssets.createId("gravitite")
+            "gravitite"
     ));
 
     public static final Holder<ArmorMaterial> NEPTUNE = Holder.direct(create(
@@ -44,7 +45,7 @@ public class AetherArmorMaterials {
             1.0F,
             0.0F,
             AetherTags.Items.NEPTUNE_REPAIRING,
-            EquipmentAssets.createId("neptune")
+            "neptune"
     ));
 
     public static final Holder<ArmorMaterial> VALKYRIE = Holder.direct(create(
@@ -55,7 +56,7 @@ public class AetherArmorMaterials {
             2.0F,
             0.0F,
             AetherTags.Items.VALKYRIE_REPAIRING,
-            EquipmentAssets.createId("valkyrie")
+            "valkyrie"
     ));
 
     public static final Holder<ArmorMaterial> PHOENIX = Holder.direct(create(
@@ -66,7 +67,7 @@ public class AetherArmorMaterials {
             2.0F,
             0.0F,
             AetherTags.Items.PHOENIX_REPAIRING,
-            EquipmentAssets.createId("phoenix")
+            "phoenix"
     ));
 
     public static final Holder<ArmorMaterial> OBSIDIAN = Holder.direct(create(
@@ -77,7 +78,7 @@ public class AetherArmorMaterials {
             3.0F,
             0.0F,
             AetherTags.Items.OBSIDIAN_REPAIRING,
-            EquipmentAssets.createId("obsidian")
+            "obsidian"
     ));
 
     public static final Holder<ArmorMaterial> SENTRY = Holder.direct(create(
@@ -88,10 +89,11 @@ public class AetherArmorMaterials {
             0.0F,
             0.0F,
             AetherTags.Items.SENTRY_REPAIRING,
-            EquipmentAssets.createId("sentry")
+            "sentry"
     ));
 
-    private static ArmorMaterial create(int durability, Map<ArmorType, Integer> defense, int enchantability, Holder<net.minecraft.sounds.SoundEvent> equipSound, float toughness, float knockbackResistance, net.minecraft.tags.TagKey<Item> repairTag, ResourceKey<EquipmentAsset> assetId) {
+    private static ArmorMaterial create(int durability, Map<ArmorType, Integer> defense, int enchantability, Holder<net.minecraft.sounds.SoundEvent> equipSound, float toughness, float knockbackResistance, net.minecraft.tags.TagKey<Item> repairTag, String name) {
+        var assetId = ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath(Aether.MODID, name));
         return new ArmorMaterial(durability, defense, enchantability, equipSound, toughness, knockbackResistance, repairTag, assetId);
     }
 
