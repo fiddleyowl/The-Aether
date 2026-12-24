@@ -85,6 +85,10 @@ public final class PartyClient {
         if (p.gameMode() != GameType.SURVIVAL || !p.isAlive()) throw new AssertionError("Not alive in survival: " + p);
         var partner = level.players().stream().filter(other -> other != p).findFirst().orElse(null);
         if (CLIENT_CHECKS) {
+            if (verified) {
+                SwetRegression.observe(name, name.equals(BOB) ? p : partner);
+                return;
+            }
             if (partner != null && signaled("bunny")) clientChecks(mc);
             return;
         }

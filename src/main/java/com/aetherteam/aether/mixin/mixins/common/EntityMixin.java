@@ -25,7 +25,6 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import javax.annotation.Nullable;
 import java.util.Set;
@@ -102,29 +101,9 @@ public class EntityMixin {
 
     // Vanilla excludes non-serializable vehicles on the server. We save this passenger
     // separately on the player's attachment, so only this pair can bypass that check.
-    @ModifyExpressionValue(method = "startRiding(Lnet/minecraft/world/entity/Entity;ZZ)Z",
+    @ModifyExpressionValue(method = "startRiding(Lnet/minecraft/world/entity/Entity;ZZ)Z", require = 1,
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/EntityType;canSerialize()Z"))
     private boolean aether$allowAerbunnyOnPlayer(boolean serializable, Entity vehicle) {
         return serializable || (Object) this instanceof Aerbunny && vehicle instanceof ServerPlayer;
-    }
-
-    @Inject(method = "startRiding(Lnet/minecraft/world/entity/Entity;ZZ)Z", at = @At("RETURN"))
-    private void aether$trackMountStart(Entity vehicle, boolean force, boolean suppressCancellation, CallbackInfoReturnable<Boolean> cir) {
-        if (cir.getReturnValueZ()) {
-            EntityHooks.trackMount(vehicle, false);
-        }
-    }
-
-    @Inject(method = "stopRiding()V", at = @At("HEAD"), cancellable = true)
-    private void aether$handleMountDismount(CallbackInfo ci) {
-        Entity rider = (Entity) (Object) this;
-        Entity mount = rider.getVehicle();
-        if (mount != null) {
-            if (EntityHooks.dismountPrevention(rider, mount, true)) {
-                ci.cancel();
-                return;
-            }
-            EntityHooks.trackMount(mount, true);
-        }
     }
 }

@@ -91,25 +91,12 @@ public class EntityHooks {
      * @param mount       The mounted {@link Entity}.
      * @param dismounting Whether the rider is trying to dismount, as a {@link Boolean}.
      * @return Whether to prevent the rider from dismounting, as a {@link Boolean}.
-     * @see com.aetherteam.aether.event.listeners.EntityListener#onMountEntity(EntityMountEvent)
      */
     public static boolean dismountPrevention(Entity rider, Entity mount, boolean dismounting) {
         if (dismounting && rider.isShiftKeyDown()) {
             return (mount instanceof MountableAnimal && !mount.onGround() && !mount.isInLiquid() && !mount.isPassenger()) || (mount instanceof Swet swet && !swet.isFriendly());
         }
         return false;
-    }
-
-    /**
-     * Tracks whether a passenger has mounted or dismounted a {@link MountableAnimal}.
-     *
-     * @param mount       The mounted {@link Entity}.
-     * @param dismounting Whether the rider is trying to dismount, as a {@link Boolean}.
-     */
-    public static void trackMount(Entity mount, boolean dismounting) {
-        if (mount instanceof MountableAnimal mountableAnimal) {
-            mountableAnimal.setHasPassenger(!dismounting);
-        }
     }
 
     /**
@@ -290,8 +277,7 @@ public class EntityHooks {
      * Prevents Slime split behavior from carrying over to Swets.
      *
      * @param mob The splitting {@link Mob}.
-     * @return Whether the {@link Mob} should split.
-     * @see com.aetherteam.aether.event.listeners.EntityListener#onEntitySplit(MobSplitEvent)
+     * @return Whether to cancel the NeoForge split event.
      */
     public static boolean preventSplit(Mob mob) {
         return mob.getType().builtInRegistryHolder().is(AetherTags.Entities.SWETS);

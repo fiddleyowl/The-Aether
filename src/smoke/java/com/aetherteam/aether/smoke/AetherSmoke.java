@@ -110,7 +110,10 @@ public final class AetherSmoke {
             mc.createWorldOpenFlows().createFreshLevel(worldId, settings,
                     new WorldOptions(seed, true, false), WorldPresets::createNormalWorldDimensions, title);
         } else if (started && !menuRequested && mc.player != null && ++ticks >= 25) {
-            if (ticks == 25) verifyLanguage(mc);
+            if (ticks == 25) {
+                verifyLanguage(mc);
+                MovementSmoke.verifySwetRendering(mc);
+            }
             if (ticks == 25 && ModList.get().isLoaded("jade")) JadeSmoke.verify(mc);
             if (ModList.get().isLoaded("jei") && !JeiSmoke.verify(mc)) return;
             menuRequested = true;
@@ -130,6 +133,7 @@ public final class AetherSmoke {
                     initialTime = aether.getGameTime();
                     ServerLevel overworld = server.overworld();
                     var player = server.getPlayerList().getPlayers().getFirst();
+                    MovementSmoke.verify(overworld, player.blockPosition().above(24));
                     MachineSmoke.verify(overworld, player.blockPosition().above(16), player);
                     AccessorySmoke.equipAndReload(player);
                     BlockPos pos = player.blockPosition().above(10);

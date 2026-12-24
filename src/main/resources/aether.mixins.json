@@ -6,7 +6,6 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "common.AbstractArrowMixin",
-    "common.AlterGroundDecoratorMixin",
     "common.AxeItemMixin",
     "common.AvatarMixin",
     "common.BlockMixin",
@@ -31,7 +30,6 @@
     "common.compat.twilight.TFItemStackUtilsMixin",
     "common.compat.twilight.ZombieWandItemMixin",
     "common.ShovelItemMixin",
-    "common.SlimeMixin",
     "common.ServerPlayerMixin",
     "common.accessor.AbstractContainerMenuAccessor",
     "common.accessor.AbstractFurnaceBlockEntityAccessor",

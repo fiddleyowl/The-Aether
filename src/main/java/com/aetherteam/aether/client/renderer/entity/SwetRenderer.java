@@ -2,7 +2,6 @@ package com.aetherteam.aether.client.renderer.entity;
 
 import com.aetherteam.aether.client.renderer.AetherModelLayers;
 import com.aetherteam.aether.client.renderer.entity.state.SwetRenderState;
-import com.aetherteam.aether.entity.monster.AechorPlant;
 import com.aetherteam.aether.entity.monster.Swet;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.monster.slime.SlimeModel;
@@ -18,9 +17,9 @@ public abstract class SwetRenderer extends MobRenderer<Swet, SwetRenderState, Sl
     @Override
     public void extractRenderState(Swet entity, SwetRenderState reusedState, float partialTick) {
         super.extractRenderState(entity, reusedState, partialTick);
-        if (!entity.getPassengers().isEmpty()) {
-            reusedState.extraWidth = (entity.getPassengers().getFirst().getBbWidth() + entity.getPassengers().getFirst().getBbHeight()) * 0.75F;
-        }
+        reusedState.scale = entity.getSwetScale();
+        var passenger = entity.getFirstPassenger();
+        reusedState.extraWidth = passenger == null ? 0.0F : (passenger.getBbWidth() + passenger.getBbHeight()) * 0.75F;
         reusedState.swetWidth = Mth.lerp(partialTick, entity.getSwetWidthO(), entity.getSwetWidth());
         reusedState.swetHeight = Mth.lerp(partialTick, entity.getSwetHeightO(), entity.getSwetHeight());
     }
@@ -45,7 +44,6 @@ public abstract class SwetRenderer extends MobRenderer<Swet, SwetRenderState, Sl
         float width = renderState.swetWidth;
 
         poseStack.scale(width * scale, height * scale, width * scale);
-        poseStack.scale(renderState.scale, renderState.scale, renderState.scale);
         this.shadowRadius = 0.3F * width;
     }
 }

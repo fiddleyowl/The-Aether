@@ -64,6 +64,8 @@ def verify(run, first, rate, client_checks):
             raise RuntimeError(f"Missing pass or wrong distribution jar in {role}.log")
         jar = Path(match[1])
     if client_checks:
+        if "[Swet] Both clients verified capture and release" not in logs["Server"]:
+            raise RuntimeError("Missing Swet regression")
         for image in range(4):
             if not (run / "screenshots" / f"inventory-{image}.png").is_file():
                 raise RuntimeError(f"Missing inventory capture {image}")
@@ -101,7 +103,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--from-boss", choices=["bronze", "silver", "gold"], default="bronze")
     parser.add_argument("--rate", choices=[20, 40, 60], type=int, default=20)
-    parser.add_argument("--client-checks", action="store_true", help="Test Aerbunny sync and capture inventory screens instead of boss fights")
+    parser.add_argument("--client-checks", action="store_true", help="Test Aerbunny sync, Swet combat and inventory rendering instead of boss fights")
     args = parser.parse_args()
     first = ["bronze", "silver", "gold"].index(args.from_boss)
     env = dict(os.environ, AETHER_MP_FIRST=str(first), AETHER_MP_RATE=str(args.rate))

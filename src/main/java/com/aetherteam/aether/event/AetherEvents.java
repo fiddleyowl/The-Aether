@@ -1,5 +1,6 @@
 package com.aetherteam.aether.event;
 
+import com.aetherteam.aether.AetherTags;
 import com.aetherteam.aether.accessories.impl.AccessoryRuntime;
 import com.aetherteam.aether.attachment.AetherDataAttachments;
 import com.aetherteam.aether.command.AetherCommands;
@@ -18,6 +19,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
@@ -26,10 +28,12 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.entity.living.MobSplitEvent;
 import net.neoforged.neoforge.event.entity.player.CanPlayerSleepEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.level.AlterGroundEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
@@ -85,6 +89,10 @@ public final class AetherEvents {
         });
         bus.addListener((EntityLeaveLevelEvent event) -> AccessoryRuntime.clear(event.getEntity()));
         bus.addListener((LivingDropsEvent event) -> EntityHooks.trackDrops(event.getEntity(), event.getDrops()));
+        // A Swet reports size 2 while carrying prey. It must never produce vanilla slime children.
+        bus.addListener((MobSplitEvent event) -> {
+            if (EntityHooks.preventSplit(event.getParent())) event.setCanceled(true);
+        });
         bus.addListener((MobEffectEvent.Applicable event) -> {
             if (EntityHooks.preventInebriation(event.getEntity(), event.getEffectInstance())) {
                 event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
@@ -98,6 +106,15 @@ public final class AetherEvents {
             }
         });
         bus.addListener(AetherEvents::onStartTracking);
+        bus.addListener((AlterGroundEvent event) -> {
+            var provider = event.getStateProvider();
+            event.setStateProvider((level, random, pos) -> {
+                var replacement = provider.getState(level, random, pos);
+                if (replacement == null || !replacement.is(Blocks.PODZOL)) return replacement;
+                var ground = level.getBlockState(pos);
+                return ground.is(AetherTags.Blocks.AETHER_DIRT) ? ground : replacement;
+            });
+        });
         bus.addListener(AetherEvents::onUseBlock);
         bus.addListener(AetherEvents::onNeighborNotify);
         bus.addListener(AetherEvents::onUseEntity);

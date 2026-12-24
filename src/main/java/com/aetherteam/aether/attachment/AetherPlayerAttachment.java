@@ -8,7 +8,6 @@ import com.aetherteam.aether.data.resources.registries.AetherDimensions;
 import com.aetherteam.aether.effect.AetherEffects;
 import com.aetherteam.aether.entity.AetherEntityTypes;
 import com.aetherteam.aether.entity.miscellaneous.CloudMinion;
-import com.aetherteam.aether.entity.miscellaneous.Parachute;
 import com.aetherteam.aether.entity.passive.Aerbunny;
 import com.aetherteam.aether.item.AetherItems;
 import com.aetherteam.aether.item.EquipmentUtil;
@@ -32,16 +31,13 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
 import com.aetherteam.aether.network.PacketDistributor;
@@ -309,28 +305,12 @@ public class AetherPlayerAttachment implements INBTSynchable {
      * Checks for deployable parachutes from {@link AetherTags.Items#DEPLOYABLE_PARACHUTES}.
      */
     private void activateParachute(Player player) {
-        Inventory inventory = player.getInventory();
-        Level level = player.level();
-        if (!player.isCreative() && !player.isShiftKeyDown() && !player.isFallFlying() && !player.isPassenger()) {
-            if (player.getDeltaMovement().y() < -1.5) {
-                if (inventory.contains(AetherTags.Items.DEPLOYABLE_PARACHUTES)) {
-                    for (ItemStack stack : inventory.getNonEquipmentItems()) {
-                        if (stack.getItem() instanceof ParachuteItem parachuteItem) {
-                            Parachute parachute = parachuteItem.getParachuteEntity().get().create(level, EntitySpawnReason.TRIGGERED);
-                            if (parachute != null) {
-                                parachute.setPos(player.getX(), player.getY() - 1.0, player.getZ());
-                                parachute.setDeltaMovement(player.getDeltaMovement());
-                                if (!level.isClientSide()) {
-                                    level.addFreshEntity(parachute);
-                                    player.startRiding(parachute);
-                                    stack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
-                                }
-                                parachute.spawnExplosionParticle();
-                                break;
-                            }
-                        }
-                    }
-                }
+        if (player.level().isClientSide() || player.isCreative() || player.isShiftKeyDown()
+                || player.isFallFlying() || player.isPassenger() || player.getDeltaMovement().y() >= -1.5) return;
+        for (ItemStack stack : player.getInventory().getNonEquipmentItems()) {
+            if (stack.is(AetherTags.Items.DEPLOYABLE_PARACHUTES) && stack.getItem() instanceof ParachuteItem item) {
+                item.deploy(player, stack, InteractionHand.MAIN_HAND);
+                break;
             }
         }
     }

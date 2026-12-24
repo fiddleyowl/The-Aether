@@ -1,15 +1,14 @@
 package com.aetherteam.aether.mixin.mixins.common;
 
 import com.aetherteam.aether.entity.passive.MountableAnimal;
-import com.aetherteam.aether.entity.monster.Swet;
 import com.aetherteam.aether.event.hooks.AbilityHooks;
 import com.aetherteam.aether.event.hooks.CapabilityHooks;
 import com.aetherteam.aether.event.hooks.DimensionHooks;
+import com.aetherteam.aether.event.hooks.EntityHooks;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import com.llamalad7.mixinextras.sugar.Share;
-import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.Entity;
@@ -18,7 +17,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -27,9 +25,6 @@ import java.util.List;
 
 @Mixin(Player.class)
 public abstract class PlayerMixin {
-    @Shadow
-    protected abstract boolean wantsToStopRiding();
-
     /**
      * Damages gloves only once during a sweeping attack, instead of once for every damaged entity in the attack.
      *
@@ -45,30 +40,17 @@ public abstract class PlayerMixin {
         }
     }
 
-    /**
-     * Used to set whether the player tried to crouch for {@link MountableAnimal}, before crouching is cancelled for mounts by the {@link Player} class.
-     *
-     * @param ci The {@link CallbackInfo} for the void method return.
-     */
-    @Inject(at = @At(value = "HEAD"), method = "rideTick()V")
-    private void rideTickHead(CallbackInfo ci, @Share("wantsToStopRiding") LocalBooleanRef wantsToStopRiding) {
+    // Only suppress a voluntary shift dismount. Death, server ejection and incoming
+    // passenger updates must still detach the rider even while shift is held.
+    @ModifyExpressionValue(method = "rideTick()V", require = 1,
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;wantsToStopRiding()Z"))
+    private boolean aether$allowCrouchDismount(boolean requested) {
         Player player = (Player) (Object) this;
-        wantsToStopRiding.set(this.wantsToStopRiding());
-        if (!player.level().isClientSide()) {
-            if (player.isPassenger() && player.getVehicle() instanceof MountableAnimal mountableAnimal) {
-                mountableAnimal.setPlayerTriedToCrouch(player.isShiftKeyDown());
-            }
+        Entity vehicle = player.getVehicle();
+        if (vehicle instanceof MountableAnimal animal) {
+            animal.setPlayerTriedToCrouch(player.isShiftKeyDown());
         }
-    }
-
-    @Inject(at = @At(value = "TAIL"), method = "rideTick()V")
-    private void rideTickTail(CallbackInfo ci, @Share("wantsToStopRiding") LocalBooleanRef wantsToStopRiding) {
-        Player player = (Player) (Object) this;
-        if (!player.level().isClientSide() && !player.isShiftKeyDown() && wantsToStopRiding.get()) {
-            if (player.isPassenger() && (player.getVehicle() instanceof MountableAnimal || player.getVehicle() instanceof Swet)) {
-                player.setShiftKeyDown(true);
-            }
-        }
+        return requested && !EntityHooks.dismountPrevention(player, vehicle, true);
     }
 
     /**

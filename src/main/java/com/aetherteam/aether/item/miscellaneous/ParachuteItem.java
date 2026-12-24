@@ -4,10 +4,8 @@ import com.aetherteam.aether.entity.miscellaneous.Parachute;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -36,30 +34,33 @@ public class ParachuteItem extends Item {
      */
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        ItemStack heldStack = player.getItemInHand(hand);
-        if (!player.onGround() && !player.isInLiquid() && !player.isShiftKeyDown()) { // Player has to be on ground and can't be in liquid, and also can't be holding shift.
-            Entity entity = this.getParachuteEntity().get().create(level, EntitySpawnReason.TRIGGERED);
-            if (entity instanceof Parachute parachute) {
-                parachute.setPos(player.getX(), player.getY() - 1.0, player.getZ()); // Spawn Parachute below player.
-                parachute.setDeltaMovement(player.getDeltaMovement());
-                if (player.isPassenger()) {
-                    if (player.getVehicle() instanceof Parachute) { // Using a Parachute while already having one will switch to the new one.
-                        player.getVehicle().ejectPassengers();
-                    } else {
-                        return InteractionResult.PASS;
-                    }
-                }
-                if (!level.isClientSide()) { // Spawn Parachute and damage item (or automatically break for Cold Parachutes since they have 1 durability).
-                    level.addFreshEntity(parachute);
-                    player.startRiding(parachute);
-                    heldStack.hurtAndBreak(1, player, hand);
-                }
-                parachute.spawnExplosionParticle();
-                player.awardStat(Stats.ITEM_USED.get(this));
-                return level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
-            }
+        if (player.onGround() || player.isInLiquid() || player.isShiftKeyDown()
+                || player.isPassenger() && !(player.getVehicle() instanceof Parachute)) {
+            return InteractionResult.PASS;
         }
-        return InteractionResult.PASS;
+        if (level.isClientSide()) return InteractionResult.SUCCESS;
+        if (!deploy(player, player.getItemInHand(hand), hand)) return InteractionResult.PASS;
+        player.awardStat(Stats.ITEM_USED.get(this));
+        return InteractionResult.CONSUME;
+    }
+
+    /** Keep the previous ride and the item intact if spawning or boarding fails. */
+    public boolean deploy(Player player, ItemStack stack, InteractionHand hand) {
+        Level level = player.level();
+        if (level.isClientSide()) return false;
+        Parachute parachute = this.getParachuteEntity().get().create(level, EntitySpawnReason.TRIGGERED);
+        if (parachute == null) return false;
+        parachute.setPos(player.getX(), player.getY() - 1.0, player.getZ());
+        parachute.setDeltaMovement(player.getDeltaMovement());
+        if (!level.addFreshEntity(parachute)) return false;
+        // startRiding checks the new mount before releasing the previous parachute.
+        if (!player.startRiding(parachute)) {
+            parachute.discard();
+            return false;
+        }
+        stack.hurtAndBreak(1, player, hand);
+        parachute.spawnExplosionParticle();
+        return true;
     }
 
     public Supplier<? extends EntityType<? extends Parachute>> getParachuteEntity() {

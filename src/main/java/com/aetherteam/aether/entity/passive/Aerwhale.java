@@ -157,8 +157,7 @@ public class Aerwhale extends PathfinderMob {
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (player.getUUID().equals(UUID.fromString("031025bd-0a15-439b-9c55-06a20d0de76f"))) { // SerenityLowes
-            player.startRiding(this);
-            if (!this.level().isClientSide()) {
+            if (!this.level().isClientSide() && player.startRiding(this)) {
                 MutableComponent msg = Component.literal("Serenity is the queen of W(h)ales!!");
                 player.level().players().forEach(p -> com.aetherteam.aether.util.MessageUtil.sendPlayerMessage(p, msg, false));
             }

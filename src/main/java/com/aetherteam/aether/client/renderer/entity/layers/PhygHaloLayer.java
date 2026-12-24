@@ -34,7 +34,7 @@ public class PhygHaloLayer<M extends PigModel> extends RenderLayer<PhygRenderSta
     @Override
     public void submit(PoseStack poseStack, SubmitNodeCollector collector, int packedLight, PhygRenderState renderState, float netHeadYaw, float headPitch) {
         if (renderState.nameTag != null && renderState.nameTag.getString().equals("KingPhygieBoo")) {
-            collector.order(0).submitModel(this.phygHalo, renderState, poseStack, RenderTypes.eyes(HALO_LOCATION), packedLight, LivingEntityRenderer.getOverlayCoords(renderState, 0.0F), 1073741823, null);
+            collector.order(0).submitModel(this.phygHalo, renderState, poseStack, RenderTypes.eyes(HALO_LOCATION), packedLight, LivingEntityRenderer.getOverlayCoords(renderState, 0.0F), 0x3FFFFFFF, null, renderState.outlineColor, null);
         }
     }
 }

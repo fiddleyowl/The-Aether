@@ -47,7 +47,7 @@ public class Parachute extends Entity {
             this.resetFallDistance(); // Resets the Parachute's fall distance.
             this.moveParachute(passenger);
             this.spawnExplosionParticle();
-            if (this.onGround() || this.isInLiquid() || this.verticalCollisionBelow) { // The parachute breaks when it collides with something.
+            if (!this.level().isClientSide() && (this.onGround() || this.isInLiquid() || this.verticalCollisionBelow)) {
                 passenger.resetFallDistance(); // Fall distance reset safeguard.
                 this.ejectPassengers();
                 this.die();

@@ -136,7 +136,10 @@ public class Swet extends Slime implements MountableMob {
      * @return Whether the blocks were found in the radius, as a {@link Boolean}.
      */
     private static boolean inRadiusOfBanner(LevelAccessor level, BlockPos pos, int radius) {
-        for (ChunkPos chunk : ChunkPos.rangeClosed(ChunkPos.containing(pos), radius).toList()) {
+        // The banner radius is measured in blocks, not chunks.
+        var first = ChunkPos.containing(pos.offset(-radius, 0, -radius));
+        var last = ChunkPos.containing(pos.offset(radius, 0, radius));
+        for (ChunkPos chunk : ChunkPos.rangeClosed(first, last).toList()) {
             ChunkAccess chunkAccess = level.getChunk(chunk.x(), chunk.z(), ChunkStatus.FULL, false);
             if (chunkAccess != null) {
                 for (BlockPos blockEntityPos : chunkAccess.getBlockEntitiesPos()) {
@@ -172,7 +175,7 @@ public class Swet extends Slime implements MountableMob {
     @Override
     public void tick() {
         // Handle dissolving in water.
-        if (this.isInLiquid()) {
+        if (!this.level().isClientSide() && this.isInWaterOrRain()) {
             this.spawnDissolveParticles();
             if (this.getWaterDamageScale() < 0.9F) {
                 this.setWaterDamageScale(this.getWaterDamageScale() + 0.02F);
@@ -181,6 +184,7 @@ public class Swet extends Slime implements MountableMob {
         if (this.getWaterDamageScale() >= 0.9F && !this.level().isClientSide()) {
             this.level().broadcastEntityEvent(this, (byte) 60);
             this.remove(Entity.RemovalReason.KILLED);
+            return;
         }
 
         this.tick(this);
@@ -303,10 +307,10 @@ public class Swet extends Slime implements MountableMob {
      * @param livingEntity The {@link LivingEntity} to mount.
      */
     public void consumePassenger(LivingEntity livingEntity) {
+        if (this.level().isClientSide() || this.hasPrey() || !livingEntity.startRiding(this, true, false)) return;
         this.playSound(AetherSoundEvents.ENTITY_SWET_ATTACK.get(), 0.5F, (this.getRandom().nextFloat() - this.getRandom().nextFloat()) * 0.2F + 1.0F);
         EntityUtil.copyRotations(livingEntity, this);
         this.setDeltaMovement(livingEntity.getDeltaMovement());
-        livingEntity.startRiding(this, true, false);
     }
 
     /**
@@ -518,6 +522,7 @@ public class Swet extends Slime implements MountableMob {
     /**
      * The player can attack the swet to try to kill it before they finish the attack.
      */
+    @Override
     public boolean canRiderInteract() {
         return true;
     }
@@ -575,14 +580,14 @@ public class Swet extends Slime implements MountableMob {
     }
 
     /**
-     * Handles the hitbox size for the Swet according to the scale from {@link Swet#getScale()}.
+     * LivingEntity applies the entity scale after computing these dimensions.
      *
      * @param pose The {@link Pose} to get dimensions for.
      * @return The {@link EntityDimensions}.
      */
     @Override
     public EntityDimensions getDefaultDimensions(Pose pose) {
-        return super.getDefaultDimensions(pose).scale(this.getSwetScale());
+        return super.getDefaultDimensions(pose).scale(1.0F - this.getWaterDamageScale());
     }
 
     @Override

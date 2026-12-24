@@ -70,6 +70,7 @@ public final class Party {
     static final String ALICE = "AetherAlice", BOB = "AetherBob";
     static final boolean CLIENT_CHECKS = Boolean.parseBoolean(System.getenv("AETHER_MP_CLIENT_CHECKS"));
     private static Aerbunny bunny;
+    private static final SwetRegression swets = new SwetRegression();
     private static boolean crouchingAtMount;
     private static int bunnyWait;
     static final List<String> GRADES = List.of("bronze", "silver", "gold");
@@ -335,6 +336,7 @@ public final class Party {
 
     @SubscribeEvent
     static void mount(EntityMountEvent event) {
+        if (CLIENT_CHECKS && MovementRegression.rejectParachute(event)) return;
         if (CLIENT_CHECKS && event.isMounting() && event.getEntityMounting() == bunny
                 && event.getEntityBeingMounted() instanceof ServerPlayer owner) {
             crouchingAtMount = owner.isShiftKeyDown();
@@ -386,6 +388,8 @@ public final class Party {
                     || alice.getData(AetherDataAttachments.AETHER_PLAYER).getMountedAerbunny() != null) {
                 throw new AssertionError("Stale passenger on server");
             }
+            if (!swets.tick(server.overworld(), bob)) return;
+            MovementRegression.verifyRiding(server.overworld(), bob, alice);
             Aether.LOGGER.info("AETHER_MP_PASS Aerbunny mount and dismount verified");
             signal("complete", "");
             server.halt(false);
